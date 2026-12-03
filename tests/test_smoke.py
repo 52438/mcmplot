@@ -574,6 +574,22 @@ def test_radar_box_contract():
         overlap_x = min(sup_box.x1, box.x1) - max(sup_box.x0, box.x0)
         overlap_y = min(sup_box.y1, box.y1) - max(sup_box.y0, box.y0)
         assert overlap_x <= 0 or overlap_y <= 0, "panel title hits suptitle"
+    # 指标名必须整体落在圆环外：0°/180° 的 Cost / Response 原来半个词压在
+    # 辐条上（白底衬又会擦掉外圈黑线），现由 style.finalize 统一外推 12pt。
+    # 用"标签中心到圆心距离 ≥ 半径 + 8px"锁住这条几何契约。
+    for ax in np.asarray(axes, dtype=object).flat:
+        if not ax.get_visible() or ax.name != "polar":
+            continue
+        ab = ax.get_window_extent(renderer)
+        center = ((ab.x0 + ab.x1) / 2.0, (ab.y0 + ab.y1) / 2.0)
+        radius = min(ab.width, ab.height) / 2.0
+        for t in ax.get_xticklabels():
+            if not t.get_text().strip():
+                continue
+            tb = t.get_window_extent(renderer)
+            tc = ((tb.x0 + tb.x1) / 2.0, (tb.y0 + tb.y1) / 2.0)
+            dist = ((tc[0] - center[0]) ** 2 + (tc[1] - center[1]) ** 2) ** 0.5
+            assert dist >= radius + 8, (t.get_text(), dist, radius)
 
     fig_delta, ax_delta = figs[1]
     fig_delta.canvas.draw()

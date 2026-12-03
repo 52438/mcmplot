@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -769,13 +770,31 @@ def audit_script(script_path: str, **kw) -> List[AuditReport]:
     plt.subplots = spy
     plt.figure = spy_figure
     plt.close = spy_close
+    # 【坑】不注册 sys.modules 时，脚本里的 @dataclass 会崩：
+    # dataclasses._is_type 要按 cls.__module__ 去 sys.modules 取模块，
+    # 拿到 None 就 AttributeError（great_lakes_model.py 首次 --script 审查即栽）。
+    # 先登记再 exec，结束后还原，保证带 dataclass 的示例也能被审查。
+    prev_mod = sys.modules.get("_audit_target")
+    sys.modules["_audit_target"] = mod
     try:
         spec.loader.exec_module(mod)
         # 脚本多半有 `if __name__ == "__main__": main()` 保护；
-        # 以模块名加载时不会自动执行 → 若没建出图且存在 main()，补调一次
+        # 以模块名加载时不会自动执行 → 若没建出图且存在 main()，补调一次。
+        # 【坑】带 argparse 的脚本（如 great_lakes）会直接读 sys.argv，
+        # 把审查器的 --script 参数当成自己的参数而崩；补调时临时换成
+        # 只有脚本路径的 argv，让 main() 走它自己的默认值。
         if not captured and hasattr(mod, "main") and callable(mod.main):
-            mod.main()
+            old_argv = sys.argv
+            sys.argv = [script_path]
+            try:
+                mod.main()
+            finally:
+                sys.argv = old_argv
     finally:
+        if prev_mod is None:
+            sys.modules.pop("_audit_target", None)
+        else:
+            sys.modules["_audit_target"] = prev_mod
         plt.subplots = orig_subplots
         plt.figure = orig_figure
         plt.close = orig_close

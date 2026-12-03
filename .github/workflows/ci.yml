@@ -1,9 +1,9 @@
 name: mcmplot-ci
 
-# 说明：本项目当前尚未纳入 git 版本控制，本工作流处于"就绪但未生效"状态。
-# 推到 GitHub 后才会运行。另注意 test_check_docs 会核对 output/ 下的示例 PNG
-# 与 output/mined/*.json，这些产物必须一并提交，否则 CI 会因缺产物而失败——
-# 那是设计意图（单一事实源），不是 CI 配置错误。
+# 说明：仓库已于 2026-12-03 执行 git init 并完成首次提交，本工作流随
+# 推送到 GitHub 自动生效。注意 test_check_docs 会核对 output/ 下的示例 PNG
+# 与 output/mined/*.json，这些产物必须一并提交（当前已提交），否则 CI 会
+# 因缺产物而失败——那是设计意图（单一事实源），不是 CI 配置错误。
 
 on:
   push:
@@ -42,6 +42,7 @@ jobs:
           python examples/quickstart.py
           python examples/extra_figures.py
           python examples/spatial_demo.py
+          python examples/great_lakes/great_lakes_model.py --demo
           python tools/figure_audit.py output/extra --min-font 8
           python tools/figure_audit.py output/spatial --min-font 8
 

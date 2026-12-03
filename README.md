@@ -91,6 +91,7 @@ mcmplot/
 │   ├── radar_variants_demo.py     雷达阵列 / 矩阵 / 分位带三图链（3 张）
 │   ├── validation_demo.py         模型验证四件套（4 张）
 │   ├── tradeoff_demo.py           P3 敏感性 / 权衡三图链（3 张）
+│   ├── great_lakes/               ICM 2024 D 题五大湖水位示例（脚本 + 建模骨架，3 张）
 │   └── spatial_demo.py            中国散点 / 美国填色 / 世界 Robinson 三图链（3 张）
 ├── tests/
 │   ├── run_all.py                 统一回归入口：自动发现全部 test_*，无 pytest 依赖
@@ -114,9 +115,15 @@ mcmplot/
 ├── output/radar_box/              4 × (PDF + PNG)，雷达 / 箱线进阶四图链
 ├── output/radar_variants/         3 × (PDF + PNG)，雷达阵列 / 矩阵 / 分位带
 ├── output/spatial/                3 × (PDF + PNG)，离线底图 / 投影 / 区域填色
+├── output/validation/             4 × (PDF + PNG)，模型验证四件套
+├── output/tradeoff/               3 × (PDF + PNG)，龙卷风 / 扇形 / 帕累托前沿
+├── output/great_lakes/            3 × (PDF + PNG) + forcing.csv / summary.json / paper.tex|pdf
 └── output/mined/                  style_report.json / audit_png.json / chart_frequency.json /
                                    recommender_benchmark.json / recommender_model.joblib
 ```
+
+> `LICENSE` 为 MIT；`.gitignore` 忽略构建缓存但与常规做法相反——**不忽略 `output/`**，
+> 因为 `tests/test_check_docs.py` 直接数产物张数，CI 也依赖它们。
 
 > 工作区根目录的 `_research_mcm/` 只存放 O 奖论文 PDF 与页面截图（证据留痕），
 > 已不再放可执行代码；原一次性脚本已提升为上面的通用工具。
@@ -907,7 +914,7 @@ python examples/latex_pipeline.py
 
 顺带修掉一处**校验器自身的事实源分裂**：根目录 `tools/check_docs.py` 原是独立副本，硬编码旧口径（59 图型 / 83 PNG），而 README 与 SKILL 教用户跑的恰恰是它，导致包内实现正确、命令行却永远报失败。现已改为与其余五个工具一致的薄转发，并新增 `test_root_tools_are_forwarders` 守住「根目录工具不得再复制实现」。
 
-CI 配置见 `.github/workflows/ci.yml`。**注意：本项目当前不是 git 仓库，该文件尚未生效**，要等纳入版本控制并推到远端才会运行；且 `test_check_docs` 依赖 `output/` 下的 PNG 与 `output/mined/*.json`，这些产物必须一并提交，否则 CI 会因缺产物而红。
+CI 配置见 `.github/workflows/ci.yml`。仓库已于 2026-12-03 `git init` 并完成首次提交，推到远端后工作流即生效；`test_check_docs` 依赖 `output/` 下的 PNG 与 `output/mined/*.json`，这些产物已随首次提交入库（`.gitignore` 有意不忽略 `output/`），否则 CI 会因缺产物而红。
 
 当前单一事实源为 **65 图型 + 3 工作流（`workflow_diagram` / `framework` / `mindmap`），十三组示例共 96 张 PNG**。
 
@@ -1183,3 +1190,55 @@ set_default(comp)                      # 全篇共用时，compliance=True 即�
 
 示例里的 `GS(TEST)0001号` 是测试号，**不是有效审图号**；图上明确标注"草稿演示，非正式用图"。正式发表请换标准底图和真实审图号。
 
+
+---
+
+## 24. 收尾：五大湖示例收编、观感打磨与打包（2026-12-03）
+
+### 24.1 `great_lakes` 从产物目录收编为正式示例
+
+原先 `great_lakes_model.py` 躺在 `output/great_lakes/`，既不进示例口径也不进回归。本轮迁到 `examples/great_lakes/`（脚本 + `建模骨架.md`），产物仍写 `output/great_lakes/`：
+
+- `--out` 默认值改为 `ROOT/output/great_lakes`，不再"脚本在哪就写哪"。
+- 脚本顶部把仓库根加入 `sys.path`，不设 `PYTHONPATH` 也能直接跑。
+- `check_docs` 增加第十三组 `great_lakes: 3`，示例 PNG 总数 93 → **96**；README/SKILL/台账同步为"十三组"。
+- 数据仍是 `--demo` 合成 forcing，`summary.json` 已注明"示意性率定参数"；收编不改变这条诚实边界。
+
+顺带被审查器抓出并修掉的三处：
+
+| 现象 | 根因 | 修法 |
+|---|---|---|
+| `--script` 审查报 `dataclasses ... NoneType` | `audit_script` 用 `spec_from_file_location` 加载脚本但没登记 `sys.modules`，`@dataclass` 解析 `cls.__module__` 拿到 None | exec 前登记 `sys.modules["_audit_target"]`，结束后还原 |
+| 审查时脚本自己报 `unrecognized arguments: --script` | 脚本有 argparse；审查器"没建出图就补调 `main()`"时沿用审查器的 `sys.argv` | 补调前临时把 `sys.argv` 换成 `[script_path]`，让脚本走自己的默认值 |
+| `fig02_satisfaction` 图例压住最右一组柱（61%） | 满意度上限 1.0，图例 "best" 只能落在柱子上 | `ylim` 抬到 1.18 + 图例右上，复审 0 warn |
+
+### 24.2 观感两处
+
+- **雷达标签**：先试"白色底衬"，实测把外圈黑线擦出一道缺口（`Response` 处的圆环断开），弃用；改为 `style.finalize` 对 `ax.name=="polar"` 统一 `tick_params(axis="x", pad=12)`，指标名整体外推到圆环之外。契约测试断言每个 theta 标签中心距圆心 ≥ 半径 + 8px。
+- **`pareto_front` 标签**：原标签离点 7pt 且无引线，读不出对应关系；加 0.4pt 浅灰引线（`shrinkA=1.5, shrinkB=2.5`），拐点用同色系深金引线。
+
+### 24.3 又一个全库级裁剪缺陷（`bbox_extra_artists` 的第三个坑）
+
+`savefig(bbox_extra_artists=[...])` 时，matplotlib 的 `get_tightbbox` **只按名单**计算边界——不仅 figure 级文字（suptitle，P2 已修），连 `Axes` 本体也不在名单里。于是伸出坐标区的刻度文字被裁：雷达 PNG 里 "Response" 只剩 "Respons"（实测首列非白像素贴着 0）。
+
+修法：`style.save` 在登记 `fig.texts` / `fig.legends` 之后，再把 `fig.axes` 全部登记进同一份名单。轴刻度、轴标题随之回到 tight bbox。该修复对全库生效，重跑 104 张图（含辅助产物）图层级仍 0 error / 0 warn。
+
+### 24.4 打包元数据与版本控制
+
+- `pyproject.toml`：`0.1.0 → 0.2.0`，补 `readme` / `license` / `authors` / `keywords` / `classifiers`（Python 3.10–3.13）。
+- 新增 `LICENSE`（MIT）。作者与版权署名暂用 "mcmplot contributors"——如需挂个人或实验室名称，改这两处即可。
+- 新增 `.gitignore`：忽略 `build/`、`dist/`、`__pycache__` 等；**有意不忽略 `output/`**，因为 `test_check_docs` 直接数产物。
+- `git init -b main` + 首次提交 `68fe54a`（50 MB 左右，含 96 张示例 PNG/PDF 与 mined 统计）。`.github/workflows/ci.yml` 的"未生效"注释已改为"推送即生效"，并加入 great_lakes 重建步骤。
+
+### 24.5 验证
+
+| 口径 | 命令 | 结果 |
+|---|---|---|
+| 文档计数 | `python -m mcmplot.cli docs` | 65 图型 + 3 工作流 / **96 PNG / 十三组**一致 |
+| 全量回归 | `python tests/run_all.py` | **91 tests / 91 passed / 0 failed** |
+| 雷达图层级 | `--script radar_box_demo.py` / `radar_variants_demo.py` | 4 图 + 3 图，各 0 error / 0 warn |
+| 权衡图层级 | `--script tradeoff_demo.py` | 3 图 / 0 error / 0 warn（引线未触发 text_over_line） |
+| 五大湖图层级 | `--script examples/great_lakes/great_lakes_model.py` | 3 图 / 0 error / 0 warn |
+| 全库普查 | 遍历 `examples/*.py` + great_lakes | **104 图 / 0 error / 0 warn**（1 条 info 为 integration_demo 既有状态） |
+
+仍未拍板的一项：中文正文字体 SimSun 是否换 YaHei/SimHei；改了会影响所有中文示例的重排，建议单独一轮做。

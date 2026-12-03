@@ -464,6 +464,14 @@ def make_figures(results: dict, cfg: ModelConfig, outdir: str) -> List[str]:
     }).melt(id_vars="Stakeholder", var_name="Policy", value_name="Score")
     fig, ax = charts.grouped_bar(sdf, "Stakeholder", "Score", hue="Policy",
                                  title="Stakeholder satisfaction", ylabel="Score (0-1)")
+    # 满意度上限就是 1.0，图例默认"best"会压在最右侧柱子上（审查器 61% 重叠）。
+    # 顶部留 18% 空白，图例落在空白区，标题仍在图例下方居中。
+    ax.set_ylim(0, 1.18)
+    if ax.get_legend() is not None:
+        leg = ax.get_legend()
+        leg.set_loc("upper right")
+        leg.set_bbox_to_anchor(None)
+        leg.set_frame_on(False)
     paths += style.save(fig, "fig02_satisfaction", outdir=outdir)
 
     # 图3：敏感性扫描
