@@ -1,0 +1,398 @@
+[
+  {
+    "target": "01_workflow.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "02_ranking.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "03_grouped_bar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "04_line_band.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "05_sensitivity.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3848×1781 px, 600 dpi",
+        "detail": {
+          "width": 3848,
+          "height": 1781,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "06_acf_pacf.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1848×1288 px, 600 dpi",
+        "detail": {
+          "width": 1848,
+          "height": 1288,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "07_aic_heatmap.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "2010×1490 px, 600 dpi",
+        "detail": {
+          "width": 2010,
+          "height": 1490,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "08_corr.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "2289×2010 px, 600 dpi",
+        "detail": {
+          "width": 2289,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "09_grid_field.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3779×2010 px, 600 dpi",
+        "detail": {
+          "width": 3779,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "10_scatter_map.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3625×2010 px, 600 dpi",
+        "detail": {
+          "width": 3625,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "11_network.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1965×2010 px, 600 dpi",
+        "detail": {
+          "width": 1965,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "12_flow.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "13_radar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "2140×2124 px, 600 dpi",
+        "detail": {
+          "width": 2140,
+          "height": 2124,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "14_waterfall.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "15_pareto.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3855×2010 px, 600 dpi",
+        "detail": {
+          "width": 3855,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "16_scatter_fit.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1749×1490 px, 600 dpi",
+        "detail": {
+          "width": 1749,
+          "height": 1490,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "17_hist_kde.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1847×1490 px, 600 dpi",
+        "detail": {
+          "width": 1847,
+          "height": 1490,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "18_mindmap.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1891×2010 px, 600 dpi",
+        "detail": {
+          "width": 1891,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "_contact.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1260×1680 px",
+        "detail": {
+          "width": 1260,
+          "height": 1680,
+          "dpi": null
+        }
+      }
+    ]
+  }
+]

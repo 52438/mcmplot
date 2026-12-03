@@ -1,0 +1,884 @@
+[
+  {
+    "target": "01_stacked_bar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2244 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2244,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "02_stacked_100.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2244 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2244,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "03_stacked_area.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2244 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2244,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "04_signed_bars.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "05_violin.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "06_swarm.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1767×1490 px, 600 dpi",
+        "detail": {
+          "width": 1767,
+          "height": 1490,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "07_pair_matrix.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3858×3218 px, 600 dpi",
+        "detail": {
+          "width": 3858,
+          "height": 3218,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "08_ridge.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "09_parallel.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "10_treemap.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1965×2010 px, 600 dpi",
+        "detail": {
+          "width": 1965,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "11_funnel.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1749×1490 px, 600 dpi",
+        "detail": {
+          "width": 1749,
+          "height": 1490,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "12_sunburst.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1863×2010 px, 600 dpi",
+        "detail": {
+          "width": 1863,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "13_surface3d.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1850×1490 px, 600 dpi",
+        "detail": {
+          "width": 1850,
+          "height": 1490,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "14_wordcloud.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "compare_box_compare.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3254×1822 px, 600 dpi",
+        "detail": {
+          "width": 3254,
+          "height": 1822,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "compare_dual_metric_bars.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3665×2005 px, 600 dpi",
+        "detail": {
+          "width": 3665,
+          "height": 2005,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "compare_grouped_bar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3254×1822 px, 600 dpi",
+        "detail": {
+          "width": 3254,
+          "height": 1822,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "geo_ranking_bar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3267×3991 px, 600 dpi",
+        "detail": {
+          "width": 3267,
+          "height": 3991,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "geo_scatter_map.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3449×1748 px, 600 dpi",
+        "detail": {
+          "width": 3449,
+          "height": 1748,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "rel_changepoint_line.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3312×2148 px, 600 dpi",
+        "detail": {
+          "width": 3312,
+          "height": 2148,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "rel_pca_biplot.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3416×1935 px, 600 dpi",
+        "detail": {
+          "width": 3416,
+          "height": 1935,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "rel_scatter_fit.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1683×1473 px, 600 dpi",
+        "detail": {
+          "width": 1683,
+          "height": 1473,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "trend_forest_ci.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3188×1935 px, 600 dpi",
+        "detail": {
+          "width": 3188,
+          "height": 1935,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "trend_line_band.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3439×1980 px, 600 dpi",
+        "detail": {
+          "width": 3439,
+          "height": 1980,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "trend_ridge.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3070×1822 px, 600 dpi",
+        "detail": {
+          "width": 3070,
+          "height": 1822,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "AirPassengers_trend_01_line_band.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3320×1980 px, 600 dpi",
+        "detail": {
+          "width": 3320,
+          "height": 1980,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "AirPassengers_trend_02_seasonal_decomposition.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3798×4974 px, 600 dpi",
+        "detail": {
+          "width": 3798,
+          "height": 4974,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "california_cities_geography_01_scatter_map.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "2386×1918 px, 600 dpi",
+        "detail": {
+          "width": 2386,
+          "height": 1918,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "california_cities_geography_02_ranking_bar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3485×3991 px, 600 dpi",
+        "detail": {
+          "width": 3485,
+          "height": 3991,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "california_cities_ranking_01_ranking_bar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3485×3991 px, 600 dpi",
+        "detail": {
+          "width": 3485,
+          "height": 3991,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "california_cities_ranking_02_pareto.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3510×2226 px, 600 dpi",
+        "detail": {
+          "width": 3510,
+          "height": 2226,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_compare_01_ranking_bar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3548×2466 px, 600 dpi",
+        "detail": {
+          "width": 3548,
+          "height": 2466,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_compare_02_dual_metric_bars.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3623×2666 px, 600 dpi",
+        "detail": {
+          "width": 3623,
+          "height": 2666,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_compare_03_scatter_fit.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1739×1473 px, 600 dpi",
+        "detail": {
+          "width": 1739,
+          "height": 1473,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_distribution_01_hist_kde.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1789×1473 px, 600 dpi",
+        "detail": {
+          "width": 1789,
+          "height": 1473,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_distribution_02_kde_dist.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1831×1473 px, 600 dpi",
+        "detail": {
+          "width": 1831,
+          "height": 1473,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_relationship_01_scatter_fit.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1739×1473 px, 600 dpi",
+        "detail": {
+          "width": 1739,
+          "height": 1473,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_relationship_02_joint_scatter.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1984×1992 px, 600 dpi",
+        "detail": {
+          "width": 1984,
+          "height": 1992,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_relationship_03_pair_matrix.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3764×3165 px, 600 dpi",
+        "detail": {
+          "width": 3764,
+          "height": 3165,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "01_china_scatter.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3735×2010 px, 600 dpi",
+        "detail": {
+          "width": 3735,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "02_us_choropleth.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3792×2010 px, 600 dpi",
+        "detail": {
+          "width": 3792,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "03_world_robinson.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3824×1982 px, 600 dpi",
+        "detail": {
+          "width": 3824,
+          "height": 1982,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,296 @@
+[
+  {
+    "target": "AirPassengers_trend_01_line_band.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3320×1980 px, 600 dpi",
+        "detail": {
+          "width": 3320,
+          "height": 1980,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "AirPassengers_trend_02_seasonal_decomposition.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3798×4974 px, 600 dpi",
+        "detail": {
+          "width": 3798,
+          "height": 4974,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "california_cities_geography_01_scatter_map.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "2386×1918 px, 600 dpi",
+        "detail": {
+          "width": 2386,
+          "height": 1918,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "california_cities_geography_02_ranking_bar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3485×3991 px, 600 dpi",
+        "detail": {
+          "width": 3485,
+          "height": 3991,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "california_cities_ranking_01_ranking_bar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3485×3991 px, 600 dpi",
+        "detail": {
+          "width": 3485,
+          "height": 3991,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "california_cities_ranking_02_pareto.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3510×2226 px, 600 dpi",
+        "detail": {
+          "width": 3510,
+          "height": 2226,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_compare_01_ranking_bar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3548×2466 px, 600 dpi",
+        "detail": {
+          "width": 3548,
+          "height": 2466,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_compare_02_dual_metric_bars.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3623×2666 px, 600 dpi",
+        "detail": {
+          "width": 3623,
+          "height": 2666,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_compare_03_scatter_fit.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1739×1473 px, 600 dpi",
+        "detail": {
+          "width": 1739,
+          "height": 1473,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_distribution_01_hist_kde.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1789×1473 px, 600 dpi",
+        "detail": {
+          "width": 1789,
+          "height": 1473,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_distribution_02_kde_dist.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1831×1473 px, 600 dpi",
+        "detail": {
+          "width": 1831,
+          "height": 1473,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_relationship_01_scatter_fit.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1739×1473 px, 600 dpi",
+        "detail": {
+          "width": 1739,
+          "height": 1473,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_relationship_02_joint_scatter.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1984×1992 px, 600 dpi",
+        "detail": {
+          "width": 1984,
+          "height": 1992,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "mpg_ggplot2_relationship_03_pair_matrix.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3764×3165 px, 600 dpi",
+        "detail": {
+          "width": 3764,
+          "height": 3165,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  }
+]

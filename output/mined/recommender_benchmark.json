@@ -1,0 +1,208 @@
+{
+  "samples": 467,
+  "train": 350,
+  "test": 117,
+  "n_features": 31,
+  "label_distribution": {
+    "line_band": 38,
+    "hist_kde": 36,
+    "dual_metric_bars": 25,
+    "scatter_fit": 129,
+    "confusion_matrix": 7,
+    "kde_dist": 15,
+    "grouped_bar": 14,
+    "ridge": 7,
+    "box_compare": 13,
+    "ranking_bar": 48,
+    "pareto": 6,
+    "scatter_map": 117,
+    "workflow_diagram": 1,
+    "mindmap": 1,
+    "corr_heatmap": 5,
+    "stacked_area": 7,
+    "surface_3d": 1
+  },
+  "dropped_rare_classes": {
+    "workflow_diagram": 1,
+    "mindmap": 1,
+    "surface_3d": 1
+  },
+  "results": {
+    "decision_tree": {
+      "accuracy": 0.897,
+      "per_intent": {
+        "compare": {
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "composition": {
+          "n": 9,
+          "accuracy": 0.667
+        },
+        "consistency": {
+          "n": 8,
+          "accuracy": 0.875
+        },
+        "distribution": {
+          "n": 9,
+          "accuracy": 1.0
+        },
+        "flow": {
+          "n": 9,
+          "accuracy": 1.0
+        },
+        "geography": {
+          "n": 8,
+          "accuracy": 1.0
+        },
+        "grid": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "hierarchy": {
+          "n": 13,
+          "accuracy": 1.0
+        },
+        "prediction": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "ranking": {
+          "n": 11,
+          "accuracy": 1.0
+        },
+        "relationship": {
+          "n": 12,
+          "accuracy": 0.917
+        },
+        "trend": {
+          "n": 9,
+          "accuracy": 0.778
+        },
+        "uncertainty": {
+          "n": 8,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "random_forest": {
+      "accuracy": 0.803,
+      "per_intent": {
+        "compare": {
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "composition": {
+          "n": 9,
+          "accuracy": 0.667
+        },
+        "consistency": {
+          "n": 8,
+          "accuracy": 0.375
+        },
+        "distribution": {
+          "n": 9,
+          "accuracy": 1.0
+        },
+        "flow": {
+          "n": 9,
+          "accuracy": 1.0
+        },
+        "geography": {
+          "n": 8,
+          "accuracy": 1.0
+        },
+        "grid": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "hierarchy": {
+          "n": 13,
+          "accuracy": 1.0
+        },
+        "prediction": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "ranking": {
+          "n": 11,
+          "accuracy": 1.0
+        },
+        "relationship": {
+          "n": 12,
+          "accuracy": 0.833
+        },
+        "trend": {
+          "n": 9,
+          "accuracy": 0.778
+        },
+        "uncertainty": {
+          "n": 8,
+          "accuracy": 0.375
+        }
+      }
+    },
+    "baseline_intent_mode": {
+      "accuracy": 0.479,
+      "per_intent": {
+        "compare": {
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "composition": {
+          "n": 9,
+          "accuracy": 0.444
+        },
+        "consistency": {
+          "n": 8,
+          "accuracy": 0.75
+        },
+        "distribution": {
+          "n": 9,
+          "accuracy": 1.0
+        },
+        "flow": {
+          "n": 9,
+          "accuracy": 0.333
+        },
+        "geography": {
+          "n": 8,
+          "accuracy": 0.125
+        },
+        "grid": {
+          "n": 3,
+          "accuracy": 0.333
+        },
+        "hierarchy": {
+          "n": 13,
+          "accuracy": 0.231
+        },
+        "prediction": {
+          "n": 8,
+          "accuracy": 0.5
+        },
+        "ranking": {
+          "n": 11,
+          "accuracy": 0.364
+        },
+        "relationship": {
+          "n": 12,
+          "accuracy": 1.0
+        },
+        "trend": {
+          "n": 9,
+          "accuracy": 0.111
+        },
+        "uncertainty": {
+          "n": 8,
+          "accuracy": 0.5
+        }
+      }
+    }
+  },
+  "best_model": "decision_tree",
+  "baseline_accuracy": 0.479,
+  "best_accuracy": 0.897,
+  "verdict": "可用作规则版的快速代理",
+  "caveat": "标签由规则蒸馏而来，模型上限受规则版约束；不代表学到了新的制图审美。"
+}

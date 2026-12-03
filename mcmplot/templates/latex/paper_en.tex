@@ -1,0 +1,51 @@
+% !TeX program = xelatex
+% English paper skeleton (article) — same structure as build_paper(language="en")
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+\graphicspath{{./}}
+
+\title{Paper Title}
+\author{Author \quad Affiliation}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Abstract text. Cross-reference figures with \texttt{$\backslash$ref\{fig:...\}}
+and tables with \texttt{$\backslash$ref\{tab:...\}}.
+\end{abstract}
+
+\section{Introduction}
+Background and research question.
+
+\section{Methods}
+Example equation:
+\begin{equation}
+  A = R \cdot K \cdot LS \cdot C \cdot P
+  \label{eq:rusle}
+\end{equation}
+As shown in Eq.~\ref{eq:rusle} \ldots
+
+\section{Results}
+% Paste figure_block(...) output here:
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.85\linewidth]{your_figure.pdf}
+%   \caption{Caption}
+%   \label{fig:your-figure}
+% \end{figure}
+
+\section{Conclusion}
+Conclusions and outlook.
+
+\section{Figure and Table Index}
+Figure~\ref{fig:your-figure} (uncomment the block above to activate).
+
+\end{document}

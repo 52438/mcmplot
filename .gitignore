@@ -1,0 +1,16 @@
+# 构建产物
+build/
+dist/
+*.egg-info/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 临时诊断图（不属于示例口径）
+output/_diag_label.png
+
+# 注意：output/ 下的示例 PNG / PDF 与 output/mined/*.json **必须提交**。
+# tests/test_check_docs.py 直接数 output/ 里的张数，CI 也依赖这些产物；
+# 忽略它们会让回归和文档校验在干净环境里必然失败。

@@ -1,0 +1,47 @@
+\title{mcmplot 图集装配与引用体检演示}
+\author{Junhe Xu}
+\date{\today}
+\documentclass[UTF8]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+\graphicspath{{./}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+演示多图统一编号、caption 生成，以及成稿后的孤儿图检查。
+\end{abstract}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\linewidth]{01_tornado.pdf}
+  \caption{各参数扰动对目标值的影响（敏感性分析）}
+  \label{fig:01-tornado}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\linewidth]{02_fan.pdf}
+  \caption{预测区间随预见期张开（80\% / 50\%）}
+  \label{fig:02-fan}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\linewidth]{03_pareto_front.pdf}
+  \caption{成本—效益帕累托前沿与拐点方案}
+  \label{fig:03-pareto-front}
+\end{figure}
+
+\section{结果与讨论}
+参数敏感性分析见图~\ref{fig:01-tornado}，不同预见期的预测区间见图~\ref{fig:02-fan}。
+
+
+\section{图表索引}
+图~\ref{fig:01-tornado}；图~\ref{fig:02-fan}；图~\ref{fig:03-pareto-front}。
+
+\end{document}

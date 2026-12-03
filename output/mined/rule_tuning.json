@@ -1,0 +1,92 @@
+{
+  "files": 11,
+  "train_files": 8,
+  "test_files": 3,
+  "test_file_names": [
+    "AirPassengers.csv",
+    "president_heights.csv",
+    "state-abbrevs.csv"
+  ],
+  "paper_counts": {
+    "map": 5,
+    "line_trend": 5,
+    "cluster_pca": 4,
+    "distribution": 4,
+    "mindmap_flow": 1,
+    "radar": 1,
+    "network": 1,
+    "bar_count": 1,
+    "composition": 1,
+    "wordcloud": 1,
+    "scatter": 1
+  },
+  "chart_weights": {
+    "acf_pacf": 1.0,
+    "box_compare": 0.8982,
+    "corr_heatmap": 0.8982,
+    "dual_metric_bars": 0.3869,
+    "facet_panel": 1.0,
+    "flow_diagram": 0.3869,
+    "funnel": 0.3869,
+    "grid_field": 1.0,
+    "grouped_bar": 0.3869,
+    "hist_kde": 0.8982,
+    "joint_scatter": 0.8982,
+    "kde_dist": 0.8982,
+    "line_band": 1.0,
+    "mindmap": 0.3869,
+    "network_graph": 0.3869,
+    "pair_matrix": 0.8982,
+    "parallel_coords": 0.8982,
+    "pareto": 0.3869,
+    "qq_plot": 0.8982,
+    "radar_compare": 0.3869,
+    "ranking_bar": 0.3869,
+    "ridge": 0.8982,
+    "scatter_fit": 0.3869,
+    "scatter_map": 1.0,
+    "sensitivity_sweep": 1.0,
+    "signed_bars": 0.3869,
+    "stacked_area": 1.0,
+    "stacked_bar": 0.3869,
+    "sunburst": 0.3869,
+    "swarm": 0.8982,
+    "treemap": 0.3869,
+    "violin_compare": 0.8982,
+    "workflow_diagram": 0.3869
+  },
+  "baseline_train": {
+    "n": 104,
+    "alignment": 0.4984,
+    "intent_match": 0.5,
+    "n_changed": 0,
+    "changes": []
+  },
+  "baseline_test": {
+    "n": 27,
+    "alignment": 0.7162,
+    "intent_match": 0.4074,
+    "n_changed": 0,
+    "changes": []
+  },
+  "best_train": null,
+  "chosen": {
+    "lam": 0.0,
+    "eps": 0.0,
+    "mismatch_only": true
+  },
+  "tuned_test": {
+    "n": 27,
+    "alignment": 0.7162,
+    "intent_match": 0.4074,
+    "n_changed": 0,
+    "changes": []
+  },
+  "delta_test": {
+    "alignment": 0.0,
+    "intent_match": 0.0
+  },
+  "accept": false,
+  "verdict": "未通过留出集验证：保留规则版原排序，不写配置",
+  "caveat": "论文图型频率仅来自 4/24 篇有文本层的论文、43 条图题，只能作同分弱裁决，不可外推为总体分布。"
+}

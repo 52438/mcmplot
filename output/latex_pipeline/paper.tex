@@ -1,0 +1,65 @@
+\title{mcmplot 与 LaTeX 联动自动生成示例}
+\author{Junhe Xu}
+\date{\today}
+\documentclass[UTF8]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+\graphicspath{{./}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+本文演示从真实数据自动出图、生成 LaTeX 段落并编译为 PDF 的完整流程。
+\end{abstract}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{AirPassengers_trend_line_band.pdf}
+  \caption{1949–1960 年月度乘客量呈持续增长趋势}
+  \label{fig:AirPassengers}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{mpg_ggplot2_compare_ranking_bar.pdf}
+  \caption{不同厂商油耗指标的分组比较}
+  \label{fig:mpg-ggplot2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\linewidth]{california_cities_geography_scatter_map.pdf}
+  \caption{加州城市海拔空间分布}
+  \label{fig:california-cities}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lc}
+    \toprule
+    数据集 & 命中图型 \\
+    \midrule
+    AirPassengers & line\_band \\
+    mpg\_ggplot2 & ranking\_bar \\
+    california\_cities & scatter\_map \\
+    \bottomrule
+  \end{tabular}
+  \caption{推荐器命中记录}
+  \label{tab:recommendations}
+\end{table}
+
+\section{方法}
+本文使用 mcmplot 规则推荐器，按数据画像与分析意图选择图型。
+所有图均为矢量 PDF，可由 LaTeX 的图形宏包直接嵌入。
+
+\section{自动化流程}
+$\bullet$ AirPassengers.csv → line\_band（评分 7.50） \\$\bullet$ mpg\_ggplot2.csv → ranking\_bar（评分 7.20） \\$\bullet$ california\_cities.csv → scatter\_map（评分 8.00）
+
+\section{图表索引}
+图~\ref{fig:AirPassengers}；图~\ref{fig:mpg-ggplot2}；图~\ref{fig:california-cities}；表~\ref{tab:recommendations}。
+
+\end{document}

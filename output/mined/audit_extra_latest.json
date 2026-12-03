@@ -1,0 +1,296 @@
+[
+  {
+    "target": "01_stacked_bar.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2244 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2244,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "02_stacked_100.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2244 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2244,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "03_stacked_area.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2244 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2244,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "04_signed_bars.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "05_violin.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "06_swarm.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1767×1490 px, 600 dpi",
+        "detail": {
+          "width": 1767,
+          "height": 1490,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "07_pair_matrix.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3858×3218 px, 600 dpi",
+        "detail": {
+          "width": 3858,
+          "height": 3218,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "08_ridge.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "09_parallel.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "10_treemap.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1965×2010 px, 600 dpi",
+        "detail": {
+          "width": 1965,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "11_funnel.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1749×1490 px, 600 dpi",
+        "detail": {
+          "width": 1749,
+          "height": 1490,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "12_sunburst.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1863×2010 px, 600 dpi",
+        "detail": {
+          "width": 1863,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "13_surface3d.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "1850×1490 px, 600 dpi",
+        "detail": {
+          "width": 1850,
+          "height": 1490,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "14_wordcloud.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3558×2010 px, 600 dpi",
+        "detail": {
+          "width": 3558,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  }
+]

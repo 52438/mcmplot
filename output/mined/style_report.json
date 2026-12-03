@@ -1,0 +1,848 @@
+{
+  "papers": 25,
+  "total_pages": 650,
+  "top_colors": [
+    {
+      "hex": "#C1E5F5",
+      "papers": 25,
+      "pixels": 39277,
+      "saturation": 0.722,
+      "lightness": 0.859
+    },
+    {
+      "hex": "#E9F8F5",
+      "papers": 25,
+      "pixels": 32673,
+      "saturation": 0.517,
+      "lightness": 0.943
+    },
+    {
+      "hex": "#D5E7F3",
+      "papers": 25,
+      "pixels": 26182,
+      "saturation": 0.556,
+      "lightness": 0.894
+    },
+    {
+      "hex": "#C7E6E8",
+      "papers": 25,
+      "pixels": 23690,
+      "saturation": 0.418,
+      "lightness": 0.845
+    },
+    {
+      "hex": "#BFD1E2",
+      "papers": 25,
+      "pixels": 20827,
+      "saturation": 0.376,
+      "lightness": 0.818
+    },
+    {
+      "hex": "#C1DBED",
+      "papers": 25,
+      "pixels": 18579,
+      "saturation": 0.55,
+      "lightness": 0.843
+    },
+    {
+      "hex": "#E5ECF6",
+      "papers": 25,
+      "pixels": 16753,
+      "saturation": 0.486,
+      "lightness": 0.931
+    },
+    {
+      "hex": "#D3EAE0",
+      "papers": 25,
+      "pixels": 16002,
+      "saturation": 0.354,
+      "lightness": 0.873
+    },
+    {
+      "hex": "#E1EFD7",
+      "papers": 25,
+      "pixels": 14200,
+      "saturation": 0.429,
+      "lightness": 0.89
+    },
+    {
+      "hex": "#B8CBDE",
+      "papers": 25,
+      "pixels": 12031,
+      "saturation": 0.365,
+      "lightness": 0.796
+    },
+    {
+      "hex": "#D6E9D5",
+      "papers": 25,
+      "pixels": 11916,
+      "saturation": 0.312,
+      "lightness": 0.875
+    },
+    {
+      "hex": "#A6C7D9",
+      "papers": 25,
+      "pixels": 10531,
+      "saturation": 0.402,
+      "lightness": 0.751
+    },
+    {
+      "hex": "#F1ECE1",
+      "papers": 25,
+      "pixels": 10513,
+      "saturation": 0.364,
+      "lightness": 0.914
+    },
+    {
+      "hex": "#DBF5F5",
+      "papers": 25,
+      "pixels": 9301,
+      "saturation": 0.565,
+      "lightness": 0.91
+    },
+    {
+      "hex": "#D4DAE6",
+      "papers": 25,
+      "pixels": 9133,
+      "saturation": 0.265,
+      "lightness": 0.867
+    },
+    {
+      "hex": "#E8F2E1",
+      "papers": 25,
+      "pixels": 9052,
+      "saturation": 0.395,
+      "lightness": 0.916
+    },
+    {
+      "hex": "#D2F3EC",
+      "papers": 25,
+      "pixels": 8713,
+      "saturation": 0.579,
+      "lightness": 0.888
+    },
+    {
+      "hex": "#C8D6DE",
+      "papers": 25,
+      "pixels": 8581,
+      "saturation": 0.25,
+      "lightness": 0.827
+    }
+  ],
+  "top_vector_colors": [
+    {
+      "hex": "#467886",
+      "papers": 2,
+      "pixels": 22,
+      "saturation": 0.314,
+      "lightness": 0.4
+    },
+    {
+      "hex": "#333F50",
+      "papers": 1,
+      "pixels": 18,
+      "saturation": 0.221,
+      "lightness": 0.257
+    },
+    {
+      "hex": "#92D050",
+      "papers": 1,
+      "pixels": 2,
+      "saturation": 0.577,
+      "lightness": 0.565
+    },
+    {
+      "hex": "#129E6E",
+      "papers": 1,
+      "pixels": 2,
+      "saturation": 0.795,
+      "lightness": 0.345
+    },
+    {
+      "hex": "#17375E",
+      "papers": 1,
+      "pixels": 2,
+      "saturation": 0.607,
+      "lightness": 0.229
+    },
+    {
+      "hex": "#112E6C",
+      "papers": 1,
+      "pixels": 2,
+      "saturation": 0.728,
+      "lightness": 0.245
+    },
+    {
+      "hex": "#9BBB59",
+      "papers": 1,
+      "pixels": 1,
+      "saturation": 0.419,
+      "lightness": 0.541
+    },
+    {
+      "hex": "#D6FBED",
+      "papers": 1,
+      "pixels": 1,
+      "saturation": 0.822,
+      "lightness": 0.912
+    }
+  ],
+  "font_sizes": [
+    {
+      "size": 12.0,
+      "chars": 242440
+    },
+    {
+      "size": 11.0,
+      "chars": 16617
+    },
+    {
+      "size": 10.5,
+      "chars": 5312
+    },
+    {
+      "size": 14.0,
+      "chars": 2022
+    },
+    {
+      "size": 16.0,
+      "chars": 1521
+    },
+    {
+      "size": 8.0,
+      "chars": 1177
+    },
+    {
+      "size": 14.5,
+      "chars": 909
+    },
+    {
+      "size": 9.0,
+      "chars": 776
+    },
+    {
+      "size": 18.0,
+      "chars": 657
+    },
+    {
+      "size": 17.0,
+      "chars": 532
+    },
+    {
+      "size": 8.5,
+      "chars": 225
+    },
+    {
+      "size": 22.0,
+      "chars": 152
+    }
+  ],
+  "figure_ratio": {
+    "count": 633,
+    "q1": 0.707,
+    "median": 0.773,
+    "q3": 0.773
+  },
+  "per_paper": [
+    {
+      "paper": "2024A_2400996.pdf",
+      "pages": 24,
+      "top_colors": [
+        "#EDB7C9",
+        "#7FE6E7",
+        "#C1C22B",
+        "#EABA30",
+        "#F9FA14",
+        "#3D26A8",
+        "#4273C5",
+        "#D6E9D5",
+        "#42CA8B",
+        "#EEB8CA",
+        "#1BAADE",
+        "#F5ED21",
+        "#5ACC77",
+        "#698FD1",
+        "#E8F2E1",
+        "#E5F1DD",
+        "#E1EFD7",
+        "#E2EFD9"
+      ]
+    },
+    {
+      "paper": "2025A_2500836.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#BFEBD3",
+        "#E5F6DA",
+        "#D5E7F3",
+        "#F9FB14",
+        "#DBF5F5",
+        "#CCF6ED",
+        "#E6F7DB",
+        "#D2D6F9",
+        "#B9D7EA",
+        "#FCF9EA",
+        "#CBF6ED",
+        "#CAD7F9",
+        "#BFD3F8",
+        "#E4F6DA",
+        "#D3E6F2",
+        "#E6F6DA",
+        "#E7F8DC",
+        "#CDF7EE"
+      ]
+    },
+    {
+      "paper": "2025A_2501567.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#CCF6ED",
+        "#CDF6ED",
+        "#CBF6ED",
+        "#CCF6EE",
+        "#CDF5ED",
+        "#CCE0CC",
+        "#CCF5ED",
+        "#CBF5EC",
+        "#CDF7EE",
+        "#D8EDFB",
+        "#CBF6EE",
+        "#CDF5EE",
+        "#CDF6EE",
+        "#CBF5ED",
+        "#C4EEE5",
+        "#CCECFC",
+        "#CCF7EE",
+        "#CCF5EC"
+      ]
+    },
+    {
+      "paper": "2025A_2501909.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#CCF6ED",
+        "#F9D6D6",
+        "#CBF6ED",
+        "#DCF9DD",
+        "#CDF6ED",
+        "#E3EAF2",
+        "#CCF5ED",
+        "#CDF5ED",
+        "#CCF5EC",
+        "#CDF7EE",
+        "#EFCFCF",
+        "#FAD7D7",
+        "#CBF6EE",
+        "#CBF5EC",
+        "#DEC680",
+        "#CCF6EE",
+        "#F0D68C",
+        "#CEF8EF"
+      ]
+    },
+    {
+      "paper": "2025A_2504218.pdf",
+      "pages": 26,
+      "top_colors": [
+        "#CCF6ED",
+        "#9CD7E4",
+        "#E0E4F1",
+        "#CDF6ED",
+        "#D6E4F1",
+        "#CBF6ED",
+        "#E5EAF8",
+        "#FBA06F",
+        "#CCF6EE",
+        "#F7D6BC",
+        "#CDF7EE",
+        "#CCF5ED",
+        "#CDF5ED",
+        "#BBCFC3",
+        "#F9CE9B",
+        "#CBEBFC",
+        "#CBF6EE",
+        "#E18083"
+      ]
+    },
+    {
+      "paper": "2025B_2501687.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#B8CBDE",
+        "#CCF6ED",
+        "#B9CBDF",
+        "#BFD1E2",
+        "#B9CCDF",
+        "#A4B1BC",
+        "#A5B1BD",
+        "#BFD0E1",
+        "#9CACBC",
+        "#CBD9E7",
+        "#A6B2BD",
+        "#A3B0BB",
+        "#CDF6ED",
+        "#C9D7E6",
+        "#CAD8E7",
+        "#C0D1E2",
+        "#C3D4E4",
+        "#CBF6ED"
+      ]
+    },
+    {
+      "paper": "2025B_2502617.pdf",
+      "pages": 26,
+      "top_colors": [
+        "#A6CCB7",
+        "#D2E9DF",
+        "#E1ECF3",
+        "#E7F8F3",
+        "#E7F1F7",
+        "#E2EDF4",
+        "#084081",
+        "#CCF6ED",
+        "#E4EEF5",
+        "#E8F9F4",
+        "#E5EFF6",
+        "#E7F0F7",
+        "#E9FAF5",
+        "#E3EEF5",
+        "#E6F0F7",
+        "#E6F0F6",
+        "#EAFBF6",
+        "#E5EFF5"
+      ]
+    },
+    {
+      "paper": "2025B_2503268.pdf",
+      "pages": 26,
+      "top_colors": [
+        "#CCF6ED",
+        "#3581B9",
+        "#3C8ABE",
+        "#3783BA",
+        "#053061",
+        "#559EC9",
+        "#144D8A",
+        "#2D76B4",
+        "#083669",
+        "#BEBCD4",
+        "#F9C3A9",
+        "#1F62A7",
+        "#67001F",
+        "#B5D7E8",
+        "#95ACA3",
+        "#BC778C",
+        "#CBF6ED",
+        "#BC768B"
+      ]
+    },
+    {
+      "paper": "2025B_2504448.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#D8BFD8",
+        "#ADD8E6",
+        "#CCF6ED",
+        "#CDEBF2",
+        "#B2A7D2",
+        "#CDF6ED",
+        "#E0E4F1",
+        "#B3A8D3",
+        "#CBF6ED",
+        "#4A78A6",
+        "#CDF5ED",
+        "#D9C0D9",
+        "#EFE6F6",
+        "#CCF6EE",
+        "#F0E7F7",
+        "#E3D1EA",
+        "#A1D8EB",
+        "#7F6AA0"
+      ]
+    },
+    {
+      "paper": "2025C_2500759.pdf",
+      "pages": 26,
+      "top_colors": [
+        "#CCF6ED",
+        "#B8D7B0",
+        "#CBF6ED",
+        "#CDF6ED",
+        "#4682B4",
+        "#ADC2DD",
+        "#CDF7EE",
+        "#CCF5ED",
+        "#A6C278",
+        "#B9D8B1",
+        "#CCF6EE",
+        "#CBF5EC",
+        "#6B9BB5",
+        "#D0D7EC",
+        "#CDF5ED",
+        "#CCF5EC",
+        "#DFE7F2",
+        "#D6DCEE"
+      ]
+    },
+    {
+      "paper": "2025C_2501869.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#CCF6ED",
+        "#CDF6ED",
+        "#CBF6ED",
+        "#CBF5EC",
+        "#CCF5ED",
+        "#CCF5EC",
+        "#CDF5ED",
+        "#CCF6EE",
+        "#CBEBFC",
+        "#CCF7EE",
+        "#CBF6EE",
+        "#CBF5ED",
+        "#D1EBFB",
+        "#CBF6EC",
+        "#C9EAFC",
+        "#CDF7EE",
+        "#CAEBFC",
+        "#BEDFF6"
+      ]
+    },
+    {
+      "paper": "2025C_2503389.pdf",
+      "pages": 26,
+      "top_colors": [
+        "#CCF6ED",
+        "#023858",
+        "#6CBC6E",
+        "#2F837F",
+        "#CBF6ED",
+        "#CDF6ED",
+        "#045F95",
+        "#A4D3EE",
+        "#5A3621",
+        "#013757",
+        "#CCF6EE",
+        "#CBEBFC",
+        "#5E3B26",
+        "#5C3925",
+        "#5EA0CA",
+        "#A5D4EF",
+        "#0D75B3",
+        "#0A73B2"
+      ]
+    },
+    {
+      "paper": "2025C_2505964.pdf",
+      "pages": 31,
+      "top_colors": [
+        "#CCF6ED",
+        "#A8D3E4",
+        "#CDF6ED",
+        "#A9D3E4",
+        "#CBF6ED",
+        "#A9D4E4",
+        "#CCF6EE",
+        "#CDF5ED",
+        "#B2E8B2",
+        "#ADE7AD",
+        "#CDF7EE",
+        "#B1E8B1",
+        "#B0E8B0",
+        "#CBF5EC",
+        "#AAD4E4",
+        "#CCF5ED",
+        "#AFE8AF",
+        "#ABD5E5"
+      ]
+    },
+    {
+      "paper": "2025D_2504188.pdf",
+      "pages": 26,
+      "top_colors": [
+        "#CCF6ED",
+        "#D9E2F3",
+        "#A4ADF2",
+        "#EF822F",
+        "#CDF6ED",
+        "#C1D8E8",
+        "#D8E1F3",
+        "#CBF6ED",
+        "#5A9AD5",
+        "#5B9BD5",
+        "#DBE4F4",
+        "#D5DFF2",
+        "#CCF5ED",
+        "#CCF6EE",
+        "#CBF5EC",
+        "#CCF5EC",
+        "#E6ECF7",
+        "#CDF5ED"
+      ]
+    },
+    {
+      "paper": "2025D_2507692.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#CCF6ED",
+        "#B3CDF2",
+        "#CDF6ED",
+        "#EDECFB",
+        "#CBF6ED",
+        "#CDF5ED",
+        "#CCF6EE",
+        "#B1CBF0",
+        "#AAD3DF",
+        "#E4B2CB",
+        "#B2CCF1",
+        "#4224CD",
+        "#CCF5ED",
+        "#CBF5EC",
+        "#E6D7D2",
+        "#CBF6EE",
+        "#CDF6EE",
+        "#CDF7EE"
+      ]
+    },
+    {
+      "paper": "2025D_2516219.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#C1E5F5",
+        "#C7E6E8",
+        "#C2E6F6",
+        "#C8E7E9",
+        "#C9E8EA",
+        "#C2E7F7",
+        "#C8E6E8",
+        "#C6E5E7",
+        "#C7E5E7",
+        "#C3E8F8",
+        "#CCF6ED",
+        "#CAE9EB",
+        "#CBE9EB",
+        "#C1E6F6",
+        "#0173B2",
+        "#C3E7F8",
+        "#C2E6F7",
+        "#C8E6E9"
+      ]
+    },
+    {
+      "paper": "2025D_2519935.pdf",
+      "pages": 27,
+      "top_colors": [
+        "#DCCFE1",
+        "#FCE3CE",
+        "#B8A8CF",
+        "#F9D4BB",
+        "#CCF6ED",
+        "#FBE5D6",
+        "#ECC0A5",
+        "#DDD0E2",
+        "#BBCCEA",
+        "#DBEAFA",
+        "#ECA283",
+        "#F5D5AC",
+        "#B4B0D2",
+        "#DBCEE0",
+        "#8A8CBF",
+        "#CBF6ED",
+        "#BAC7D4",
+        "#FCE2CD"
+      ]
+    },
+    {
+      "paper": "2025E_2502355.pdf",
+      "pages": 26,
+      "top_colors": [
+        "#E8FBE8",
+        "#CCF6ED",
+        "#E5F8E5",
+        "#E6F9E6",
+        "#CBF6ED",
+        "#E7FAE7",
+        "#CDF6ED",
+        "#D0F1EA",
+        "#F3FAEA",
+        "#D2E7E4",
+        "#E9F8F5",
+        "#F4EC99",
+        "#EDF7DF",
+        "#CDF7EE",
+        "#DCECEA",
+        "#E4F7E4",
+        "#F4EC9B",
+        "#E6F2CC"
+      ]
+    },
+    {
+      "paper": "2025E_2508861.pdf",
+      "pages": 27,
+      "top_colors": [
+        "#E6F1DE",
+        "#CCF6ED",
+        "#E9F3E3",
+        "#AAD18D",
+        "#A8D08A",
+        "#E8F3E0",
+        "#A9D18C",
+        "#E9F3E2",
+        "#CFFCAD",
+        "#CDF7EE",
+        "#CDF6ED",
+        "#C4DFB1",
+        "#D8F7C2",
+        "#CBF6ED",
+        "#E8F3E1",
+        "#C1E2F4",
+        "#DEEDD4",
+        "#EBF5E5"
+      ]
+    },
+    {
+      "paper": "2025E_2515136.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#CCF6ED",
+        "#E7ECF7",
+        "#FAF2E2",
+        "#E6EBF6",
+        "#AAEB7E",
+        "#FBE9B3",
+        "#FAF2E3",
+        "#CDF6ED",
+        "#CBF6ED",
+        "#EBF5E5",
+        "#FBBB3B",
+        "#CCF6EE",
+        "#DAE3F5",
+        "#F8B83D",
+        "#E8EDF8",
+        "#CBF5EC",
+        "#FBDCA5",
+        "#FBDDA6"
+      ]
+    },
+    {
+      "paper": "2025E_2517273.pdf",
+      "pages": 26,
+      "top_colors": [
+        "#EDF4FC",
+        "#CCF6ED",
+        "#253A97",
+        "#CDF6ED",
+        "#2CA1C2",
+        "#CBF6ED",
+        "#A8D18D",
+        "#081C57",
+        "#CCF6EE",
+        "#CDF5ED",
+        "#CDF7EE",
+        "#CBF5EC",
+        "#64C3BF",
+        "#CCF5ED",
+        "#B2E1B7",
+        "#226DB0",
+        "#1B2B80",
+        "#CDF6EE"
+      ]
+    },
+    {
+      "paper": "2025F_2504223.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#90CCCC",
+        "#F1ECE1",
+        "#C07589",
+        "#C2768B",
+        "#56B4E8",
+        "#7987D6",
+        "#F8D9BD",
+        "#91CBCC",
+        "#C1DBED",
+        "#8FCCCC",
+        "#F0EBE0",
+        "#C1758A",
+        "#F1EBE0",
+        "#F3EEE3",
+        "#E59592",
+        "#C07489",
+        "#90CCCB",
+        "#F1ECE0"
+      ]
+    },
+    {
+      "paper": "2025F_2507789.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#D4DAE6",
+        "#E5ECF6",
+        "#59C3F5",
+        "#52C16A",
+        "#00AEFC",
+        "#869EE4",
+        "#E4D7CF",
+        "#E7EBF6",
+        "#DE4F05",
+        "#A2BBF1",
+        "#A2BBF3",
+        "#F7CD45",
+        "#B63C03",
+        "#C15D55",
+        "#E5EBF7",
+        "#C3AEB3",
+        "#A2BCEF",
+        "#C05E55"
+      ]
+    },
+    {
+      "paper": "2025F_2513705.pdf",
+      "pages": 33,
+      "top_colors": [
+        "#00635C",
+        "#FC7904",
+        "#90C9D0",
+        "#89C18F",
+        "#F47297",
+        "#D4026B",
+        "#8186C7",
+        "#01B0F1",
+        "#DA82E8",
+        "#6DABD0",
+        "#ADD194",
+        "#D780E6",
+        "#8DC7DB",
+        "#70AC48",
+        "#E6AAAA",
+        "#5FCFC6",
+        "#E6A9A9",
+        "#F17094"
+      ]
+    },
+    {
+      "paper": "2025F_2517199.pdf",
+      "pages": 25,
+      "top_colors": [
+        "#1F77B4",
+        "#2CA02C",
+        "#E9F8F5",
+        "#CC7AF4",
+        "#F77189",
+        "#AE9D31",
+        "#2CA12C",
+        "#38A9C5",
+        "#33B07A",
+        "#800A0A",
+        "#7E98AB",
+        "#3C7196",
+        "#1A75B4",
+        "#1873B2",
+        "#9AB09A",
+        "#239323",
+        "#29A129",
+        "#469546"
+      ]
+    }
+  ]
+}

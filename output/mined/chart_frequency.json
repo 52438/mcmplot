@@ -1,0 +1,384 @@
+{
+  "papers_total": 24,
+  "papers_with_text_layer": 4,
+  "papers_without_text_layer": 20,
+  "no_text_layer_examples": [
+    "2025A_2500836.pdf",
+    "2025A_2501567.pdf",
+    "2025A_2501909.pdf",
+    "2025A_2504218.pdf",
+    "2025B_2501687.pdf",
+    "2025B_2502617.pdf",
+    "2025B_2503268.pdf",
+    "2025B_2504448.pdf"
+  ],
+  "captions_extracted": 43,
+  "primary_counts": {
+    "map": 5,
+    "line_trend": 5,
+    "cluster_pca": 4,
+    "distribution": 4,
+    "mindmap_flow": 1,
+    "radar": 1,
+    "network": 1,
+    "bar_count": 1,
+    "composition": 1,
+    "wordcloud": 1,
+    "scatter": 1
+  },
+  "all_keyword_counts": {
+    "map": 5,
+    "line_trend": 5,
+    "distribution": 5,
+    "cluster_pca": 4,
+    "bar_count": 2,
+    "mindmap_flow": 1,
+    "radar": 1,
+    "network": 1,
+    "composition": 1,
+    "wordcloud": 1,
+    "scatter": 1
+  },
+  "unclassified": 18,
+  "per_paper": [
+    {
+      "paper": "2025F_2504223.pdf",
+      "chars": 51827,
+      "captions": [
+        {
+          "number": 1,
+          "title": "Mind Map",
+          "primary": "mindmap_flow",
+          "hits": [
+            "mindmap_flow"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Number of crimes reported worldwide from 2005 to 2024",
+          "primary": "map",
+          "hits": [
+            "map",
+            "bar_count"
+          ]
+        },
+        {
+          "number": 3,
+          "title": "2024 GCI Chart",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 2,
+          "title": "shows the high incidence of cybercrime around the world, with particularly signiﬁcant clusters in North America and Western Europe. The extreme values",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 4,
+          "title": "Clustering of attacking and victim countries",
+          "primary": "cluster_pca",
+          "hits": [
+            "cluster_pca"
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Clustering Type",
+          "primary": "cluster_pca",
+          "hits": [
+            "cluster_pca"
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Parallel Trend Test",
+          "primary": "line_trend",
+          "hits": [
+            "line_trend"
+          ]
+        },
+        {
+          "number": 7,
+          "title": "Placebo test",
+          "primary": "line_trend",
+          "hits": [
+            "line_trend"
+          ]
+        },
+        {
+          "number": 8,
+          "title": "β1Policy Effect Radar Chart",
+          "primary": "radar",
+          "hits": [
+            "radar"
+          ]
+        },
+        {
+          "number": 9,
+          "title": "Kaplan-Meier survival curve",
+          "primary": "line_trend",
+          "hits": [
+            "line_trend"
+          ]
+        },
+        {
+          "number": 10,
+          "title": "Attacking Country Forest Map",
+          "primary": "map",
+          "hits": [
+            "map"
+          ]
+        },
+        {
+          "number": 11,
+          "title": "Forest map of victim countries 1",
+          "primary": "map",
+          "hits": [
+            "map"
+          ]
+        },
+        {
+          "number": 12,
+          "title": "Structural equation model diagram of the impact of cybercrime",
+          "primary": "network",
+          "hits": [
+            "network"
+          ]
+        },
+        {
+          "number": 13,
+          "title": "Sensitivity analysis",
+          "primary": "line_trend",
+          "hits": [
+            "line_trend"
+          ]
+        }
+      ]
+    },
+    {
+      "paper": "2025F_2507789.pdf",
+      "chars": 47553,
+      "captions": [
+        {
+          "number": 2,
+          "title": "Generating and Restricting Relationship",
+          "primary": null,
+          "hits": []
+        }
+      ]
+    },
+    {
+      "paper": "2025F_2513705.pdf",
+      "chars": 87932,
+      "captions": [
+        {
+          "number": 1,
+          "title": "Top 10 threats in the Emerging Cybersecurity Threats 2030 published by the EU",
+          "primary": "bar_count",
+          "hits": [
+            "bar_count"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Which countries are disproportionately high targets of cybercrimes?",
+          "primary": "composition",
+          "hits": [
+            "composition"
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Where are cybercrimes successful, and where are they thwarted?",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 4,
+          "title": "Where are cybercrimes prosecuted?",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 5,
+          "title": "Where are cybercrimes reported?",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 6,
+          "title": "Elbow and Silhouette Plots for Cluster Number Selection",
+          "primary": "cluster_pca",
+          "hits": [
+            "cluster_pca"
+          ]
+        },
+        {
+          "number": 7,
+          "title": "PCA - based 2D Visualization of Cyber - security Clustering Results",
+          "primary": "cluster_pca",
+          "hits": [
+            "cluster_pca"
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Word Clouds Representing Six Cybersecurity Policy Themes",
+          "primary": "wordcloud",
+          "hits": [
+            "wordcloud"
+          ]
+        },
+        {
+          "number": 9,
+          "title": "MIC values for each variable",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 10,
+          "title": "Relationship between β,P,DID(before) and DID(after)",
+          "primary": "scatter",
+          "hits": [
+            "scatter"
+          ]
+        },
+        {
+          "number": 11,
+          "title": "Changes in MIC After Adding Noise (Belgium)",
+          "primary": null,
+          "hits": []
+        }
+      ]
+    },
+    {
+      "paper": "2025F_2517199.pdf",
+      "chars": 53362,
+      "captions": [
+        {
+          "number": 4,
+          "title": ", 5, 11)",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 1,
+          "title": "Types of cybercrime [1]",
+          "primary": "distribution",
+          "hits": [
+            "distribution"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Our work",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 3,
+          "title": "Data used for later analysis",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 4,
+          "title": "Global distribution of cybercrime in 2014",
+          "primary": "map",
+          "hits": [
+            "map",
+            "distribution"
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Relevant characteristics distribution in 2014",
+          "primary": "distribution",
+          "hits": [
+            "distribution"
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Cybercrime Timeline of Some Countries",
+          "primary": "line_trend",
+          "hits": [
+            "line_trend"
+          ]
+        },
+        {
+          "number": 7,
+          "title": "Results of the two methods",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 8,
+          "title": "Crime data of the U.S.",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 9,
+          "title": "Outlier data of the U.S.",
+          "primary": "distribution",
+          "hits": [
+            "distribution"
+          ]
+        },
+        {
+          "number": 10,
+          "title": "Overall structure of TimeXer model [13]",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 11,
+          "title": "Global risk distribution",
+          "primary": "map",
+          "hits": [
+            "map"
+          ]
+        },
+        {
+          "number": 12,
+          "title": "GCI distribution",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 13,
+          "title": "Performance of three types of policies",
+          "primary": "distribution",
+          "hits": [
+            "distribution"
+          ]
+        },
+        {
+          "number": 13,
+          "title": "(a) shows that there is usually a \"delayed effect\" after the policy is",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 13,
+          "title": "(c)). This indicator mainly examines whether the policy can continue to",
+          "primary": null,
+          "hits": []
+        },
+        {
+          "number": 14,
+          "title": "Prediction made by model",
+          "primary": null,
+          "hits": []
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "仅 4/24 篇 PDF 有文本层；其余为扫描件，图题不可读。",
+    "图题关键词反映作者命名习惯，不等价于图中实际图形；结论只作候选证据。",
+    "样本题型高度集中（2025F 网络安全），不可外推到全部 MCM 题。"
+  ]
+}

@@ -1,0 +1,707 @@
+{
+  "files": 11,
+  "intents": 14,
+  "n_calls": 282,
+  "n_audited": 282,
+  "negatives": [
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "AirPassengers.csv",
+      "intent": "clustering",
+      "chart": "line_band",
+      "gap": 1.0,
+      "preferred": [
+        "pca_biplot",
+        "cluster_scatter",
+        "k_selection",
+        "dendrogram",
+        "pair_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "AirPassengers.csv",
+      "intent": "compare",
+      "chart": "line_band",
+      "gap": 1.0,
+      "preferred": [
+        "grouped_bar",
+        "ranking_bar",
+        "box_compare",
+        "violin_compare",
+        "radar_compare",
+        "swarm",
+        "dual_metric_bars"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "AirPassengers.csv",
+      "intent": "composition",
+      "chart": "line_band",
+      "gap": 1.0,
+      "preferred": [
+        "stacked_bar",
+        "stacked_area",
+        "treemap",
+        "sunburst",
+        "funnel",
+        "pareto"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "AirPassengers.csv",
+      "intent": "consistency",
+      "chart": "line_band",
+      "gap": 1.0,
+      "preferred": [
+        "method_consistency_panel",
+        "rank_disagreement",
+        "dual_metric_bars",
+        "corr_heatmap"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "AirPassengers.csv",
+      "intent": "geography",
+      "chart": "line_band",
+      "gap": 1.0,
+      "preferred": [
+        "scatter_map",
+        "grid_field",
+        "add_north_arrow",
+        "add_scale_bar"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "AirPassengers.csv",
+      "intent": "grid",
+      "chart": "line_band",
+      "gap": 1.0,
+      "preferred": [
+        "surface_3d",
+        "grid_field",
+        "heatmap_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "AirPassengers.csv",
+      "intent": "prediction",
+      "chart": "line_band",
+      "gap": 1.0,
+      "preferred": [
+        "confusion_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "AirPassengers.csv",
+      "intent": "ranking",
+      "chart": "line_band",
+      "gap": 1.0,
+      "preferred": [
+        "ranking_bar",
+        "pareto",
+        "treemap",
+        "rank_disagreement"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "AirPassengers.csv",
+      "intent": "relationship",
+      "chart": "line_band",
+      "gap": 1.0,
+      "preferred": [
+        "scatter_fit",
+        "joint_scatter",
+        "corr_heatmap",
+        "pair_matrix",
+        "parallel_coords",
+        "method_consistency_panel"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "BicycleWeather.csv",
+      "intent": "geography",
+      "chart": "line_band",
+      "gap": 0.3,
+      "preferred": [
+        "scatter_map",
+        "grid_field",
+        "add_north_arrow",
+        "add_scale_bar"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "BicycleWeather.csv",
+      "intent": "grid",
+      "chart": "line_band",
+      "gap": 0.3,
+      "preferred": [
+        "surface_3d",
+        "grid_field",
+        "heatmap_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "BicycleWeather.csv",
+      "intent": "prediction",
+      "chart": "line_band",
+      "gap": 0.3,
+      "preferred": [
+        "confusion_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "BicycleWeather.csv",
+      "intent": "ranking",
+      "chart": "line_band",
+      "gap": 0.3,
+      "preferred": [
+        "ranking_bar",
+        "pareto",
+        "treemap",
+        "rank_disagreement"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "Seattle2014.csv",
+      "intent": "geography",
+      "chart": "line_band",
+      "gap": 0.3,
+      "preferred": [
+        "scatter_map",
+        "grid_field",
+        "add_north_arrow",
+        "add_scale_bar"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "Seattle2014.csv",
+      "intent": "grid",
+      "chart": "line_band",
+      "gap": 0.3,
+      "preferred": [
+        "surface_3d",
+        "grid_field",
+        "heatmap_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "Seattle2014.csv",
+      "intent": "prediction",
+      "chart": "line_band",
+      "gap": 0.3,
+      "preferred": [
+        "confusion_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "Seattle2014.csv",
+      "intent": "ranking",
+      "chart": "line_band",
+      "gap": 0.3,
+      "preferred": [
+        "ranking_bar",
+        "pareto",
+        "treemap",
+        "rank_disagreement"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "births.csv",
+      "intent": "composition",
+      "chart": "scatter_fit",
+      "gap": 0.2,
+      "preferred": [
+        "stacked_bar",
+        "stacked_area",
+        "treemap",
+        "sunburst",
+        "funnel",
+        "pareto"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "births.csv",
+      "intent": "geography",
+      "chart": "scatter_fit",
+      "gap": 0.2,
+      "preferred": [
+        "scatter_map",
+        "grid_field",
+        "add_north_arrow",
+        "add_scale_bar"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "births.csv",
+      "intent": "grid",
+      "chart": "scatter_fit",
+      "gap": 0.2,
+      "preferred": [
+        "surface_3d",
+        "grid_field",
+        "heatmap_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "births.csv",
+      "intent": "prediction",
+      "chart": "scatter_fit",
+      "gap": 0.2,
+      "preferred": [
+        "confusion_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "births.csv",
+      "intent": "ranking",
+      "chart": "scatter_fit",
+      "gap": 0.2,
+      "preferred": [
+        "ranking_bar",
+        "pareto",
+        "treemap",
+        "rank_disagreement"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "california_cities.csv",
+      "intent": "grid",
+      "chart": "scatter_map",
+      "gap": 0.8,
+      "preferred": [
+        "surface_3d",
+        "grid_field",
+        "heatmap_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "california_cities.csv",
+      "intent": "prediction",
+      "chart": "scatter_map",
+      "gap": 0.8,
+      "preferred": [
+        "confusion_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "california_cities.csv",
+      "intent": "trend",
+      "chart": "scatter_map",
+      "gap": 0.8,
+      "preferred": [
+        "line_band",
+        "stacked_area",
+        "sensitivity_sweep",
+        "ridge",
+        "acf_pacf",
+        "facet_panel"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "mpg_ggplot2.csv",
+      "intent": "geography",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "scatter_map",
+        "grid_field",
+        "add_north_arrow",
+        "add_scale_bar"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "mpg_ggplot2.csv",
+      "intent": "grid",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "surface_3d",
+        "grid_field",
+        "heatmap_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "mpg_ggplot2.csv",
+      "intent": "prediction",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "confusion_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "mpg_ggplot2.csv",
+      "intent": "trend",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "line_band",
+        "stacked_area",
+        "sensitivity_sweep",
+        "ridge",
+        "acf_pacf",
+        "facet_panel"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "president_heights.csv",
+      "intent": "clustering",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "pca_biplot",
+        "cluster_scatter",
+        "k_selection",
+        "dendrogram",
+        "pair_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "president_heights.csv",
+      "intent": "geography",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "scatter_map",
+        "grid_field",
+        "add_north_arrow",
+        "add_scale_bar"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "president_heights.csv",
+      "intent": "grid",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "surface_3d",
+        "grid_field",
+        "heatmap_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "president_heights.csv",
+      "intent": "prediction",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "confusion_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "president_heights.csv",
+      "intent": "trend",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "line_band",
+        "stacked_area",
+        "sensitivity_sweep",
+        "ridge",
+        "acf_pacf",
+        "facet_panel"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-areas.csv",
+      "intent": "clustering",
+      "chart": "ranking_bar",
+      "gap": 0.7,
+      "preferred": [
+        "pca_biplot",
+        "cluster_scatter",
+        "k_selection",
+        "dendrogram",
+        "pair_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-areas.csv",
+      "intent": "consistency",
+      "chart": "ranking_bar",
+      "gap": 0.7,
+      "preferred": [
+        "method_consistency_panel",
+        "rank_disagreement",
+        "dual_metric_bars",
+        "corr_heatmap"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-areas.csv",
+      "intent": "geography",
+      "chart": "ranking_bar",
+      "gap": 0.7,
+      "preferred": [
+        "scatter_map",
+        "grid_field",
+        "add_north_arrow",
+        "add_scale_bar"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-areas.csv",
+      "intent": "grid",
+      "chart": "ranking_bar",
+      "gap": 0.7,
+      "preferred": [
+        "surface_3d",
+        "grid_field",
+        "heatmap_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-areas.csv",
+      "intent": "prediction",
+      "chart": "ranking_bar",
+      "gap": 0.7,
+      "preferred": [
+        "confusion_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-areas.csv",
+      "intent": "relationship",
+      "chart": "ranking_bar",
+      "gap": 0.7,
+      "preferred": [
+        "scatter_fit",
+        "joint_scatter",
+        "corr_heatmap",
+        "pair_matrix",
+        "parallel_coords",
+        "method_consistency_panel"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-areas.csv",
+      "intent": "trend",
+      "chart": "ranking_bar",
+      "gap": 0.7,
+      "preferred": [
+        "line_band",
+        "stacked_area",
+        "sensitivity_sweep",
+        "ridge",
+        "acf_pacf",
+        "facet_panel"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-population.csv",
+      "intent": "clustering",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "pca_biplot",
+        "cluster_scatter",
+        "k_selection",
+        "dendrogram",
+        "pair_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-population.csv",
+      "intent": "geography",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "scatter_map",
+        "grid_field",
+        "add_north_arrow",
+        "add_scale_bar"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-population.csv",
+      "intent": "grid",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "surface_3d",
+        "grid_field",
+        "heatmap_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-population.csv",
+      "intent": "prediction",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "confusion_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "state-population.csv",
+      "intent": "trend",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "line_band",
+        "stacked_area",
+        "sensitivity_sweep",
+        "ridge",
+        "acf_pacf",
+        "facet_panel"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "煤矿生成历史数据2013.csv",
+      "intent": "geography",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "scatter_map",
+        "grid_field",
+        "add_north_arrow",
+        "add_scale_bar"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "煤矿生成历史数据2013.csv",
+      "intent": "grid",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "surface_3d",
+        "grid_field",
+        "heatmap_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "煤矿生成历史数据2013.csv",
+      "intent": "prediction",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "confusion_matrix"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    },
+    {
+      "kind": "data_intent_mismatch",
+      "dataset": "煤矿生成历史数据2013.csv",
+      "intent": "trend",
+      "chart": "ranking_bar",
+      "gap": 0.0,
+      "preferred": [
+        "line_band",
+        "stacked_area",
+        "sensitivity_sweep",
+        "ridge",
+        "acf_pacf",
+        "facet_panel"
+      ],
+      "detail": "数据缺少该意图所需的列，候选里无意图图型（预期行为）"
+    }
+  ],
+  "by_kind": {
+    "data_intent_mismatch": 50
+  },
+  "by_chart": {
+    "ranking_bar": 25,
+    "line_band": 17,
+    "scatter_fit": 5,
+    "scatter_map": 3
+  },
+  "by_check": {
+    "-": 50
+  }
+}

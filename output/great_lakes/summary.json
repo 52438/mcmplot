@@ -1,0 +1,73 @@
+{
+  "backtest": {
+    "plan2014": {
+      "shipping": 1.0,
+      "montreal_port": 0.922518933284369,
+      "environment": 1.0,
+      "shoreline": 0.8839675115838327,
+      "recreation": 1.0,
+      "total": 0.9612972889736404
+    },
+    "mpc": {
+      "shipping": 1.0,
+      "montreal_port": 0.5668453082766204,
+      "environment": 1.0,
+      "shoreline": 0.8633608932782337,
+      "recreation": 0.9837304141395009,
+      "total": 0.8827873231388711
+    }
+  },
+  "sensitivity": [
+    {
+      "scenario": "precip",
+      "factor": 0.8,
+      "score": 0.8320751861733903
+    },
+    {
+      "scenario": "moses_outflow",
+      "factor": 0.8,
+      "score": 0.9581765858311438
+    },
+    {
+      "scenario": "precip",
+      "factor": 0.9,
+      "score": 0.8581894045323725
+    },
+    {
+      "scenario": "moses_outflow",
+      "factor": 0.9,
+      "score": 0.8943192686408383
+    },
+    {
+      "scenario": "precip",
+      "factor": 1.0,
+      "score": 0.8827873231388711
+    },
+    {
+      "scenario": "moses_outflow",
+      "factor": 1.0,
+      "score": 0.8827873231388711
+    },
+    {
+      "scenario": "precip",
+      "factor": 1.1,
+      "score": 0.8852543968603979
+    },
+    {
+      "scenario": "moses_outflow",
+      "factor": 1.1,
+      "score": 0.881575045226937
+    },
+    {
+      "scenario": "precip",
+      "factor": 1.2,
+      "score": 0.8832469735354075
+    },
+    {
+      "scenario": "moses_outflow",
+      "factor": 1.2,
+      "score": 0.9188812652055519
+    }
+  ],
+  "params_note": "示意性率定参数，正式建模须用真实数据回归 rating curve"
+}

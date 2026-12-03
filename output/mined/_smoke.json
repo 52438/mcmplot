@@ -1,0 +1,94 @@
+{
+  "papers": 1,
+  "total_pages": 24,
+  "top_colors": [
+    {
+      "hex": "#EDB7C9",
+      "count": 7666
+    },
+    {
+      "hex": "#7FE6E7",
+      "count": 4768
+    },
+    {
+      "hex": "#C1C22B",
+      "count": 4508
+    },
+    {
+      "hex": "#EABA30",
+      "count": 4250
+    },
+    {
+      "hex": "#F9FA14",
+      "count": 3352
+    },
+    {
+      "hex": "#3D26A8",
+      "count": 2995
+    },
+    {
+      "hex": "#4273C5",
+      "count": 1468
+    },
+    {
+      "hex": "#D6E9D5",
+      "count": 1067
+    }
+  ],
+  "font_sizes": [
+    {
+      "size": 12.0,
+      "chars": 41010
+    },
+    {
+      "size": 11.0,
+      "chars": 1690
+    },
+    {
+      "size": 8.0,
+      "chars": 573
+    },
+    {
+      "size": 14.5,
+      "chars": 409
+    },
+    {
+      "size": 17.0,
+      "chars": 181
+    },
+    {
+      "size": 6.0,
+      "chars": 102
+    },
+    {
+      "size": 10.0,
+      "chars": 60
+    },
+    {
+      "size": 20.5,
+      "chars": 8
+    }
+  ],
+  "figure_ratio": {
+    "count": 20,
+    "q1": 1.333,
+    "median": 1.333,
+    "q3": 1.778
+  },
+  "per_paper": [
+    {
+      "paper": "2024A_2400996.pdf",
+      "pages": 24,
+      "top_colors": [
+        "#EDB7C9",
+        "#7FE6E7",
+        "#C1C22B",
+        "#EABA30",
+        "#F9FA14",
+        "#3D26A8",
+        "#4273C5",
+        "#D6E9D5"
+      ]
+    }
+  ]
+}

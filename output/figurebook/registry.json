@@ -1,0 +1,37 @@
+{
+  "language": "cn",
+  "prefix": "图 ",
+  "caption_fmt": "{prefix}{number}: {caption}",
+  "figures": [
+    {
+      "number": 1,
+      "pdf": "01_tornado.pdf",
+      "caption": "各参数扰动对目标值的影响（敏感性分析）",
+      "label": "01-tornado",
+      "width": 0.78,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    },
+    {
+      "number": 2,
+      "pdf": "02_fan.pdf",
+      "caption": "预测区间随预见期张开（80% / 50%）",
+      "label": "02-fan",
+      "width": 0.78,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    },
+    {
+      "number": 3,
+      "pdf": "03_pareto_front.pdf",
+      "caption": "成本—效益帕累托前沿与拐点方案",
+      "label": "03-pareto-front",
+      "width": 0.78,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    }
+  ]
+}

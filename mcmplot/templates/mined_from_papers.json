@@ -1,0 +1,85 @@
+{
+  "name": "mined",
+  "font": "Times New Roman",
+  "cn_font": "SimSun",
+  "base_size": 10.0,
+  "label_size": 10.5,
+  "title_size": 11.0,
+  "legend_size": 9.0,
+  "caption_size": 9.0,
+  "axes_linewidth": 1.2,
+  "line_width": 1.6,
+  "marker_size": 4.0,
+  "grid": true,
+  "grid_axis": "y",
+  "grid_alpha": 0.25,
+  "spines_top": false,
+  "spines_right": false,
+  "legend_frame": false,
+  "legend_loc": "best",
+  "sizes": {
+    "column": [
+      3.15,
+      2.55
+    ],
+    "full": [
+      6.5,
+      3.55
+    ],
+    "square": [
+      3.55,
+      3.55
+    ],
+    "tall": [
+      6.5,
+      5.5
+    ]
+  },
+  "categorical": [
+    "#2B5C8A",
+    "#E08A3C",
+    "#3F9A8B",
+    "#8C6BB1",
+    "#D4B23C",
+    "#6E7B8B",
+    "#B56576",
+    "#7A9E5F"
+  ],
+  "semantic": {
+    "positive": "#2B5C8A",
+    "negative": "#E08A3C",
+    "baseline": "#6E7B8B",
+    "highlight": "#C0504D"
+  },
+  "pastel": [
+    "#CFF0E9",
+    "#FEEBD0",
+    "#DCEBFA",
+    "#FADCE5",
+    "#EDE4F7",
+    "#E8F2D8"
+  ],
+  "sequential": "YlOrRd",
+  "diverging": "RdBu_r",
+  "heatmap_fmt": ".2f",
+  "dpi": 600,
+  "pdf_fonttype": 42,
+  "formats": [
+    "pdf",
+    "png"
+  ],
+  "close_on_save": true,
+  "caption_prefix": "Figure",
+  "panel_labels": true,
+  "_provenance": {
+    "source": "style_extract.py / O-award papers",
+    "papers": 25,
+    "pages": 650,
+    "filter": {
+      "min_papers": 13,
+      "min_saturation": 0.25,
+      "max_lightness": 0.88,
+      "prefer_vector": true
+    }
+  }
+}

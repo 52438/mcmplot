@@ -1,0 +1,65 @@
+[
+  {
+    "target": "01_china_scatter.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3735×2010 px, 600 dpi",
+        "detail": {
+          "width": 3735,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "02_us_choropleth.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3792×2010 px, 600 dpi",
+        "detail": {
+          "width": 3792,
+          "height": 2010,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "target": "03_world_robinson.png",
+    "ok": true,
+    "n_error": 0,
+    "n_warn": 0,
+    "findings": [
+      {
+        "level": "info",
+        "check": "size",
+        "message": "3824×1982 px, 600 dpi",
+        "detail": {
+          "width": 3824,
+          "height": 1982,
+          "dpi": [
+            599.9988,
+            599.9988
+          ]
+        }
+      }
+    ]
+  }
+]

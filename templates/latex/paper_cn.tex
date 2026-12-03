@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+% 中文论文骨架（ctexart）——用 build_paper(language="cn") 可自动生成同构文档
+\documentclass[UTF8]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+\graphicspath{{./}}
+
+\title{论文标题}
+\author{作者\quad 单位}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+摘要内容。图用 \texttt{$\backslash$ref\{fig:...\}}，表用 \texttt{$\backslash$ref\{tab:...\}} 交叉引用。
+\end{abstract}
+
+\section{引言}
+在这里写研究背景与问题。
+
+\section{方法}
+公式示例：
+\begin{equation}
+  A = R \cdot K \cdot LS \cdot C \cdot P
+  \label{eq:rusle}
+\end{equation}
+由式~\ref{eq:rusle} 可见……
+
+\section{结果}
+% figure_block(...) 生成的内容粘贴到这里：
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.85\linewidth]{your_figure.pdf}
+%   \caption{图题}
+%   \label{fig:your-figure}
+% \end{figure}
+
+\section{结论}
+结论与展望。
+
+\section{图表索引}
+图~\ref{fig:your-figure}（取消上段注释后生效）。
+
+\end{document}

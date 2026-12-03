@@ -1,0 +1,49 @@
+name: mcmplot-ci
+
+# 说明：本项目当前尚未纳入 git 版本控制，本工作流处于"就绪但未生效"状态。
+# 推到 GitHub 后才会运行。另注意 test_check_docs 会核对 output/ 下的示例 PNG
+# 与 output/mined/*.json，这些产物必须一并提交，否则 CI 会因缺产物而失败——
+# 那是设计意图（单一事实源），不是 CI 配置错误。
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package with optional backends
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test,tools,ml,geo]"
+
+      - name: Run full regression (no pytest required)
+        run: python tests/run_all.py
+
+      - name: Docs consistency gate
+        run: python -m mcmplot.cli docs
+
+      - name: Rebuild examples and audit at 8pt
+        run: |
+          python examples/quickstart.py
+          python examples/extra_figures.py
+          python examples/spatial_demo.py
+          python tools/figure_audit.py output/extra --min-font 8
+          python tools/figure_audit.py output/spatial --min-font 8
+
+      # examples/realdata_recommend.py 依赖本机 plot_bank 数据集，
+      # CI 上不存在，脚本自带 [skip] 保护，故不在此处调用。
