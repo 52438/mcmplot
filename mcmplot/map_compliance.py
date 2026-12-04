@@ -154,6 +154,6 @@ def warn_natural_earth_china(country: object, custom_path: Optional[str] = None,
         % STANDARD_MAP_URL
     )
     if strict:
-        raise RuntimeError(msg)
+        raise ValueError(msg)
     warnings.warn(msg, UserWarning, stacklevel=3)
     return True

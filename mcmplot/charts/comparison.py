@@ -88,9 +88,10 @@ def grouped_bar(data: Any, x: str, y: str, hue: Optional[str] = None,
             bars = ax.barh(pos, vals, width, xerr=err, color=colors[j], label=label,
                            capsize=3, ecolor="#3A3A3A", zorder=3, **kwargs)
         else:
-            raise ValueError("orient must be 'v' or 'h'")
+            raise ValueError("orient 只能是 'v'（竖向）或 'h'（横向）")
         if annotate:
-            utils.annotate_values(ax, bars, fmt=fmt, errors=err)
+            utils.annotate_values(ax, bars, fmt=fmt, errors=err,
+                                  horizontal=(orient == "h"))
     if orient == "v":
         ax.set_xticks(idx, cats)
     else:
@@ -169,7 +170,7 @@ def ranking_bar(data: Any, category: str, value: str, top: Optional[int] = None,
     bars = ax.barh(np.arange(len(df)), vals, xerr=errs, color=colors, capsize=3,
                    zorder=3, **kwargs)
     if annotate and not dense:
-        utils.annotate_values(ax, bars, fmt=fmt, errors=errs)
+        utils.annotate_values(ax, bars, fmt=fmt, errors=errs, horizontal=True)
     ax.set_yticks(np.arange(len(df)), cats)
     ax.invert_yaxis()
     style.finalize(ax, title=title, xlabel=xlabel or value, legend=False, grid=True)
@@ -215,6 +216,9 @@ def box_compare(data: Any, x: str, y: str, hue: Optional[str] = None,
             buckets.append(arr)
             pos.append(i + (j - (len(names) - 1) / 2) * (0.72 / len(names)))
             labels.append(c)
+    if not buckets:
+        plt.close(fig)
+        raise ValueError("box_compare 没有可绘制的有限值")
     bp = ax.boxplot(buckets, positions=pos, widths=0.72 / max(len(names), 1),
                     patch_artist=True, showfliers=False, zorder=3, **kwargs)
     for k, patch in enumerate(bp["boxes"]):
@@ -257,6 +261,8 @@ def radar_compare(data: Any, category: str, series: str, value: str,
         vals = np.column_stack([utils.normalize_minmax(vals[:, i], 0, 100) for i in range(vals.shape[1])])
         baseline = 100.0
     n = len(cats)
+    if n < 3 or len(names) < 1:
+        raise ValueError("radar_compare 至少需要 3 个 category 和 1 个 series")
     angles = np.linspace(0, 2 * np.pi, n, endpoint=False).tolist()
     angles += angles[:1]
     if ax is None:
@@ -379,7 +385,7 @@ def radar_facets(data: Any, category: str, series: str, value: str,
     names = list(mat.index)[:max_series]
     vals = mat.loc[names, mat.columns[:len(cats)]].to_numpy(float)
     if vals.shape[0] == 0 or vals.shape[1] < 3:
-        raise ValueError("radar_facets needs at least 1 series and 3 categories")
+        raise ValueError("radar_facets 至少需要 1 个 series 和 3 个 category")
     vals = np.where(np.isnan(vals), 0.0, vals)
     if normalize:
         # 逐指标、跨方案归一化：同一指标在所有方案上共用 0--100
@@ -439,10 +445,12 @@ def radar_delta(data: Any, category: str, series: str, value: str,
     mat = _radar_pivot(data, category, series, value)
     base_row = next((n for n in mat.index if str(n) == str(baseline)), None)
     if base_row is None:
-        raise KeyError("baseline %r not found in series: %s" % (baseline, list(mat.index)))
+        raise ValueError("找不到基准 series %r；现有 series：%s"
+                         % (baseline, "、".join(str(s) for s in mat.index)))
     names = [n for n in mat.index if n is not base_row and str(n) != str(baseline)]
     if not names or mat.shape[1] < 3:
-        raise ValueError("radar_delta needs a baseline plus one series and 3 categories")
+        raise ValueError("radar_delta 需要一个基准 series 加至少 1 个对比 series，"
+                         "且 category 不少于 3 个")
     cats = [str(c) for c in mat.columns]
     base = mat.loc[base_row].to_numpy(float)
     # 基准为 0 的指标改用全表量级作分母，避免除零产生无穷大的假偏离
@@ -568,7 +576,7 @@ def radar_array(data: Any, category: str, series: str, value: str,
     names = list(dict.fromkeys(df[series]))[:max_series]
     conds = list(dict.fromkeys(df[condition]))[:max_conditions]
     if len(cats) < 3 or not names or not conds:
-        raise ValueError("radar_array needs >=3 categories and one series/condition")
+        raise ValueError("radar_array 至少需要 3 个 category，且要同时给 series 与 condition")
     raw = np.full((len(conds) * len(names), len(cats)), np.nan)
     for i, cond in enumerate(conds):
         for j, name in enumerate(names):
@@ -657,7 +665,7 @@ def radar_matrix(data: Any, category: str, series: str, value: str,
         if len(members) >= 3:
             panels.append((cl, members))
     if not panels or not names:
-        raise ValueError("radar_matrix needs >=1 cluster with >=3 metrics")
+        raise ValueError("radar_matrix 至少需要 1 个指标簇，且每簇至少 3 个指标")
     pivot = _radar_pivot(df, category, series, value)
     raw = np.full((len(names), len(cats)), np.nan)
     for i, name in enumerate(names):
@@ -723,7 +731,8 @@ def radar_band(data: Any, category: str, series: str, value: str,
     归一化时上下界与中位数共用同一套 min/max，带的宽度不会被拉伸。
     """
     if not 0 <= qlo < qhi <= 100:
-        raise ValueError("need 0 <= qlo < qhi <= 100")
+        raise ValueError("分位参数需在 0 到 100 之间，且 qlo 必须小于 qhi"
+                         "（当前 qlo=%s, qhi=%s）" % (qlo, qhi))
     cfg = style.ensure()
     df = utils.as_long(data, category, value, series)
     for c in (category, series):
@@ -731,12 +740,13 @@ def radar_band(data: Any, category: str, series: str, value: str,
     cats = list(dict.fromkeys(df[category]))[:max_categories]
     names = list(dict.fromkeys(df[series]))[:max_series]
     if len(cats) < 3 or not names:
-        raise ValueError("radar_band needs >=3 categories and one series")
+        raise ValueError("radar_band 至少需要 3 个 category 和 1 个 series")
     g = df.groupby([series, category], observed=True)[value]
     stat = g.agg(median="median", lo=lambda s: np.percentile(s, qlo),
                  hi=lambda s: np.percentile(s, qhi), n="size")
     if int(stat["n"].max()) <= 1:
-        raise ValueError("radar_band needs repeated observations per (series, category)")
+        raise ValueError("radar_band 需要每个 (series, category) 单元至少 2 次重复观测，"
+                         "才能算出分位带")
     med = np.full((len(names), len(cats)), np.nan)
     lo = np.full_like(med, np.nan)
     hi = np.full_like(med, np.nan)
@@ -807,7 +817,7 @@ def box_annotated(data: Any, x: str, y: str, pairs: Optional[Sequence] = None,
     df = utils.as_long(data, x, y)
     cats = list(df[x].drop_duplicates())
     if len(cats) < 2:
-        raise ValueError("box_annotated needs at least 2 groups")
+        raise ValueError("box_annotated 至少需要 2 个分组")
     buckets = [utils.to_array(df.loc[df[x] == c, y]) for c in cats]
     usable = [i for i, b in enumerate(buckets) if b.size >= 3]
     fig, ax, _ = resolve_axes(ax, fig_kind)
@@ -859,7 +869,7 @@ def box_annotated(data: Any, x: str, y: str, pairs: Optional[Sequence] = None,
         if correction == "bonferroni":
             p = min(p * n_tests, 1.0)
         elif correction not in (None, "none"):
-            raise ValueError("correction must be 'bonferroni' or None")
+            raise ValueError("correction 只能是 'bonferroni' 或 None")
         level = top + span * (0.05 + 0.065 * k)
         xa, xb = min(a, b), max(a, b)
         ax.plot([xa, xa, xb, xb],

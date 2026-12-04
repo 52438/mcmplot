@@ -124,11 +124,11 @@ def framework(layers: Sequence[Dict[str, Any]], title: Optional[str] = None,
     不编号、不分层、无回路；投稿 Figure 1 用本函数。
     """
     cfg = style.ensure()
-    fig, ax, created = resolve_axes(ax, fig_kind)
-    cols = palette or cfg.pastel
     n = len(layers)
     if n == 0:
-        raise ValueError("framework needs at least one layer")
+        raise ValueError("framework 至少需要 1 层")
+    fig, ax, created = resolve_axes(ax, fig_kind)
+    cols = palette or cfg.pastel
 
     fs_label = label_fontsize or max(cfg.base_size - 1.0, 8.0)
     fs_item = max(cfg.base_size - 2.0, 8.0)

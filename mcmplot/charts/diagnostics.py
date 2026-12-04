@@ -48,8 +48,12 @@ def method_consistency_panel(data: Any, method: str, category: str, value: str,
     """
     cfg = style.ensure()
     df = utils.as_long(data, category, value, method)
+    # 重复行（同一 method+category 出现多次）会让 set_index().reindex() 直接报
+    # "cannot reindex on an axis with duplicate labels"；一致性面板要求每个
+    # 方法对每个类别只有一个数，重复行先去重，不做静默平均。
+    df = df.drop_duplicates(subset=[method, category, value]).reset_index(drop=True)
     if kind and kind in utils.frame(data).columns:
-        extra = utils.frame(data)[[method, kind]].drop_duplicates()
+        extra = utils.frame(data)[[method, kind]].drop_duplicates(subset=[method])
         df = df.merge(extra, on=method, how="left")
         kinds = list(extra[kind].dropna().unique())
     else:
@@ -140,6 +144,8 @@ def dual_metric_bars(data: Any, category: str, metric_a: str, metric_b: str,
     df = utils.frame(data)
     utils.require_columns(df, [category, metric_a, metric_b])
     df = df.dropna(subset=[category, metric_a, metric_b])
+    if df.empty:
+        raise ValueError("dual_metric_bars 没有可用数值：category/metric 至少需要一行有限值")
     if df[category].duplicated().any():
         how = {"mean": "mean", "sum": "sum", "median": "median",
                "max": "max", "min": "min", "first": "first"}[agg]

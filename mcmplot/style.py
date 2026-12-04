@@ -119,7 +119,7 @@ def figure(kind: str = "full", nrows: int = 1, ncols: int = 1, **kwargs):
     """按配置图幅建图，返回 (fig, ax)。kind: column | full | square | tall。"""
     cfg = ensure()
     if kind not in cfg.sizes:
-        raise ValueError("unknown figure kind %r; choose from %s" % (kind, list(cfg.sizes)))
+        raise ValueError("未知图幅 %r；可选：%s" % (kind, "、".join(cfg.sizes)))
     w, h = cfg.sizes[kind]
     fig, ax = plt.subplots(nrows, ncols, **kwargs)
     fig.set_size_inches(w, h)

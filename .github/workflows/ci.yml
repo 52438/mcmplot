@@ -46,5 +46,10 @@ jobs:
           python tools/figure_audit.py output/extra --min-font 8
           python tools/figure_audit.py output/spatial --min-font 8
 
+      # 68 个图型/工作流入口的脏数据压测 + guard 验收口径闸门：
+      # crash / blank / guard_bad / base_bad 任一非零即失败（退出码 1）。
+      - name: Fuzz gate (chart types + guard criteria)
+        run: python tools/fuzz_charts.py
+
       # examples/realdata_recommend.py 依赖本机 plot_bank 数据集，
       # CI 上不存在，脚本自带 [skip] 保护，故不在此处调用。

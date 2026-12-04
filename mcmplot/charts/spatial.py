@@ -62,6 +62,9 @@ def grid_field(lon: Any, lat: Any, value: Any, contour: bool = True,
         LON, LAT = np.meshgrid(lon_a, lat_a)
     else:
         LON, LAT = lon_a, lat_a
+    if val.shape != LON.shape:
+        raise ValueError("grid_field 的 value 形状 %s 必须与经度/纬度网格 %s 一致"
+                         % (val.shape, LON.shape))
     fig, ax, created = resolve_axes(ax, fig_kind)
     mesh = ax.pcolormesh(LON, LAT, val, cmap=cmap, shading="auto", zorder=1, **kwargs)
     if contour:
@@ -278,6 +281,9 @@ def choropleth_map(data: Any, region: str, value: str,
 
 def add_north_arrow(ax, x: float = 0.94, y: float = 0.92, length: float = 0.06):
     """在轴坐标处画指北针（示意性，不代表真实投影）。"""
+    if ax is None:
+        raise ValueError("add_north_arrow 需要一个已创建的坐标轴；"
+                         "请先调用出图函数拿到 (fig, ax) 再叠加指针")
     ax.annotate("N", xy=(x, y), xytext=(x, y - length),
                 xycoords="axes fraction", ha="center", va="bottom",
                 fontsize=style.current().base_size,
@@ -288,6 +294,9 @@ def add_north_arrow(ax, x: float = 0.94, y: float = 0.92, length: float = 0.06):
 def add_scale_bar(ax, x: float = 0.12, y: float = 0.08, length_deg: float = 2.0,
                   label: Optional[str] = None, units: str = "deg"):
     """在轴坐标处画比例尺（经纬度单位，仅示意）。"""
+    if ax is None:
+        raise ValueError("add_scale_bar 需要一个已创建的坐标轴；"
+                         "请先调用出图函数拿到 (fig, ax) 再叠加比例尺")
     cfg = style.current()
     x0, x1 = ax.get_xlim()
     y0, y1 = ax.get_ylim()

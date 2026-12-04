@@ -1242,3 +1242,111 @@ set_default(comp)                      # 全篇共用时，compliance=True 即�
 | 全库普查 | 遍历 `examples/*.py` + great_lakes | **104 图 / 0 error / 0 warn**（1 条 info 为 integration_demo 既有状态） |
 
 仍未拍板的一项：中文正文字体 SimSun 是否换 YaHei/SimHei；改了会影响所有中文示例的重排，建议单独一轮做。
+
+---
+
+## 25. 2025 MCM C 全链路实战与 65 图型压测（2026-12-03）
+
+### 25.1 2025 C 全链路
+
+`examples/battle_2025C/battle_2025c.py` 用 COMAP 官方 5 张表（1896–2024）跑通「原始表 → 清洗 → 国家-届次面板 → 收缩模型 → 2024 回测 → 2028 预测 → 9 图 → figurebook → LaTeX」：
+
+| 口径 | 实测 |
+|---|---|
+| 2024 回测（90 个获奖 NOC） | R²=0.902 / RMSE=6.17 / MAE=3.40 |
+| 名义 80% 区间覆盖 | 84.4% |
+| 2028 前三 | United States 127 [74, 262]；China 68 [40, 142]；Great Britain 55 [32, 114] |
+| 图层级审查 | `9 targets / 0 error / 0 warn` |
+| PDF | `output/battle_2025C/battle_2025c.pdf`，5 页（图宽 0.62\linewidth） |
+
+真实脏点：`programs.csv` 不是合法 UTF-8（回退 cp1252/latin-1）；奖牌表 NOC 尾部有 `\xa0`；官方没有 NOC 代码↔国家名表，只能按同年 Team 与 NOC 精确同名配对。2028 没有参赛表与设项表，用 2024 代表团和 738 小项做显式 proxy，不当作真实数据。
+
+### 25.2 65 图型脏数据压测
+
+`tools/fuzz_charts.py`（实现在 `mcmplot/tools/fuzz_charts.py`）从 smoke 测试录制 59 个图型的真实调用参数，再补 6 个未覆盖图型；对每个调用施加 9 类变异（30% NaN、5% inf、单类别、单行、重复索引、超长标签、常数列、5000 行、空表）：
+
+```powershell
+python tools\fuzz_charts.py
+```
+
+当前结果：**65 图型 / 471 用例 / 382 ok / 89 guard / 0 crash / 0 blank**。89 个 guard 都是图型自己的 `ValueError`（空表、单行、只有 1 个 x、类别不足、二分类输入等），属于受控拒绝，不是退化空图。报告在 `output/fuzz/fuzz_report.json` 与 `.md`。
+
+压测暴露并修掉的代表性问题：
+
+- `frame` 空表直接拒绝、数值列 ±inf 先转 NaN，避免大批空图和 NaN/Inf 轴范围；
+- `_matrix` 对 pandas `to_numpy()` 只读数组赋值报错，改 `np.array(copy=True)`；
+- `method_consistency_panel` 重复索引 `reindex` 失败，先按 method/category/value 去重；
+- `ranking_bar` 概率条标注方向误判，`annotate_values` 增加显式 `horizontal`；
+- `hist_kde` 常数列 `gaussian_kde` 奇异，`qq_plot`/`acf_pacf` 单行或空表低层报错；
+- `grid_field` 增加 value 与 lon/lat 网格形状一致性检查；
+- `box_compare` / `violin_compare` 无组、`radar_compare` 类别不足、`ensemble_spread`/`fan_chart` 只有 1 个 x 全部改为显式拒绝；
+- LaTeX 浮动页 `\@fpsep` 弹性间距把两张图上下拉开半页，已在公共导言区固定。
+
+`python tests\run_all.py` → **91/91**；`python -m mcmplot.cli docs` → 65 图型 + 3 工作流 / 96 PNG 一致；`tools/fuzz_charts.py` 根目录入口保持薄转发，避免第二份实现。
+
+## 26. guard 验收口径：把"受控拒绝"变成可判定的契约（2026-12-04）
+
+#025 留下一个悬而未决的问题：**92 个 guard 算不算合格？** 当时的判定是"看消息里有没有"至少/必须/为空"这类关键词"，靠猜——一条 `TypeError` 只要消息里带"至少"就会被误判成合格。本节把它换成可复跑、可回归的六条口径。
+
+### 26.1 六条口径
+
+| 编号 | 口径 | 判定方式 |
+|---|---|---|
+| R1 类型 | 受控拒绝只认 `ValueError`；其它异常类型一律算崩溃 | 按异常类型判定，不看消息内容 |
+| R2 前置 | guard 必须在建 figure 之前抛出，不留半成品图 | 异常前后 `plt.get_fignums()` 差值 |
+| R3 可执行 | 消息要能指明缺什么、怎么改 | 中文 + 动作词（至少/必须/需要/缺少/只接受…） |
+| R4 自洽 | 阈值与实测值不矛盾；不暴露无效派生值与 numpy repr | 正则比对"至少 N"与"当前 M" |
+| R5 不过严 | 清洗掉无效行后能画的数据不许被直接拒绝 | 清洗后重跑对照 |
+| R6 中文 | 库层异常消息统一中文 | 字符集检查 |
+
+判定器在 `mcmplot/tools/fuzz_charts.py`（`classify_exception` / `check_guard_message` / `sanitize_value`），契约测试在 `tests/test_fuzz_guards.py`（11 项），两边共用同一套规则——改判定逻辑必然打破契约测试，不会无声退化。
+
+### 26.2 口径一落地就抓出 12 条不合格 guard
+
+首次跑新口径（改消息之前）：**guard_bad=12**，全部是消息层问题：
+
+- **8 条仍是英文**：`radar_facets` / `radar_delta` / `radar_array` / `radar_matrix` / `radar_band` / `box_annotated` / `acf_pacf` 等；
+- **1 条自相矛盾**：`qq_plot` 报「至少需要 3 个有限值…；当前 60 个」——用户看到 60 只会更困惑。改成先判数量、再判是否为常数两条独立消息；
+- **1 条暴露脏派生值**：`seasonal_decomposition` 报「当前 n=1, period=0」，`period=0` 本身是周期推断失败的产物，不该出现在用户面前；
+- **2 条泄漏 numpy repr**：`[np.int64(0)]` → 改成 `[0]`。
+
+### 26.3 顺带补上三个从没进过压测的图型
+
+`framework`（分层框架图）、`add_north_arrow`、`add_scale_bar` **从未被压测覆盖**——后两个装饰器传 `ax=None` 会抛 `AttributeError`（崩溃而非受控拒绝）。现在：
+
+- 两个装饰器显式要求已创建的坐标轴，缺轴给中文 `ValueError`；
+- 压测新增"静态用例"通道：合法输入 + 退化输入各一条；
+- 契约测试断言 **65 图型 + 3 工作流 = 68 个入口全部进压测集**，漏一个就红。
+
+### 26.4 类型归一：用户输入路径不再抛 KeyError
+
+`require_columns`（缺列）、`recommend`（未知意图 / 主图不在推荐里）、`radar_delta`（找不到基准 series）原来抛 `KeyError`——KeyError 的 str() 带引号，语义上也不是"字典查找失败"，而是"你的输入不合法"。统一改成 `ValueError`；`map_compliance` 的 strict 模式同理从 `RuntimeError` 改成 `ValueError`。
+
+**库层（图表 + 工作流 + utils/style/latex/map_compliance）不再有任何 `raise KeyError` / `raise RuntimeError`**，契约测试用 AST 扫描源码守住这条。工具层（`tools/`）不受此限。
+
+### 26.5 顺带查出的推荐器缺陷：推荐了却画不出来
+
+口径一旦立起来，"合法输入必须能画"这条就自然延伸到推荐器：**用户拿到一条点开就报错的推荐没有价值**。把 17 个意图 × 6 组数据共 714 条推荐逐条 `call()` 实测，查出三类：
+
+| 症状 | 根因 | 修法 |
+|---|---|---|
+| 3 行的表被推 `stage_heatmap` | 规则只看了列类型，没看行数 | 新增 `MIN_ROWS_REQUIRED`（15 个图型的最小样本量门槛） |
+| 每组只有 1 行的表被推 `violin_compare` | 密度图要每组 ≥2 观测才有形状 | 改为每组 ≥2 观测才推 |
+| 三个普通数值列被推 `surface_3d` | Z 是一维，matplotlib 抛底层错误；且"三个列 = 曲面"本身是伪造结构 | 只在 (lon, lat, value) 构成**完整网格**（行数 = 经度唯一值 × 纬度唯一值且无缺格）时才推，并现建二维高度场；`surface_3d` 入口补 Z 必须二维的显式 guard |
+
+修完复测：**714 条推荐，0 条画不出来**；`surface_3d` 只在真网格数据里出现。契约测试 `test_recommended_charts_are_callable` 守住这条。
+
+### 26.6 现状
+
+```powershell
+python tools\fuzz_charts.py
+```
+
+→ **68 图型 / 542 用例 / 450 ok / 92 guard / 0 guard_bad / 0 base_bad / 0 crash / 0 blank**，报告末尾给出 `gate: PASS`，不合格时退出码 1（可直接接 CI）。
+
+两个新增口径给出的实证结论：
+
+- **`base_bad=0`**：65 图型 + 3 工作流在**合法输入**下必须能画出图，不许被 guard 挡住；
+- **`R5_strict=0`**：**92 个 guard 没有一个是过严的**——把无效行清洗掉之后仍然画不出来，拒绝是必要的。
+
+`python tests\run_all.py` → **102/102**；`python -m mcmplot.cli docs` → 65 图型 + 3 工作流 / 96 PNG 一致。

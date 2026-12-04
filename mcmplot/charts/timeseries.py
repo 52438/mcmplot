@@ -35,6 +35,10 @@ def line_band(data: Any, x: str, y: str, ylo: Optional[str] = None,
     need = [x, y] + ([hue] if hue else []) + [c for c in (ylo, yhi) if c]
     utils.require_columns(df, need)
     df = df.dropna(subset=[x, y]).copy()
+    if df.empty:
+        raise ValueError("line_band 没有可用的 (x, y) 有限值")
+    if df[x].nunique(dropna=True) < 2:
+        raise ValueError("line_band 至少需要 2 个不同 x 值；当前只有 1 个")
     fig, ax, created = resolve_axes(ax, fig_kind)
     groups = [(None, df)] if not hue else list(df.groupby(hue, sort=False, observed=True))
     colors = palette or cfg.palette(len(groups))
@@ -144,7 +148,7 @@ def acf_pacf(series: Any, lags: int = 20, alpha: float = 0.05,
     x = utils.to_array(series)
     n = len(x)
     if n < 3:
-        raise ValueError("series needs at least 3 finite values")
+        raise ValueError("series 至少需要 3 个有限值；当前只有 %d 个" % n)
     lags = min(lags, n - 2)
     a, p = _acf(x, lags), _pacf(x, lags)
     bound = 1.96 / np.sqrt(n)

@@ -38,6 +38,28 @@ import pandas as pd
 
 from .. import utils
 
+# 图型的最小样本量门槛。数据不够时不推荐该图型——推荐一个 ``call()``
+# 必然抛错的图型没有意义（实测 3 行表被推 stage_heatmap，直接报
+# "至少需要 4 个有效样本"）。阈值与各图型入口的 guard 对齐；类别数、
+# 分组数这类结构要求不在此表，由图型自身的 guard 兜底。
+MIN_ROWS_REQUIRED: Dict[str, int] = {
+    "seasonal_decomposition": 8,   # 至少 2 个周期（短序列按 period=4 计）
+    "changepoint_line": 4,
+    "stage_heatmap": 4,
+    "acf_pacf": 3,
+    "qq_plot": 3,
+    "k_selection": 5,
+    "dendrogram": 3,
+    "pca_biplot": 3,
+    "cluster_scatter": 3,
+    "exceedance_curve": 5,
+    "calibration_curve": 5,
+    "roc_curve": 5,
+    "residual_panel": 3,
+    "line_band": 2,
+    "pareto_front": 2,
+}
+
 __all__ = [
     "Recommendation",
     "FrameProfile",
@@ -349,6 +371,29 @@ def _hit(prof: FrameProfile, name: str, reason: str, score: float,
          module: str = "charts") -> Recommendation:
     return Recommendation(name=name, reason=reason, score=score,
                           args=args or {}, module=module)
+
+
+def _grid_matrix(df: pd.DataFrame, lon: str, lat: str, value: str):
+    """把 (lon, lat, value) 转成完整网格的 ``(X, Y, Z)``。
+
+    只有当数据恰好构成完整矩形网格（行数 = 经度唯一值 × 纬度唯一值，
+    且没有缺失格子）时才返回矩阵，否则返回 ``None``——不完整网格画出的
+    曲面会插值出并不存在的高程，属于伪造结构。
+    """
+    sub = df[[lon, lat, value]].dropna()
+    if sub.empty:
+        return None
+    xs = np.sort(sub[lon].unique())
+    ys = np.sort(sub[lat].unique())
+    if len(xs) < 2 or len(ys) < 2 or len(sub) != len(xs) * len(ys):
+        return None
+    pivot = sub.pivot_table(index=lat, columns=lon, values=value, aggfunc="first")
+    if pivot.isna().any().any():
+        return None
+    if len(pivot) != len(ys) or len(pivot.columns) != len(xs):
+        return None
+    X, Y = np.meshgrid(xs, ys)
+    return X, Y, pivot.to_numpy(float)
 
 
 def _aggregate(df: pd.DataFrame, category: str, values: Sequence[str],
@@ -841,9 +886,14 @@ def _rule_recommendations(prof: FrameProfile, df: pd.DataFrame) -> List[Recommen
                                 "雨云图同时给出分布形状、四分位与原始样本，避免箱线丢失双峰信息",
                                 3.9, {"data": df[df[c0].isin(repeated)],
                                       "x": c0, "y": y0}))
-            out.append(_hit(prof, "violin_compare",
-                            "组间分布形状对比（密度）比箱线图更完整",
-                            3.8, {"data": df, "x": c0, "y": y0}))
+            # 密度图每组至少要 2 个观测才有形状；每组只有 1 个值时
+            # violin_compare 会在入口被拒——不推荐一条点开就报错的建议。
+            multi_obs = [v for v, n in df.groupby(c0, observed=True)[y0].count().items()
+                         if n >= 2]
+            if len(multi_obs) >= 2:
+                out.append(_hit(prof, "violin_compare",
+                                "组间分布形状对比（密度）比箱线图更完整",
+                                3.8, {"data": df, "x": c0, "y": y0}))
             out.append(_hit(prof, "ridge",
                             f"多组 {y0} 的分布脊图，适合组数较多（{groups}）时排布",
                             3.2, {"data": df, "x": y0, "hue": c0}))
@@ -953,10 +1003,19 @@ def _rule_recommendations(prof: FrameProfile, df: pd.DataFrame) -> List[Recommen
                               "values": list(df[c0])}))
 
     # --- 网格型数据 ---
-    if len(num) == 3 and not cat and not dtime:
-        out.append(_hit(prof, "surface_3d",
-                        "三个数值列可能是二维网格的三分量，适合曲面/等值面表达",
-                        3.8, {"X": df[num[0]], "Y": df[num[1]], "Z": df[num[2]]}))
+    # 只有 (lon, lat, value) 恰好构成完整网格时才推曲面图：三个普通数值列
+    # 不是曲面，直接喂给 surface_3d 会得到 matplotlib 的底层报错；把散点
+    # 说成高度场也是伪造结构。
+    if prof.lon and prof.lat:
+        vcol = next((c for c in num if c not in (prof.lon, prof.lat)), None)
+        if vcol is not None:
+            grid = _grid_matrix(df, prof.lon, prof.lat, vcol)
+            if grid is not None:
+                X, Y, Z = grid
+                out.append(_hit(prof, "surface_3d",
+                                f"{prof.lon}/{prof.lat} 构成完整网格，"
+                                f"曲面可表达 {vcol} 的高度场",
+                                3.8, {"X": X, "Y": Y, "Z": Z}))
 
     # --- 网络 / 流 ---
     lower = {str(c).lower(): c for c in df.columns}
@@ -1082,10 +1141,15 @@ def recommend(data: Any, intent: Optional[str] = None, top: int = 5,
     prof = profile_frame(df)
     recs = _rule_recommendations(prof, df)
 
+    # 样本量不够的图型直接不推荐：用户拿到一条"点了就报错"的推荐没有价值
+    n_rows = len(df)
+    recs = [r for r in recs if n_rows >= MIN_ROWS_REQUIRED.get(r.name, 0)]
+
     if intent:
         key = intent.lower()
         if key not in INTENTS:
-            raise KeyError(f"unknown intent {intent!r}; available: {sorted(INTENTS)}")
+            raise ValueError("未知意图 %r；可用意图：%s"
+                             % (intent, "、".join(sorted(INTENTS))))
         preferred = [x for x in INTENTS[key] if isinstance(x, str)]
         boost = {name: 2.0 for name in preferred}
     else:
@@ -1200,7 +1264,8 @@ def chart_plan(data: Any, intent: str, main: Optional[str] = None,
     if main:
         head = next((r for r in ranked if r.name == main), None)
         if head is None:
-            raise KeyError(f"{main!r} not among recommendations")
+            raise ValueError("%r 不在推荐结果里；可用图型：%s"
+                             % (main, "、".join(r.name for r in ranked)))
     else:
         head = ranked[0]
 

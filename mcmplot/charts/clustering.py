@@ -45,7 +45,8 @@ def _numeric_columns(df: pd.DataFrame, cols: Optional[Sequence[str]]) -> list:
 
 def _matrix(df: pd.DataFrame, cols: Sequence[str], scale: bool = True) -> np.ndarray:
     """数值矩阵 + 列标准化。缺值按列均值补齐，避免单个 NaN 让整张图崩掉。"""
-    x = df[list(cols)].apply(pd.to_numeric, errors="coerce").to_numpy(float)
+    x = np.array(df[list(cols)].apply(pd.to_numeric, errors="coerce").to_numpy(float),
+                 dtype=float, copy=True)
     if np.isnan(x).any():
         fill = np.nanmean(x, axis=0)
         fill = np.where(np.isnan(fill), 0.0, fill)
@@ -254,6 +255,9 @@ def k_selection(data: Any, cols: Optional[Sequence[str]] = None,
 
     KMeans, _PCA, silhouette_score = _require_sklearn()
     x = _matrix(df, cols, scale)
+    if np.unique(x, axis=0).shape[0] < 3:
+        raise ValueError("k_selection 需要至少 3 个不同样本；当前数据在标准化后只有 %d 个"
+                         % np.unique(x, axis=0).shape[0])
     upper = int(min(k_max, len(df) - 1))
     ks = list(range(2, upper + 1))
     inertia, sil = [], []

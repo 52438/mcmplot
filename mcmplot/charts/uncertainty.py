@@ -97,6 +97,8 @@ def fan_chart(data: Any, x: str, center: str,
     sub = sub.dropna(subset=[center] + flat).sort_values(x)
     if sub.empty:
         raise ValueError("fan_chart 没有可用数值")
+    if sub[x].nunique(dropna=True) < 2:
+        raise ValueError("fan_chart 至少需要 2 个不同 x 值")
 
     fig, ax, _ = resolve_axes(ax, fig_kind)
     color = cfg.palette(1)[0]
@@ -183,6 +185,8 @@ def ensemble_spread(data: Any, x: str, y: str, member: Optional[str] = None,
         wide = sub.pivot_table(index=x, columns=member, values=y, aggfunc="mean")
         member_lines = wide.iloc[:, :max(1, int(show_members))].to_numpy(float)
 
+    if len(np.unique(xs)) < 2:
+        raise ValueError("ensemble_spread 至少需要 2 个不同 x 值才能画轨迹")
     fig, ax, _ = resolve_axes(ax, fig_kind)
     color = cfg.palette(1)[0]
     for j in range(member_lines.shape[1]):
@@ -200,11 +204,17 @@ def ensemble_spread(data: Any, x: str, y: str, member: Optional[str] = None,
 def forest_ci(data: Any, category: str, value: str,
               lo: Optional[str] = None, hi: Optional[str] = None,
               reference: float = 0.0, sort: bool = True, max_items: int = 12,
-              title: Optional[str] = None, ax=None, fig_kind: str = "full"):
+              title: Optional[str] = None, xlabel: Optional[str] = None,
+              max_label_chars: int = 28,
+              ax=None, fig_kind: str = "full"):
     """森林区间图：各组点估计 + 置信区间 + 参考线。
 
     ``lo/hi`` 不给时按组均值 ± 1.96 倍标准误计算。逐条数值标注会互相压字，
     因此只画误差棒；精确数值应放在随附三线表里。返回 ``(fig, ax)``。
+
+    ``max_label_chars``：类别名默认 28 字符，超出才省略。旧版一律截到
+    12 字符，``United States`` 变成 ``United State``、``Great Britain``
+    变成 ``Great Britai``，国名对照表都救不回来。
     """
     cfg = style.ensure()
     df = utils.frame(data)
@@ -226,7 +236,7 @@ def forest_ci(data: Any, category: str, value: str,
         sem = g.std(ddof=1) / np.sqrt(g.count().clip(lower=1))
         low, high = est[value] - 1.96 * sem, est[value] + 1.96 * sem
     order = est[value].sort_values(ascending=False).index if sort else est.index
-    cats = [str(c)[:12] for c in order[:max_items]]
+    cats = [str(c)[:max_label_chars] for c in order[:max_items]]
     e = est.loc[order[:max_items], value].to_numpy(float)
     l = low.loc[order[:max_items]].to_numpy(float)
     h = high.loc[order[:max_items]].to_numpy(float)
@@ -241,7 +251,7 @@ def forest_ci(data: Any, category: str, value: str,
     ax.set_yticks(ypos)
     ax.set_yticklabels(cats)
     ax.invert_yaxis()
-    style.finalize(ax, title=title, xlabel=value, legend=False)
+    style.finalize(ax, title=title, xlabel=xlabel or value, legend=False)
     return fig, ax
 
 

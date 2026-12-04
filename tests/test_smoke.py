@@ -200,10 +200,10 @@ def test_recommend_contract():
     # 未知意图必须报错，不能静默返回
     try:
         charts.recommend(df, intent="nonexistent")
-    except KeyError:
+    except ValueError:
         pass
     else:
-        raise AssertionError("unknown intent should raise KeyError")
+        raise AssertionError("unknown intent should raise ValueError")
 
     # 建议应当能直接调用出图
     for r in recs[:3]:

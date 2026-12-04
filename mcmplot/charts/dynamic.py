@@ -77,11 +77,15 @@ def seasonal_decomposition(data: Any, x: str, y: str, period: Optional[int] = No
     n = len(df)
     if period is None:
         period = 12 if n >= 24 else (4 if n >= 8 else None)
-    period = int(period) if period else 0
+    if period is None:
+        raise ValueError("seasonal_decomposition 至少需要 2 个完整周期；"
+                         "当前只有 %d 行数据，无法推断周期" % n)
+    period = int(period)
     if period < 2 or period > max(2, n // 2):
-        raise ValueError(f"seasonal_decomposition 需要 n >= 2*period；当前 n={n}, period={period}")
+        raise ValueError("seasonal_decomposition 需要样本数不小于 2 倍周期"
+                         "（当前 n=%d, period=%d）" % (n, period))
     if model not in ("additive", "multiplicative"):
-        raise ValueError("model must be 'additive' or 'multiplicative'")
+        raise ValueError("model 只能是 'additive'（加法）或 'multiplicative'（乘法）")
 
     xs = df[x].to_numpy()
     vals = df[y].to_numpy(float)
@@ -156,6 +160,8 @@ def changepoint_line(data: Any, x: str, y: str, max_points: int = 2,
     cfg = style.ensure()
     df = _clean_series(data, x, y)
     n = len(df)
+    if n < 4 or df[x].nunique(dropna=True) < 2:
+        raise ValueError("changepoint_line 至少需要 4 个有限点且 x 至少有 2 个不同值")
     xs = df[x].to_numpy()
     vals = df[y].to_numpy(float)
     t = np.arange(n)

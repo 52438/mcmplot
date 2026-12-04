@@ -23,21 +23,35 @@ __all__ = [
 
 
 def frame(data: Any) -> pd.DataFrame:
-    """DataFrame / dict / ndarray → DataFrame（不修改原对象）。"""
+    """DataFrame / dict / ndarray → DataFrame（不修改原对象）。
+
+    统一脏数据口径：空表直接拒绝（画不出任何东西，静默返回空图更糟）；
+    数值列里的 ±inf 一律当缺失（NaN），交给各图型的 dropna 处理。
+    """
     if isinstance(data, pd.DataFrame):
-        return data.copy()
-    if isinstance(data, dict):
-        return pd.DataFrame(data)
-    arr = np.asarray(data)
-    if arr.ndim == 1:
-        return pd.DataFrame({"value": arr})
-    return pd.DataFrame(arr, columns=["c%d" % i for i in range(arr.shape[1])])
+        df = data.copy()
+    elif isinstance(data, dict):
+        df = pd.DataFrame(data)
+    else:
+        arr = np.asarray(data)
+        if arr.ndim == 1:
+            df = pd.DataFrame({"value": arr})
+        else:
+            df = pd.DataFrame(arr, columns=["c%d" % i for i in range(arr.shape[1])])
+    if df.empty:
+        raise ValueError("输入数据为空：至少需要一行有效记录")
+    for c in df.columns:
+        if pd.api.types.is_numeric_dtype(df[c]):
+            df[c] = df[c].replace([np.inf, -np.inf], np.nan)
+    return df
 
 
 def require_columns(df: pd.DataFrame, columns: Sequence[str]) -> None:
     missing = [c for c in columns if c not in df.columns]
     if missing:
-        raise KeyError("missing column(s) %s; available: %s" % (missing, list(df.columns)))
+        raise ValueError("缺少列：%s；可用列为：%s"
+                         % ("、".join(str(m) for m in missing),
+                            "、".join(str(c) for c in df.columns)))
 
 
 def as_long(data: Any, x: str, y: str, hue: Optional[str] = None,
@@ -52,7 +66,7 @@ def as_long(data: Any, x: str, y: str, hue: Optional[str] = None,
     require_columns(df, cols)
     out = df.loc[:, cols].dropna(subset=[x, y]).copy()
     out[y] = pd.to_numeric(out[y], errors="coerce")
-    out = out.dropna(subset=[y])
+    out = out.dropna(subset=[y]).reset_index(drop=True)
     return out
 
 
@@ -102,8 +116,14 @@ def _auto_fmt(values) -> str:
 
 def annotate_values(ax, bars, fmt: str = ".2f", offset: float = 0.0,
                     fontsize: Optional[float] = None, color: str = "#222222",
-                    rotation: float = 0, errors=None):
+                    rotation: float = 0, errors=None,
+                    horizontal: Optional[bool] = None):
     """在柱顶/柱侧标注数值；水平柱自动识别。
+
+    ``horizontal``：显式声明条方向。条形图的"厚度"默认是 0.8，
+    当概率/百分比数值小于 0.8 时，靠 ``width >= height`` 猜方向会把
+    水平条误判成竖直条（实测排名图把 44% 全标成 80%）。调用方知道
+    方向时必须显式传入。
 
     ``errors``：与 ``bars`` 同序的误差幅度。**给了误差棒就必须传**，
     否则标注落在柱端而误差棒继续外伸，端帽横线会从数字中间穿过
@@ -114,8 +134,13 @@ def annotate_values(ax, bars, fmt: str = ".2f", offset: float = 0.0,
     cfg = style.current()
     fs = fontsize or cfg.base_size - 0.5
     if fmt == "auto":
-        fmt = _auto_fmt([b.get_width() if abs(b.get_width()) >= abs(b.get_height())
-                         else b.get_height() for b in bars])
+        def _val(b):
+            if horizontal is True:
+                return b.get_width()
+            if horizontal is False:
+                return b.get_height()
+            return b.get_width() if abs(b.get_width()) >= abs(b.get_height()) else b.get_height()
+        fmt = _auto_fmt([_val(b) for b in bars])
     err = None
     if errors is not None:
         err = np.asarray(errors, dtype=float).ravel()
@@ -125,7 +150,13 @@ def annotate_values(ax, bars, fmt: str = ".2f", offset: float = 0.0,
         h = b.get_height()
         w = b.get_width()
         e = float(err[i]) if err is not None and np.isfinite(err[i]) else 0.0
-        if abs(w) >= abs(h) and abs(w) > 0:  # 水平柱
+        if horizontal is True:
+            is_h = True
+        elif horizontal is False:
+            is_h = False
+        else:
+            is_h = abs(w) >= abs(h) and abs(w) > 0
+        if is_h:
             x, y = (w + e + offset if w >= 0 else w - e - offset), b.get_y() + b.get_height() / 2
             ha = "left" if w >= 0 else "right"
             ax.annotate(format(w, fmt), (x, y), xytext=(3 if w >= 0 else -3, 0),

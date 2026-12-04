@@ -36,7 +36,7 @@ def _binary_labels(y: np.ndarray, positive: Optional[Any] = None):
     vals = pd.unique(pd.Series(y).dropna())
     if len(vals) != 2:
         raise ValueError("ROC/校准曲线只接受二分类标签，实际有 %d 类：%s"
-                         % (len(vals), list(vals)[:6]))
+                         % (len(vals), "、".join(str(v) for v in list(vals)[:6])))
     if positive is None:
         # 1/True/"yes"/"pos" 视为正类；其余按排序取后者
         pos = None
@@ -159,7 +159,7 @@ def residual_panel(data: Any, y_true: str, y_pred: str,
         ax.plot(cx, cy, "o-", ms=3.5, lw=cfg.line_width, color=cfg.semantic["negative"],
                 zorder=4)
     _pad_limits(ax)
-    ax.set_title("(a) vs fitted  (orange = bin mean)", fontsize=cfg.base_size)
+    ax.set_title("(a) residual vs fitted", fontsize=cfg.base_size)
     style.finalize(ax, xlabel="Fitted value", ylabel="Residual", legend=False)
     style.despine(ax)
 
@@ -183,7 +183,7 @@ def residual_panel(data: Any, y_true: str, y_pred: str,
     ax.plot(grid, pdf, lw=cfg.line_width, color=cfg.semantic["negative"], zorder=4)
     _pad_limits(ax, y=(0, None))
     # 图例压在直方图上必然被审查器判 legend_cover（实测 18%），改写在面板标题里
-    ax.set_title("(c) distribution  (orange = normal)", fontsize=cfg.base_size)
+    ax.set_title("(c) residual distribution", fontsize=cfg.base_size)
     style.finalize(ax, xlabel="Residual", ylabel="Density", legend=False)
     style.despine(ax)
 

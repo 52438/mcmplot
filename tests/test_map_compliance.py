@@ -98,7 +98,7 @@ def test_china_recognition_and_custom_basemap_skips_warning():
     assert not warn_natural_earth_china("USA")
     try:
         warn_natural_earth_china("China", None, strict=True)
-    except RuntimeError as exc:
+    except ValueError as exc:
         assert "bzdt.ch.mnr.gov.cn" in str(exc)
     else:
         raise AssertionError("strict 模式必须抛错")

@@ -140,6 +140,9 @@ def violin_compare(data: Any, x: str, y: str, hue: Optional[str] = None,
             positions.append(i + (j - (len(names) - 1) / 2) * width)
             groups.append(arr)
             labels.append(str(s) if hue else str(c))
+    if not groups:
+        plt.close(fig)
+        raise ValueError("violin_compare 每组至少需要 2 个有限值")
     vp = ax.violinplot(groups, positions=positions, widths=width * 0.9,
                        showmeans=showmeans, showextrema=False, points=80)
     for j, body in enumerate(vp["bodies"]):
@@ -196,7 +199,7 @@ def pair_matrix(data: Any, cols: Optional[Sequence[str]] = None,
     utils.require_columns(df, cols)
     n = len(cols)
     if n < 2:
-        raise ValueError("pair_matrix needs at least 2 numeric columns")
+        raise ValueError("pair_matrix 至少需要 2 个数值列")
     fig, axes = plt.subplots(n, n, figsize=cfg.sizes[fig_kind])
     colors = palette or cfg.palette(len(df[hue].drop_duplicates()) if hue else 1)
     groups = list(df[hue].drop_duplicates()) if hue else [None]
@@ -313,7 +316,7 @@ def treemap(labels: Sequence[str], values: Sequence[float],
     vals = np.abs(np.asarray(values, dtype=float))
     total = vals.sum()
     if total <= 0:
-        raise ValueError("values must have positive sum")
+        raise ValueError("values 的绝对值之和必须大于 0")
     order = np.argsort(-vals)
     labels, vals = [labels[i] for i in order], vals[order]
     fig, ax, _ = resolve_axes(ax, fig_kind)
@@ -441,8 +444,14 @@ def surface_3d(X: Any, Y: Any, Z: Any, title: Optional[str] = None,
     """三维曲面图：X/Y 为网格或 1D 坐标，Z 为二维高度场。返回 (fig, ax)。"""
     cfg = style.ensure()
     X, Y, Z = np.asarray(X, float), np.asarray(Y, float), np.asarray(Z, float)
+    if Z.ndim != 2:
+        raise ValueError("surface_3d 的 Z 必须是二维高度场；当前 Z 是 %d 维。"
+                         "请先把 (lon, lat, value) 网格化成二维矩阵再传入" % Z.ndim)
     if X.ndim == 1 and Y.ndim == 1:
         X, Y = np.meshgrid(X, Y)
+    if X.shape != Z.shape or Y.shape != Z.shape:
+        raise ValueError("surface_3d 的 X/Y 网格形状 %s 与 Z 的 %s 不一致"
+                         % (str(X.shape), str(Z.shape)))
     fig = plt.figure(figsize=cfg.sizes[fig_kind])
     ax = fig.add_subplot(111, projection="3d")
     surf = ax.plot_surface(X, Y, Z, cmap=cmap, rstride=stride, cstride=stride,
@@ -472,10 +481,12 @@ def kde_dist(data: Any, x: str, hue: Optional[str] = None, fill: bool = True,
     fig, ax, _ = resolve_axes(ax, fig_kind)
     groups = [(None, df)] if not hue else list(df.groupby(hue, sort=False, observed=True))
     colors = palette or cfg.palette(len(groups))
+    drawn = 0
     for i, (name, sub) in enumerate(groups):
         v = utils.to_array(sub[x])
-        if v.size < 2:
+        if v.size < 2 or np.unique(v).size < 2:
             continue
+        drawn += 1
         grid = np.linspace(v.min(), v.max(), 200)
         try:
             dens = _stats.gaussian_kde(v)(grid)
@@ -485,6 +496,9 @@ def kde_dist(data: Any, x: str, hue: Optional[str] = None, fill: bool = True,
                 label=str(name) if hue else None)
         if fill:
             ax.fill_between(grid, dens, color=colors[i], alpha=0.16)
+    if drawn == 0:
+        plt.close(fig)
+        raise ValueError("kde_dist 至少需要 2 个有限值且不能全为常数；当前没有可绘制的组")
     style.finalize(ax, title=title, xlabel=xlabel or x,
                    ylabel="Density", legend=bool(hue))
     return fig, ax
@@ -509,6 +523,7 @@ def joint_scatter(data: Any, x: str, y: str, hue: Optional[str] = None,
     axes[0, 1].axis("off")
     groups = [(None, df)] if not hue else list(df.groupby(hue, sort=False, observed=True))
     colors = palette or cfg.palette(len(groups))
+    drawn = 0
     for i, (name, sub) in enumerate(groups):
         xv = pd.to_numeric(sub[x], errors="coerce").to_numpy(float)
         yv = pd.to_numeric(sub[y], errors="coerce").to_numpy(float)
@@ -516,6 +531,7 @@ def joint_scatter(data: Any, x: str, y: str, hue: Optional[str] = None,
         xv, yv = xv[mask], yv[mask]
         if xv.size < 2:
             continue
+        drawn += 1
         c = colors[i]
         scatter_ax.scatter(xv, yv, s=14, alpha=0.6, color=c, edgecolor="none",
                            label=str(name) if hue else None)
@@ -531,6 +547,9 @@ def joint_scatter(data: Any, x: str, y: str, hue: Optional[str] = None,
             else:
                 ax.plot(grid, dens, color=c, lw=cfg.line_width)
                 ax.fill_between(grid, dens, color=c, alpha=0.15)
+    if drawn == 0:
+        plt.close(fig)
+        raise ValueError("joint_scatter 至少需要 2 行 (x, y) 同时有限的数据")
     style.finalize(scatter_ax, title=title, xlabel=x, ylabel=y, legend=bool(hue))
     for ax in (top_ax, right_ax):
         ax.tick_params(labelleft=False, labelbottom=False)

@@ -1,0 +1,102 @@
+\title{Forecasting Olympic Medal Tables: A 2025 MCM Problem C Pipeline Test}
+\author{mcmplot battle test}
+\date{\today}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+\graphicspath{{./}}
+% 浮动页（整页只有图表）默认把两张图上下分散，中间空出大半页。
+% 把顶部弹性 glue 归零，浮动页内容统一顶对齐。
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This paper is a pipeline test, not a contest submission. Using only the official 2025 MCM Problem C tables, we build a country-Games panel (1996-2024), fit a shrinkage model for log medal totals with delegation size, event count and host terms, and forecast LA 2028 with calibrated intervals. The Paris 2024 backtest gives R2=0.902, RMSE=6.2 and 80 percent interval coverage 84.4 percent. The forecast top three are United States 127 [74, 262]; China 68 [40, 142]; Great Britain 55 [32, 114]. We also screen first-medal candidates, country-sport coach associations and sport-level medal concentration. All figures are produced by mcmplot and numbered by its figurebook.
+\end{abstract}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{C:/Users/21001/WorkBuddy/spaces/2026_11_28_12-53-21/mcmplot/output/battle_2025C/fig01_medal_table_2024.pdf}
+  \caption{Paris 2024 medal totals and gold medals for the top 15 NOCs.}
+  \label{fig:fig01}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{C:/Users/21001/WorkBuddy/spaces/2026_11_28_12-53-21/mcmplot/output/battle_2025C/fig02_top6_trajectory.pdf}
+  \caption{Medal totals of the six strongest NOCs across the last eight Games.}
+  \label{fig:fig02}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{C:/Users/21001/WorkBuddy/spaces/2026_11_28_12-53-21/mcmplot/output/battle_2025C/fig03_host_effect.pdf}
+  \caption{Host and post-host medal totals relative to the previous Games.}
+  \label{fig:fig03}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{C:/Users/21001/WorkBuddy/spaces/2026_11_28_12-53-21/mcmplot/output/battle_2025C/fig04_forecast_2028.pdf}
+  \caption{Predicted LA 2028 medal totals with 80\% prediction intervals.}
+  \label{fig:fig04}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{C:/Users/21001/WorkBuddy/spaces/2026_11_28_12-53-21/mcmplot/output/battle_2025C/fig05_rank_change.pdf}
+  \caption{Largest predicted rank changes from Paris 2024 to LA 2028.}
+  \label{fig:fig05}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{C:/Users/21001/WorkBuddy/spaces/2026_11_28_12-53-21/mcmplot/output/battle_2025C/fig06_first_medal.pdf}
+  \caption{Calibrated first-medal probabilities for countries that have never won a medal.}
+  \label{fig:fig06}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{C:/Users/21001/WorkBuddy/spaces/2026_11_28_12-53-21/mcmplot/output/battle_2025C/fig07_sport_mix.pdf}
+  \caption{Share of each top-10 NOC's Paris 2024 medals won by sport (team events counted once).}
+  \label{fig:fig07}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{C:/Users/21001/WorkBuddy/spaces/2026_11_28_12-53-21/mcmplot/output/battle_2025C/fig08_coach_candidates.pdf}
+  \caption{Country-sport pairs with two consecutive rising medal counts (association only, not causality).}
+  \label{fig:fig08}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{C:/Users/21001/WorkBuddy/spaces/2026_11_28_12-53-21/mcmplot/output/battle_2025C/fig09_backtest.pdf}
+  \caption{Paris 2024 backtest: predicted versus actual medal totals for medal-winning NOCs.}
+  \label{fig:fig09}
+\end{figure}
+
+\section{Data and cleaning}
+We use the four official CSVs. Two real defects had to be handled: the programs table is not valid UTF-8 (fallback to cp1252/latin-1), and NOC labels in the medal table carry trailing non-breaking spaces. No external country-name table is provided, so codes are matched to names only when the athlete Team string equals the medal-table NOC in the same year; unmatched historical entities are left at name level rather than guessed.
+
+\section{Model}
+The panel contains every participating NOC, with zero medals kept as zeros rather than missing values. The model is log(1+medals) = mu + alpha(c) + gamma(c)*(year-2020) + b1 log(events) + b2 host + b3 log(athletes). alpha(c) and gamma(c) are shrunk toward zero; gamma(c) is shrunk harder because eight Games cannot support a free trend per country. The 2028 forecast reuses the 2024 delegation list and the 2024 event count as a proxy, because the official tables stop at 2024; this is an explicit assumption, not data.
+
+\section{Results}
+Paris 2024 backtest on the 90 matched medal-winning NOCs: R2=0.902, RMSE=6.2, MAE=3.4. Nominal 80 percent intervals cover 84.4 percent of winners. The host term is positive but modest; France's 2024 total is treated as a host-inflated observation, so its 2028 forecast falls back. Rank changes, not raw medal differences, are used to identify movers because the model is globally conservative for the largest delegations.
+
+\section{Limitations}
+The athlete table counts one row per athlete, so team and relay medals are deduplicated by (year, NOC, event, medal) before any sport-level share is computed. The coach analysis has no coach field: it reports country-sport associations with two consecutive rises, never causal effects. The 2028 event programme (new LA sports, baseball/softball return) is not in the official data and is proxied by the 2024 total. Prediction intervals are calibrated on winner residuals and are deliberately wide for the top delegations.
+
+\end{document}

@@ -1,0 +1,3978 @@
+{
+ "summary": {
+  "ok": 450,
+  "guard": 92,
+  "guard_bad": 0,
+  "base_bad": 0,
+  "gate": "PASS"
+ },
+ "rows": [
+  {
+   "chart": "pair_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "grouped_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "ranking_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "box_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "radar_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "waterfall",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "pareto",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "line_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "sensitivity_sweep",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "acf_pacf",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "heatmap_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "corr_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "confusion_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "grid_field",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "scatter_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "scatter_fit",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "hist_kde",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "qq_plot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "network_graph",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "flow_diagram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "workflow_diagram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "mindmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "stacked_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "stacked_area",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "signed_bars",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "violin_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "swarm",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "ridge",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "parallel_coords",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "treemap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "funnel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "sunburst",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "surface_3d",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "kde_dist",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "joint_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "facet_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "method_consistency_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "dual_metric_bars",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "rank_disagreement",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "pca_biplot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "cluster_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "k_selection",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "dendrogram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "seasonal_decomposition",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "changepoint_line",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "stage_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "evolution_snapshots",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "fan_chart",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "ensemble_spread",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "forest_ci",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "tornado",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "exceedance_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "radar_facets",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "radar_delta",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "radar_array",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "radar_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "radar_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "box_annotated",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "raincloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "calibration_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "choropleth_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "pareto_front",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "residual_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "roc_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "wordcloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "base"
+  },
+  {
+   "chart": "pair_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "pair_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "pair_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "pair_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "pair_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "pair_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "pair_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "pair_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "pair_matrix",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "grouped_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "grouped_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "grouped_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "grouped_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "grouped_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "grouped_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "grouped_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "grouped_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "grouped_bar",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "ranking_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "ranking_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "ranking_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "ranking_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "ranking_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "ranking_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "ranking_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "ranking_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "ranking_bar",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "box_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "box_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "box_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "box_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "box_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "box_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "box_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "box_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "box_compare",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "radar_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "radar_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "radar_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "radar_compare",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: radar_compare 至少需要 3 个 category 和 1 个 series",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\comparison.py\", line 265, in radar_compare",
+    "    raise ValueError(\"radar_compare 至少需要 3 个 category 和 1 个 series\")",
+    "ValueError: radar_compare 至少需要 3 个 category 和 1 个 series"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "radar_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "radar_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "radar_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "radar_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "radar_compare",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "line_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "line_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "line_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "line_band",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: line_band 至少需要 2 个不同 x 值；当前只有 1 个",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\timeseries.py\", line 41, in line_band",
+    "    raise ValueError(\"line_band 至少需要 2 个不同 x 值；当前只有 1 个\")",
+    "ValueError: line_band 至少需要 2 个不同 x 值；当前只有 1 个"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "line_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "line_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "line_band",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: line_band 至少需要 2 个不同 x 值；当前只有 1 个",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\timeseries.py\", line 41, in line_band",
+    "    raise ValueError(\"line_band 至少需要 2 个不同 x 值；当前只有 1 个\")",
+    "ValueError: line_band 至少需要 2 个不同 x 值；当前只有 1 个"
+   ],
+   "violations": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "line_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "line_band",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "sensitivity_sweep",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "sensitivity_sweep",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "sensitivity_sweep",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "sensitivity_sweep",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "sensitivity_sweep",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "sensitivity_sweep",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "sensitivity_sweep",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "sensitivity_sweep",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "sensitivity_sweep",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "acf_pacf",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "acf_pacf",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "acf_pacf",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "acf_pacf",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: series 至少需要 3 个有限值；当前只有 1 个",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\timeseries.py\", line 151, in acf_pacf",
+    "    raise ValueError(\"series 至少需要 3 个有限值；当前只有 %d 个\" % n)",
+    "ValueError: series 至少需要 3 个有限值；当前只有 1 个"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "acf_pacf",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "acf_pacf",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "acf_pacf",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "acf_pacf",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "acf_pacf",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: series 至少需要 3 个有限值；当前只有 0 个",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\timeseries.py\", line 151, in acf_pacf",
+    "    raise ValueError(\"series 至少需要 3 个有限值；当前只有 %d 个\" % n)",
+    "ValueError: series 至少需要 3 个有限值；当前只有 0 个"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "heatmap_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "heatmap_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "heatmap_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "heatmap_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "heatmap_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "heatmap_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "heatmap_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "heatmap_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "heatmap_matrix",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "corr_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "corr_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "corr_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "corr_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "corr_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "corr_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "corr_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "corr_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "corr_heatmap",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "grid_field",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "grid_field",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "grid_field",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "grid_field",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: grid_field 的 value 形状 (1, 3) 必须与经度/纬度网格 (2, 3) 一致",
+   "trace": [
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\spatial.py\", line 66, in grid_field",
+    "    raise ValueError(\"grid_field 的 value 形状 %s 必须与经度/纬度网格 %s 一致\"",
+    "                     % (val.shape, LON.shape))",
+    "ValueError: grid_field 的 value 形状 (1, 3) 必须与经度/纬度网格 (2, 3) 一致"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "grid_field",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "grid_field",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "grid_field",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "grid_field",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "grid_field",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: grid_field 的 value 形状 (0, 3) 必须与经度/纬度网格 (2, 3) 一致",
+   "trace": [
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\spatial.py\", line 66, in grid_field",
+    "    raise ValueError(\"grid_field 的 value 形状 %s 必须与经度/纬度网格 %s 一致\"",
+    "                     % (val.shape, LON.shape))",
+    "ValueError: grid_field 的 value 形状 (0, 3) 必须与经度/纬度网格 (2, 3) 一致"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "scatter_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "scatter_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "scatter_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "scatter_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "scatter_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "scatter_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "scatter_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "scatter_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "scatter_map",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "scatter_fit",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: scatter_fit 没有可用的 (x, y) 有限值",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\distribution.py\", line 25, in scatter_fit",
+    "    raise ValueError(\"scatter_fit 没有可用的 (x, y) 有限值\")",
+    "ValueError: scatter_fit 没有可用的 (x, y) 有限值"
+   ],
+   "violations": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "scatter_fit",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "scatter_fit",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "scatter_fit",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "scatter_fit",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "scatter_fit",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "scatter_fit",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "scatter_fit",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "scatter_fit",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "hist_kde",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "hist_kde",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "hist_kde",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "hist_kde",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "hist_kde",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "hist_kde",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "hist_kde",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "hist_kde",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "hist_kde",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: hist_kde 没有可用的有限值",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\distribution.py\", line 57, in hist_kde",
+    "    raise ValueError(\"hist_kde 没有可用的有限值\")",
+    "ValueError: hist_kde 没有可用的有限值"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "qq_plot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "qq_plot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "qq_plot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "qq_plot",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: qq_plot 至少需要 3 个有限值；当前只有 1 个",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\distribution.py\", line 89, in qq_plot",
+    "    raise ValueError(\"qq_plot 至少需要 3 个有限值；当前只有 %d 个\" % vals.size)",
+    "ValueError: qq_plot 至少需要 3 个有限值；当前只有 1 个"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "qq_plot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "qq_plot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "qq_plot",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: qq_plot 需要至少 2 个不同的值才能拟合分位数；当前 60 个值全部相同",
+   "trace": [
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\distribution.py\", line 91, in qq_plot",
+    "    raise ValueError(\"qq_plot 需要至少 2 个不同的值才能拟合分位数；\"",
+    "                     \"当前 %d 个值全部相同\" % vals.size)",
+    "ValueError: qq_plot 需要至少 2 个不同的值才能拟合分位数；当前 60 个值全部相同"
+   ],
+   "violations": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "qq_plot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "qq_plot",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: qq_plot 至少需要 3 个有限值；当前只有 0 个",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\distribution.py\", line 89, in qq_plot",
+    "    raise ValueError(\"qq_plot 至少需要 3 个有限值；当前只有 %d 个\" % vals.size)",
+    "ValueError: qq_plot 至少需要 3 个有限值；当前只有 0 个"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "network_graph",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "network_graph",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "network_graph",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "network_graph",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "network_graph",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "network_graph",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "network_graph",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "network_graph",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "network_graph",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    nd = utils.frame(nodes)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "flow_diagram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "flow_diagram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "flow_diagram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "flow_diagram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "flow_diagram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "flow_diagram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "flow_diagram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "flow_diagram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "flow_diagram",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(flows)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "stacked_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "stacked_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "stacked_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "stacked_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "stacked_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "stacked_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "stacked_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "stacked_bar",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "stacked_bar",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "stacked_area",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "stacked_area",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "stacked_area",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "stacked_area",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "stacked_area",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "stacked_area",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "stacked_area",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "stacked_area",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "stacked_area",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "violin_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "violin_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "violin_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "violin_compare",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: violin_compare 每组至少需要 2 个有限值",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\extra.py\", line 145, in violin_compare",
+    "    raise ValueError(\"violin_compare 每组至少需要 2 个有限值\")",
+    "ValueError: violin_compare 每组至少需要 2 个有限值"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "violin_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "violin_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "violin_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "violin_compare",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "violin_compare",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "swarm",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "swarm",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "swarm",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "swarm",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "swarm",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "swarm",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "swarm",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "swarm",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "swarm",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "ridge",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "ridge",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "ridge",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "ridge",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "ridge",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "ridge",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "ridge",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "ridge",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "ridge",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "parallel_coords",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "parallel_coords",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "parallel_coords",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "parallel_coords",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "parallel_coords",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "parallel_coords",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "parallel_coords",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "parallel_coords",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "parallel_coords",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "kde_dist",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "kde_dist",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "kde_dist",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "kde_dist",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: kde_dist 至少需要 2 个有限值且不能全为常数；当前没有可绘制的组",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\extra.py\", line 501, in kde_dist",
+    "    raise ValueError(\"kde_dist 至少需要 2 个有限值且不能全为常数；当前没有可绘制的组\")",
+    "ValueError: kde_dist 至少需要 2 个有限值且不能全为常数；当前没有可绘制的组"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "kde_dist",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "kde_dist",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "kde_dist",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: kde_dist 至少需要 2 个有限值且不能全为常数；当前没有可绘制的组",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\extra.py\", line 501, in kde_dist",
+    "    raise ValueError(\"kde_dist 至少需要 2 个有限值且不能全为常数；当前没有可绘制的组\")",
+    "ValueError: kde_dist 至少需要 2 个有限值且不能全为常数；当前没有可绘制的组"
+   ],
+   "violations": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "kde_dist",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "kde_dist",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "joint_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "joint_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "joint_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "joint_scatter",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: joint_scatter 至少需要 2 行 (x, y) 同时有限的数据",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\extra.py\", line 552, in joint_scatter",
+    "    raise ValueError(\"joint_scatter 至少需要 2 行 (x, y) 同时有限的数据\")",
+    "ValueError: joint_scatter 至少需要 2 行 (x, y) 同时有限的数据"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "joint_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "joint_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "joint_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "joint_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "joint_scatter",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "facet_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "facet_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "facet_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "facet_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "facet_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "facet_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "facet_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "facet_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "facet_panel",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "method_consistency_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "method_consistency_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "method_consistency_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "method_consistency_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "method_consistency_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "method_consistency_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "method_consistency_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "method_consistency_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "method_consistency_panel",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "dual_metric_bars",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: dual_metric_bars 没有可用数值：category/metric 至少需要一行有限值",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\diagnostics.py\", line 148, in dual_metric_bars",
+    "    raise ValueError(\"dual_metric_bars 没有可用数值：category/metric 至少需要一行有限值\")",
+    "ValueError: dual_metric_bars 没有可用数值：category/metric 至少需要一行有限值"
+   ],
+   "violations": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "dual_metric_bars",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "dual_metric_bars",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "dual_metric_bars",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "dual_metric_bars",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "dual_metric_bars",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "dual_metric_bars",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "dual_metric_bars",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "dual_metric_bars",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "rank_disagreement",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "rank_disagreement",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "rank_disagreement",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "rank_disagreement",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "rank_disagreement",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "rank_disagreement",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "rank_disagreement",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "rank_disagreement",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "rank_disagreement",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "pca_biplot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "pca_biplot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "pca_biplot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "pca_biplot",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: pca_biplot 至少需要 2 个数值列和 3 行样本",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\clustering.py\", line 86, in pca_biplot",
+    "    raise ValueError(\"pca_biplot 至少需要 2 个数值列和 3 行样本\")",
+    "ValueError: pca_biplot 至少需要 2 个数值列和 3 行样本"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "pca_biplot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "pca_biplot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "pca_biplot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "pca_biplot",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "pca_biplot",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "cluster_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "cluster_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "cluster_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "cluster_scatter",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: cluster_scatter 至少需要 2 个数值列和 3 行样本",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\clustering.py\", line 198, in cluster_scatter",
+    "    raise ValueError(\"cluster_scatter 至少需要 2 个数值列和 3 行样本\")",
+    "ValueError: cluster_scatter 至少需要 2 个数值列和 3 行样本"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "cluster_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "cluster_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "cluster_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "cluster_scatter",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "cluster_scatter",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "k_selection",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "k_selection",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "k_selection",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "k_selection",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: k_selection 至少需要 2 个数值列和 5 行样本",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\clustering.py\", line 254, in k_selection",
+    "    raise ValueError(\"k_selection 至少需要 2 个数值列和 5 行样本\")",
+    "ValueError: k_selection 至少需要 2 个数值列和 5 行样本"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "k_selection",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "k_selection",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "k_selection",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: k_selection 需要至少 3 个不同样本；当前数据在标准化后只有 1 个",
+   "trace": [
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\clustering.py\", line 259, in k_selection",
+    "    raise ValueError(\"k_selection 需要至少 3 个不同样本；当前数据在标准化后只有 %d 个\"",
+    "                     % np.unique(x, axis=0).shape[0])",
+    "ValueError: k_selection 需要至少 3 个不同样本；当前数据在标准化后只有 1 个"
+   ],
+   "violations": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "k_selection",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "k_selection",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "dendrogram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "dendrogram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "dendrogram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "dendrogram",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: dendrogram 至少需要 2 个数值列和 3 行样本",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\clustering.py\", line 318, in dendrogram",
+    "    raise ValueError(\"dendrogram 至少需要 2 个数值列和 3 行样本\")",
+    "ValueError: dendrogram 至少需要 2 个数值列和 3 行样本"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "dendrogram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "dendrogram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "dendrogram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "dendrogram",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "dendrogram",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "seasonal_decomposition",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "seasonal_decomposition",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "seasonal_decomposition",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "seasonal_decomposition",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: seasonal_decomposition 至少需要 2 个完整周期；当前只有 1 行数据，无法推断周期",
+   "trace": [
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\dynamic.py\", line 81, in seasonal_decomposition",
+    "    raise ValueError(\"seasonal_decomposition 至少需要 2 个完整周期；\"",
+    "                     \"当前只有 %d 行数据，无法推断周期\" % n)",
+    "ValueError: seasonal_decomposition 至少需要 2 个完整周期；当前只有 1 行数据，无法推断周期"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "seasonal_decomposition",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "seasonal_decomposition",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "seasonal_decomposition",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "seasonal_decomposition",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "seasonal_decomposition",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "changepoint_line",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "changepoint_line",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "changepoint_line",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "changepoint_line",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: changepoint_line 至少需要 4 个有限点且 x 至少有 2 个不同值",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\dynamic.py\", line 164, in changepoint_line",
+    "    raise ValueError(\"changepoint_line 至少需要 4 个有限点且 x 至少有 2 个不同值\")",
+    "ValueError: changepoint_line 至少需要 4 个有限点且 x 至少有 2 个不同值"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "changepoint_line",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "changepoint_line",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "changepoint_line",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "changepoint_line",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "changepoint_line",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "stage_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "stage_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "stage_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "stage_heatmap",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: stage_heatmap 至少需要 4 个有效样本",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\dynamic.py\", line 251, in stage_heatmap",
+    "    raise ValueError(\"stage_heatmap 至少需要 4 个有效样本\")",
+    "ValueError: stage_heatmap 至少需要 4 个有效样本"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "stage_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "stage_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "stage_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "stage_heatmap",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "stage_heatmap",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "evolution_snapshots",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "evolution_snapshots",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "evolution_snapshots",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "evolution_snapshots",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "evolution_snapshots",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "evolution_snapshots",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "evolution_snapshots",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "evolution_snapshots",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "evolution_snapshots",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "fan_chart",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "fan_chart",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "fan_chart",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "fan_chart",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: fan_chart 至少需要 2 个不同 x 值",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\uncertainty.py\", line 101, in fan_chart",
+    "    raise ValueError(\"fan_chart 至少需要 2 个不同 x 值\")",
+    "ValueError: fan_chart 至少需要 2 个不同 x 值"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "fan_chart",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "fan_chart",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "fan_chart",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "fan_chart",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "fan_chart",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "ensemble_spread",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "ensemble_spread",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "ensemble_spread",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "ensemble_spread",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: ensemble_spread 至少需要 2 个不同 x 值才能画轨迹",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\uncertainty.py\", line 189, in ensemble_spread",
+    "    raise ValueError(\"ensemble_spread 至少需要 2 个不同 x 值才能画轨迹\")",
+    "ValueError: ensemble_spread 至少需要 2 个不同 x 值才能画轨迹"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "ensemble_spread",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "ensemble_spread",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "ensemble_spread",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "ensemble_spread",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "ensemble_spread",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "forest_ci",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "forest_ci",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "forest_ci",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "forest_ci",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "forest_ci",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "forest_ci",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "forest_ci",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "forest_ci",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "forest_ci",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "tornado",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "tornado",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "tornado",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "tornado",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "tornado",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "tornado",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "tornado",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "tornado",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "tornado",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "exceedance_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "exceedance_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "exceedance_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "exceedance_curve",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: exceedance_curve 至少需要 5 个有限值",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\uncertainty.py\", line 363, in exceedance_curve",
+    "    raise ValueError(\"exceedance_curve 至少需要 5 个有限值\")",
+    "ValueError: exceedance_curve 至少需要 5 个有限值"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "exceedance_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "exceedance_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "exceedance_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "exceedance_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "exceedance_curve",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: exceedance_curve 至少需要 5 个有限值",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\uncertainty.py\", line 363, in exceedance_curve",
+    "    raise ValueError(\"exceedance_curve 至少需要 5 个有限值\")",
+    "ValueError: exceedance_curve 至少需要 5 个有限值"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "radar_facets",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "radar_facets",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "radar_facets",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "radar_facets",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: radar_facets 至少需要 1 个 series 和 3 个 category",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\comparison.py\", line 388, in radar_facets",
+    "    raise ValueError(\"radar_facets 至少需要 1 个 series 和 3 个 category\")",
+    "ValueError: radar_facets 至少需要 1 个 series 和 3 个 category"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "radar_facets",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "radar_facets",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "radar_facets",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "radar_facets",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "radar_facets",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "radar_delta",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "radar_delta",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "radar_delta",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "radar_delta",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: radar_delta 需要一个基准 series 加至少 1 个对比 series，且 category 不少于 3 个",
+   "trace": [
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\comparison.py\", line 452, in radar_delta",
+    "    raise ValueError(\"radar_delta 需要一个基准 series 加至少 1 个对比 series，\"",
+    "                     \"且 category 不少于 3 个\")",
+    "ValueError: radar_delta 需要一个基准 series 加至少 1 个对比 series，且 category 不少于 3 个"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "radar_delta",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "radar_delta",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "radar_delta",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "radar_delta",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "radar_delta",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "radar_array",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "radar_array",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "radar_array",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "radar_array",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: radar_array 至少需要 3 个 category，且要同时给 series 与 condition",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\comparison.py\", line 579, in radar_array",
+    "    raise ValueError(\"radar_array 至少需要 3 个 category，且要同时给 series 与 condition\")",
+    "ValueError: radar_array 至少需要 3 个 category，且要同时给 series 与 condition"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "radar_array",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "radar_array",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "radar_array",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "radar_array",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "radar_array",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "radar_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "radar_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "radar_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "radar_matrix",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: radar_matrix 至少需要 1 个指标簇，且每簇至少 3 个指标",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\comparison.py\", line 668, in radar_matrix",
+    "    raise ValueError(\"radar_matrix 至少需要 1 个指标簇，且每簇至少 3 个指标\")",
+    "ValueError: radar_matrix 至少需要 1 个指标簇，且每簇至少 3 个指标"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "radar_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "radar_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "radar_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "radar_matrix",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "radar_matrix",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "radar_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "radar_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "radar_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "radar_band",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: radar_band 至少需要 3 个 category 和 1 个 series",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\comparison.py\", line 743, in radar_band",
+    "    raise ValueError(\"radar_band 至少需要 3 个 category 和 1 个 series\")",
+    "ValueError: radar_band 至少需要 3 个 category 和 1 个 series"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "radar_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "radar_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "radar_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "radar_band",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "radar_band",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "box_annotated",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "box_annotated",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "box_annotated",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "box_annotated",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: box_annotated 至少需要 2 个分组",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\comparison.py\", line 820, in box_annotated",
+    "    raise ValueError(\"box_annotated 至少需要 2 个分组\")",
+    "ValueError: box_annotated 至少需要 2 个分组"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "box_annotated",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "box_annotated",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "box_annotated",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "box_annotated",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "box_annotated",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "raincloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "raincloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "raincloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "raincloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "raincloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "dup_index"
+  },
+  {
+   "chart": "raincloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "long_label"
+  },
+  {
+   "chart": "raincloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "constant"
+  },
+  {
+   "chart": "raincloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "big"
+  },
+  {
+   "chart": "raincloud",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "calibration_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "calibration_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "calibration_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "calibration_curve",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: ROC/校准曲线只接受二分类标签，实际有 1 类：0",
+   "trace": [
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\validation.py\", line 38, in _binary_labels",
+    "    raise ValueError(\"ROC/校准曲线只接受二分类标签，实际有 %d 类：%s\"",
+    "                     % (len(vals), \"、\".join(str(v) for v in list(vals)[:6])))",
+    "ValueError: ROC/校准曲线只接受二分类标签，实际有 1 类：0"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "calibration_curve",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "choropleth_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "choropleth_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "choropleth_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "choropleth_map",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "choropleth_map",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "pareto_front",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "pareto_front",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "pareto_front",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "pareto_front",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: pareto_front 至少需要 2 个候选方案",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\tradeoff.py\", line 78, in pareto_front",
+    "    raise ValueError(\"pareto_front 至少需要 2 个候选方案\")",
+    "ValueError: pareto_front 至少需要 2 个候选方案"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "pareto_front",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "residual_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "residual_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "residual_panel",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "residual_panel",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 残差诊断至少需要 3 个有效样本，实际 1",
+   "trace": [
+    "    return fn(*args, **kwargs)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\validation.py\", line 127, in residual_panel",
+    "    raise ValueError(\"残差诊断至少需要 3 个有效样本，实际 %d\" % yt.size)",
+    "ValueError: 残差诊断至少需要 3 个有效样本，实际 1"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "residual_panel",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "roc_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "roc_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "roc_curve",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "roc_curve",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: ROC/校准曲线只接受二分类标签，实际有 1 类：0",
+   "trace": [
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\charts\\validation.py\", line 38, in _binary_labels",
+    "    raise ValueError(\"ROC/校准曲线只接受二分类标签，实际有 %d 类：%s\"",
+    "                     % (len(vals), \"、\".join(str(v) for v in list(vals)[:6])))",
+    "ValueError: ROC/校准曲线只接受二分类标签，实际有 1 类：0"
+   ],
+   "violations": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "roc_curve",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "wordcloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "nan30"
+  },
+  {
+   "chart": "wordcloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "inf5"
+  },
+  {
+   "chart": "wordcloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "single_cat"
+  },
+  {
+   "chart": "wordcloud",
+   "status": "ok",
+   "detail": [],
+   "mutation": "one_row"
+  },
+  {
+   "chart": "wordcloud",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: 输入数据为空：至少需要一行有效记录",
+   "trace": [
+    "    df = utils.frame(data)",
+    "  File \"C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\mcmplot\\utils.py\", line 42, in frame",
+    "    raise ValueError(\"输入数据为空：至少需要一行有效记录\")",
+    "ValueError: 输入数据为空：至少需要一行有效记录"
+   ],
+   "violations": [],
+   "mutation": "empty"
+  },
+  {
+   "chart": "framework",
+   "mutation": "base",
+   "status": "ok",
+   "detail": []
+  },
+  {
+   "chart": "framework",
+   "mutation": "degenerate",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: framework 至少需要 1 层"
+  },
+  {
+   "chart": "add_north_arrow",
+   "mutation": "base",
+   "status": "ok",
+   "detail": []
+  },
+  {
+   "chart": "add_north_arrow",
+   "mutation": "degenerate",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: add_north_arrow 需要一个已创建的坐标轴；请先调用出图函数拿到 (fig, ax) 再叠加指针"
+  },
+  {
+   "chart": "add_scale_bar",
+   "mutation": "base",
+   "status": "ok",
+   "detail": []
+  },
+  {
+   "chart": "add_scale_bar",
+   "mutation": "degenerate",
+   "status": "guard",
+   "exc_type": "ValueError",
+   "detail": "ValueError: add_scale_bar 需要一个已创建的坐标轴；请先调用出图函数拿到 (fig, ax) 再叠加比例尺"
+  }
+ ]
+}

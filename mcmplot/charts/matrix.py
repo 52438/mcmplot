@@ -36,7 +36,7 @@ def heatmap_matrix(data: Any = None, x: Optional[str] = None, y: Optional[str] =
     yt = kwargs.pop("yticklabels", None)
     if matrix is None:
         if data is None or not all([x, y, value]):
-            raise ValueError("pass either matrix= or data= with x/y/value")
+            raise ValueError("请二选一：传 matrix=，或传 data= 并同时给 x/y/value")
         df = utils.frame(data)
         utils.require_columns(df, [x, y, value])
         df = df.groupby([y, x], observed=True, as_index=False)[value].mean()
@@ -44,6 +44,10 @@ def heatmap_matrix(data: Any = None, x: Optional[str] = None, y: Optional[str] =
         matrix = mat.to_numpy(float)
         xt, yt = list(mat.columns), list(mat.index)
     else:
+        # DataFrame 直接当矩阵时，行/列标签就是它的 index/columns；
+        # 旧版只 np.asarray 丢掉标签，热力图会变成没有国名/项目名的色块。
+        if hasattr(matrix, "columns") and hasattr(matrix, "index"):
+            xt, yt = list(matrix.columns), list(matrix.index)
         matrix = np.asarray(matrix, dtype=float)
     fig, ax, created = resolve_axes(ax, fig_kind)
     cmap = cmap or cfg.sequential

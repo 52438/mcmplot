@@ -21,6 +21,8 @@ def scatter_fit(data: Any, x: str, y: str, hue: Optional[str] = None,
     """散点 + 多项式拟合 + 置信带；输出拟合式到图例。"""
     cfg = style.ensure()
     df = utils.as_long(data, x, y, hue)
+    if df.empty:
+        raise ValueError("scatter_fit 没有可用的 (x, y) 有限值")
     fig, ax, created = resolve_axes(ax, fig_kind)
     groups = [(None, df)] if not hue else list(df.groupby(hue, sort=False, observed=True))
     colors = palette or cfg.palette(len(groups))
@@ -51,12 +53,14 @@ def hist_kde(values: Any, by: Optional[Any] = None, bins: int = 25,
     """直方图 + 核密度曲线（可选分组）。"""
     cfg = style.ensure()
     vals = utils.to_array(values)
+    if vals.size == 0:
+        raise ValueError("hist_kde 没有可用的有限值")
     fig, ax, created = resolve_axes(ax, fig_kind)
     if by is None:
         colors = palette or cfg.palette(1)
         ax.hist(vals, bins=bins, density=True, color=colors[0], alpha=0.72,
                 edgecolor="white", zorder=3)
-        if kde and len(vals) > 2:
+        if kde and len(vals) > 2 and np.unique(vals).size > 1:
             x = np.linspace(vals.min(), vals.max(), 200)
             ax.plot(x, stats.gaussian_kde(vals)(x), color=colors[0],
                     lw=cfg.line_width, zorder=4)
@@ -68,7 +72,7 @@ def hist_kde(values: Any, by: Optional[Any] = None, bins: int = 25,
             v = groups.loc[groups["group"] == n, "value"].to_numpy(float)
             ax.hist(v, bins=bins, density=True, color=colors[i], alpha=0.45,
                     edgecolor="white", label=str(n), zorder=3)
-            if kde and len(v) > 2:
+            if kde and len(v) > 2 and np.unique(v).size > 1:
                 x = np.linspace(v.min(), v.max(), 160)
                 ax.plot(x, stats.gaussian_kde(v)(x), color=colors[i],
                         lw=cfg.line_width, zorder=4)
@@ -81,6 +85,11 @@ def qq_plot(values: Any, dist: str = "norm", title: Optional[str] = None,
     """Q-Q 图：残差正态性检验的标准证据图。"""
     cfg = style.ensure()
     vals = utils.to_array(values)
+    if vals.size < 3:
+        raise ValueError("qq_plot 至少需要 3 个有限值；当前只有 %d 个" % vals.size)
+    if np.unique(vals).size < 2:
+        raise ValueError("qq_plot 需要至少 2 个不同的值才能拟合分位数；"
+                         "当前 %d 个值全部相同" % vals.size)
     (osm, osr), (slope, intercept, r) = stats.probplot(vals, dist=dist, fit=True)
     fig, ax, created = resolve_axes(ax, fig_kind)
     ax.scatter(osm, osr, s=20, color=cfg.palette(1)[0], alpha=0.8,

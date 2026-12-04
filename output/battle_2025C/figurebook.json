@@ -1,0 +1,97 @@
+{
+  "language": "en",
+  "prefix": "Figure ",
+  "caption_fmt": "{prefix}{number}: {caption}",
+  "figures": [
+    {
+      "number": 1,
+      "pdf": "C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\output\\battle_2025C\\fig01_medal_table_2024.pdf",
+      "caption": "Paris 2024 medal totals and gold medals for the top 15 NOCs.",
+      "label": "fig01",
+      "width": 0.62,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    },
+    {
+      "number": 2,
+      "pdf": "C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\output\\battle_2025C\\fig02_top6_trajectory.pdf",
+      "caption": "Medal totals of the six strongest NOCs across the last eight Games.",
+      "label": "fig02",
+      "width": 0.62,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    },
+    {
+      "number": 3,
+      "pdf": "C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\output\\battle_2025C\\fig03_host_effect.pdf",
+      "caption": "Host and post-host medal totals relative to the previous Games.",
+      "label": "fig03",
+      "width": 0.62,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    },
+    {
+      "number": 4,
+      "pdf": "C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\output\\battle_2025C\\fig04_forecast_2028.pdf",
+      "caption": "Predicted LA 2028 medal totals with 80% prediction intervals.",
+      "label": "fig04",
+      "width": 0.62,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    },
+    {
+      "number": 5,
+      "pdf": "C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\output\\battle_2025C\\fig05_rank_change.pdf",
+      "caption": "Largest predicted rank changes from Paris 2024 to LA 2028.",
+      "label": "fig05",
+      "width": 0.62,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    },
+    {
+      "number": 6,
+      "pdf": "C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\output\\battle_2025C\\fig06_first_medal.pdf",
+      "caption": "Calibrated first-medal probabilities for countries that have never won a medal.",
+      "label": "fig06",
+      "width": 0.62,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    },
+    {
+      "number": 7,
+      "pdf": "C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\output\\battle_2025C\\fig07_sport_mix.pdf",
+      "caption": "Share of each top-10 NOC's Paris 2024 medals won by sport (team events counted once).",
+      "label": "fig07",
+      "width": 0.62,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    },
+    {
+      "number": 8,
+      "pdf": "C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\output\\battle_2025C\\fig08_coach_candidates.pdf",
+      "caption": "Country–sport pairs with two consecutive rising medal counts (association only, not causality).",
+      "label": "fig08",
+      "width": 0.62,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    },
+    {
+      "number": 9,
+      "pdf": "C:\\Users\\21001\\WorkBuddy\\spaces\\2026_11_28_12-53-21\\mcmplot\\output\\battle_2025C\\fig09_backtest.pdf",
+      "caption": "Paris 2024 backtest: predicted versus actual medal totals for medal-winning NOCs.",
+      "label": "fig09",
+      "width": 0.62,
+      "placement": "htbp",
+      "group": "",
+      "escape": true
+    }
+  ]
+}

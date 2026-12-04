@@ -159,6 +159,13 @@ _PREAMBLE_COMMON = r"""\usepackage{amsmath,amssymb}
 \usepackage{hyperref}
 \geometry{margin=2.5cm}
 \graphicspath{{./}}
+% 浮动页（整页只有图表）默认把两张图上下分散，中间空出大半页。
+% 把顶部弹性 glue 归零，浮动页内容统一顶对齐。
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 """
 
 _PREAMBLE_CN = r"""\documentclass[UTF8]{ctexart}
@@ -199,7 +206,7 @@ def build_paper(title: str, author: str, abstract: str, *,
     elif lang in ("en", "english"):
         preamble = _PREAMBLE_EN
     else:
-        raise ValueError(f"unknown language {language!r}; use 'cn' or 'en'")
+        raise ValueError(f"未知语言 {language!r}；只支持 'cn' 或 'en'")
 
     blocks: List[str] = [
         "\n".join([
