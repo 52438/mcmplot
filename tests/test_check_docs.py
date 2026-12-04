@@ -33,3 +33,28 @@ def test_png_total_matches_expected_dirs():
     """示例图总数由十组示例目录构成，辅助产物目录不得计入。"""
     pngs = check_docs.count_pngs()
     assert sum(pngs.values()) == check_docs.EXPECTED_PNG_TOTAL
+
+
+def test_missing_optional_doc_is_not_a_problem():
+    """仓库外的 SKILL.md 缺席不算不一致。
+
+    SKILL.md 位于 workspace 的 .workbuddy/ 下，不在本仓库内；CI 单独
+    checkout 仓库时它不存在。早先把它当必需文档，CI 首次运行直接红在
+    "文档缺失" 上——那是校验器的口径错，不是文档不一致。
+    """
+    import os
+    skill = check_docs.DOCS[1]
+    assert skill in check_docs.DOCS_OPTIONAL
+    real_exists = check_docs.os.path.exists
+
+    def _fake(p):
+        if os.path.normcase(str(p)) == os.path.normcase(skill):
+            return False
+        return real_exists(p)
+
+    check_docs.os.path.exists = _fake
+    try:
+        problems = check_docs.check()
+    finally:
+        check_docs.os.path.exists = real_exists
+    assert problems == [], "仓库外文档缺席不该报错：\n" + "\n".join(problems)

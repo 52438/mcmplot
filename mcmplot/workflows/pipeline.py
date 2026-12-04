@@ -321,11 +321,15 @@ def mindmap(center: str, branches: Dict[str, Sequence[str]],
     # 旧版在 data 坐标里按 px→量程换算宽度，量程一涨宽度跟着涨（正反馈），
     # 最终 Validation 的框排到 5.2 单位、字压出圆（2026-12-02 实测）。
     _wcache: Dict[Any, float] = {}
+    # 必须用**实际可用**的字体算字宽：预设里的 Times New Roman 在 Linux 上
+    # 不存在，直接用 cfg.font 会让 matplotlib 回退到默认字体，字宽随之变化，
+    # 框宽就跟着算错（CI 上曾报一串 findfont 警告）。
+    _en_font = style.resolved_fonts(cfg)[0]
 
     def _w(txt, fs):
         key = (str(txt), round(float(fs), 2))
         if key not in _wcache:
-            prop = FontProperties(family=cfg.font, size=fs)
+            prop = FontProperties(family=_en_font, size=fs)
             try:
                 _wcache[key] = TextPath((0, 0), str(txt), prop=prop).get_extents().width
             except Exception:

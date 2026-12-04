@@ -268,8 +268,12 @@ def rank_disagreement(data: Any, method: str, category: str, value: str,
     fig.suptitle(title or "Ranking disagreement across methods",
                  fontsize=cfg.title_size)
     fig.tight_layout()
-    # 数值标签写在条形右端之外，留白必须按**实测字宽**算：
-    # 固定 20% 余量在四面板窄图里不够（实测 +11.80 仍有 35% 被裁）。
+    # 数值标签写在条形右端之外，留白必须按**实测字宽**算，而且要按精确解：
+    # 设右端外扩 d 个数据单位、坐标区宽 W 像素、标签宽 need 像素，
+    # 加宽 xlim 会同时缩小刻度比例，故 need ≤ d·W/(span·1.02+d)，
+    # 解得 d = need·span·1.02/(W-need)。旧公式 d = span·(frac+0.04) 按旧比例
+    # 折算，实际只留到 (need+0.04W)/(1.04+frac) 像素——字体一变宽就不够
+    # （Linux 的 DejaVu Serif 比 Times New Roman 宽，标签出界 13%）。
     def _fit_value_labels(f):
         f.canvas.draw()
         renderer = f.canvas.get_renderer()
@@ -281,8 +285,10 @@ def rank_disagreement(data: Any, method: str, category: str, value: str,
             f.canvas.draw()
             ab = ax_i.get_window_extent()
             need = max((t.get_window_extent(renderer).width for t in texts), default=0.0)
-            frac = need / max(ab.width, 1.0)
-            ax_i.set_xlim(lo - 0.02 * span, hi + span * (frac + 0.04))
+            w = max(ab.width, 1.0)
+            frac = min(need / w, 0.95)
+            d = 1.02 * span * frac / max(1.0 - frac, 1e-6)
+            ax_i.set_xlim(lo - 0.02 * span, hi + d + 0.04 * span)
     _fit_value_labels(fig)
     # 图注会再次压缩坐标区，落盘前按最终尺寸重算
     fig._mcm_pre_save = [_fit_value_labels]

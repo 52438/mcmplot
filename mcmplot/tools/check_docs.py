@@ -41,6 +41,10 @@ DOCS = [
     os.path.join(ROOT, "README.md"),
     os.path.join(ROOT, "..", ".workbuddy", "skills", "mcmplot", "SKILL.md"),
 ]
+# SKILL.md 位于 workspace 的 .workbuddy/ 下（仓库之外），单独 checkout 本仓库时
+# 不存在——CI 就是这种情况。缺席只跳过该份文档的一致性检查，不算不一致；
+# README.md 在仓库内，缺失必须报错。
+DOCS_OPTIONAL = {DOCS[1]}
 
 # 单一事实源：改图型/加示例时只改这里，再由 check() 反向校验文档是否同步。
 # 注：recommend/ 的张数由推荐器 plan 决定（每个意图最多 max_charts 张），
@@ -131,6 +135,8 @@ def check() -> List[str]:
 
     for path in DOCS:
         if not os.path.exists(path):
+            if path in DOCS_OPTIONAL:
+                continue      # 仓库外的文档缺席不视为不一致
             problems.append(f"文档缺失: {path}")
             continue
         txt = open(path, encoding="utf-8").read()

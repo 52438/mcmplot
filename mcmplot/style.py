@@ -10,7 +10,7 @@
 from __future__ import annotations
 
 import os
-from typing import Iterable, List, Optional, Sequence, Union
+from typing import Iterable, List, Optional, Sequence, Tuple, Union
 
 import matplotlib
 matplotlib.use("Agg")
@@ -41,6 +41,26 @@ def _pick_font(preferred: Sequence[str]) -> Optional[str]:
     return None
 
 
+def resolved_fonts(cfg: Optional[_cfg.StyleConfig] = None
+                   ) -> Tuple[str, Optional[str]]:
+    """返回**实际可用**的 (西文字体, 中文字体)。
+
+    预设里的 "Times New Roman" / "SimSun" 只在 Windows 上装得到；Linux
+    上必须回退，否则 matplotlib 会报 "findfont: not found" 并按默认字体
+    渲染——字宽一变，窄面板的标签留白就不够了。凡是直接按字宽排版的
+    代码（工作流框宽、条形端标签）都要用这里的返回值，不能用 ``cfg.font``。
+    """
+    c = cfg if cfg is not None else ensure()
+    en = _pick_font([c.font, "DejaVu Serif", "DejaVu Sans"]) or "DejaVu Sans"
+    cn = None
+    if c.cn_font:
+        cn = _pick_font([c.cn_font, "SimSun", "Microsoft YaHei",
+                         "Noto Sans CJK SC"])
+        if cn == en:
+            cn = None
+    return en, cn
+
+
 def ensure() -> _cfg.StyleConfig:
     """未显式 use() 时自动套用默认样式，保证函数单独调用也好看。"""
     if _CURRENT is None:
@@ -63,9 +83,8 @@ def use(config: Union[str, dict, _cfg.StyleConfig, None] = None) -> _cfg.StyleCo
         cfg = config
     _CURRENT = cfg
 
-    en = _pick_font([cfg.font, "DejaVu Serif", "DejaVu Sans"]) or "DejaVu Sans"
-    cn = _pick_font([cfg.cn_font, "SimSun", "Microsoft YaHei", "Noto Sans CJK SC"]) if cfg.cn_font else None
-    family = [en] + ([cn] if cn and cn != en else [])
+    en, cn = resolved_fonts(cfg)
+    family = [en] + ([cn] if cn else [])
 
     grid_axis = cfg.grid_axis
     rc = {

@@ -277,6 +277,49 @@ def test_rank_disagreement_labels_are_not_clipped():
     plt.close(fig)
 
 
+def test_rank_disagreement_labels_survive_font_fallback():
+    """字体回退后标签仍不被裁——CI(Ubuntu) 上 Times New Roman 缺失。
+
+    留白必须按精确解算：加宽 xlim 会同时缩小刻度比例，按旧比例折算的
+    留白不够，字体一变宽（Linux 的 DejaVu Serif）标签就出界 13%。
+    这里摘掉 Times New Roman/SimSun 模拟 Linux，断言不留裁切。
+    """
+    real_fonts = style.available_fonts
+    style.available_fonts = lambda: {
+        f for f in real_fonts()
+        if f not in ("Times New Roman", "SimSun", "Microsoft YaHei")}
+    try:
+        style.use("mcm")
+        df = pd.DataFrame({
+            "m": np.repeat(["M1", "M2", "M3", "M4"], 4),
+            "c": list("ABCD") * 4,
+            "v": [11.8, 9.2, 6.4, 3.1, 10.5, 8.8, 5.2, 2.4,
+                  11.1, 7.7, 4.4, 1.9, 9.9, 6.6, 3.3, 1.2]})
+        fig, axes = charts.rank_disagreement(df, "m", "c", "v")
+        style.add_caption(fig, "demo", 2)
+        for hook in getattr(fig, "_mcm_pre_save", []):
+            hook(fig)
+        assert "clipped" not in _checks(fig), _checks(fig)
+        plt.close(fig)
+    finally:
+        style.available_fonts = real_fonts
+        style.use("mcm")
+
+
+def test_resolved_fonts_returns_available_family():
+    """resolved_fonts 必须给出**本机真的有**的字体名。
+
+    工作流框宽按字宽算，若直接用预设里的 "Times New Roman"，
+    Linux 上会退化成默认字体，字宽随之变化（CI 曾刷屏 findfont 警告）。
+    """
+    import matplotlib.font_manager as fm
+    avail = {f.name for f in fm.fontManager.ttflist}
+    en, cn = style.resolved_fonts()
+    assert en in avail, en
+    assert cn is None or cn in avail, cn
+    assert style.resolved_fonts()[0] == en
+
+
 if __name__ == "__main__":
     for name, fn in sorted(list(globals().items())):
         if name.startswith("test_") and callable(fn):
