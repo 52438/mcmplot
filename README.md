@@ -1497,3 +1497,5 @@ curl -X POST -H "Content-Type: application/json" \
   角色编辑器展开（`x`/`y`/`hue` 单列 + `cols` 多列勾选）→
   **改 hue 并应用后预览图确实变化** → 体检仍通过
 - wheel 71 个文件，含 `mcmplot/web/` 与 `web/static/*`（前端随包分发）
+- **CI run #4 success**：Ubuntu 双 job（Python 3.11 / 3.12）各 11 步全绿，
+  日志实测 `127 tests | 127 passed | 0 failed` —— Web 层跨平台通过
