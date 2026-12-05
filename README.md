@@ -1350,3 +1350,150 @@ python tools\fuzz_charts.py
 - **`R5_strict=0`**：**92 个 guard 没有一个是过严的**——把无效行清洗掉之后仍然画不出来，拒绝是必要的。
 
 `python tests\run_all.py` → **102/102**；`python -m mcmplot.cli docs` → 65 图型 + 3 工作流 / 96 PNG 一致。
+
+---
+
+## 27. Web 工作台：把推荐器变成能点的界面（2026-12-05，P6）
+
+前面 26 节的能力都只能通过 Python / CLI 使用——想看"这组数据适合什么图"
+必须先写代码。P6 补上这一层：**上传 CSV → 看画像 → 选意图 → 拿推荐 →
+渲染预览 → 下载 PDF/PNG**，全部在浏览器里完成。
+
+```powershell
+pip install "mcmplot[web]"
+$env:MCMPLOT_WEB_HOST = "127.0.0.1"
+mcmplot web            # 或 python -m mcmplot.web
+```
+
+打开 <http://127.0.0.1:8765/>。`/docs` 是自动生成的 OpenAPI 文档。
+
+### 27.1 分层
+
+```
+mcmplot/web/
+├── config.py         环境变量集中校验（启动失败即退出）
+├── errors.py         类型化错误 → HTTP 语义
+├── logging_setup.py  结构化 JSON 日志 + 请求 ID
+├── repository.py     内存会话仓储（TTL + 容量上限）
+├── service.py        业务编排（推荐/渲染/体检）
+├── roles.py          列角色修正（补推荐器的年份盲区）
+├── api.py            控制器（只解析请求、格式化响应）
+├── app.py            装配：中间件、CORS、安全头、健康检查
+└── static/           前端（原生 JS，无构建步骤）
+```
+
+**Web 栈是可选依赖**：`fastapi` / `uvicorn` 不进核心依赖，不装也不影响
+绘图库的任何功能——**`import mcmplot.web` 在没装 fastapi 时仍然成功**
+（否则 `mcmplot.cli` 的其它子命令会被一起拖垮），此时调用 `create_app()`
+会得到 `pip install "mcmplot[web]"` 的可执行提示而非裸 ImportError。
+`tests/test_web.py` 在缺少 Web 依赖时整组跳过。
+
+### 27.2 安全边界（三条硬约束）
+
+**① 参数白名单。** HTTP 边界只允许覆写"列名角色"参数
+（`x` / `y` / `hue` / `label` / `category` / `value` / `series` / `cols` …），
+且新列名必须真实存在于该会话的数据表中。其它 kwargs（图幅、配色、
+统计开关）**不接受外部传入**——否则等于开放任意参数注入，
+图型函数的 `**kwargs` 会把未知键原样转发给 matplotlib。
+
+**② 数据不出服务端。** `Recommendation.args` 里带着真实的 DataFrame，
+它只存在于服务进程内存；HTTP 响应只有画像（列名、类型、基数），
+**不含任何原始数据行**。会话过期或进程退出即清空。
+
+**③ 参数校验先于业务判断。** 传了非法参数时，先报"参数不允许覆写"，
+而不是先报"图型不可用"——否则错误信息把人引向错误方向。
+
+CORS 用显式来源（**拒绝 `*`**，配置时直接抛错），安全头齐全，
+API Key 可选（`MCMPLOT_WEB_API_KEY`），健康检查 `/api/health` 与
+`/api/ready` 不鉴权（探针要能匿名访问）。
+
+### 27.3 补上了推荐器的一个盲区
+
+库里的 `profile_frame` 只把**紧凑日期格式**（如 `20200101`）与真正的
+datetime 列认作时间轴。`year=2020` 这种**年份整数**会被当成普通数值列，
+于是推荐器把 `year` 选成 y 轴指标，画出一根"年销量"的柱子。
+
+Web 层提供**显式、可撤销**的修正（`overrides`）：
+
+```json
+POST /api/sessions/{id}/recommend?intent=trend
+{"overrides": {"year": "datetime"}}
+```
+
+修完后 `line_band` 会正确地把 `year` 当 x 轴、`sales` 当 y 轴。
+`GET /api/sessions/{id}/time_candidates` 会主动提示哪些列"像时间轴"。
+
+**没有直接改 `profile_frame`**——它是全库共用的画像函数，改动会影响
+既有推荐结果与数十条契约测试。选择权交回用户，默认行为不变。
+
+### 27.4 接口一览
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/health` `/api/ready` | 健康 / 就绪探针（免鉴权） |
+| GET | `/api/intents` | 17 个分析意图及其候选图型 |
+| GET | `/api/settings` | 公开的运行配置（**不含** API Key） |
+| POST | `/api/sessions` | 上传 CSV，返回会话 ID 与画像 |
+| GET | `/api/sessions/{id}/profile` | 查看画像 |
+| GET | `/api/sessions/{id}/time_candidates` | 疑似时间轴但被当数值的列 |
+| POST | `/api/sessions/{id}/recommend` | 按意图推荐（可带 `overrides`） |
+| POST | `/api/sessions/{id}/plan` | 成图方案（主图 + 互补辅助图） |
+| POST | `/api/sessions/{id}/render` | 渲染，返回审查结论与图片 URL |
+| GET | `/api/sessions/{id}/figures/{chart}.{png\|pdf}` | 下载图片 |
+| DELETE | `/api/sessions/{id}` | 删除会话 |
+
+渲染响应里的 `findings` 直接来自库内的 `figure_audit`——
+**压字、越界、空白会被当场抓出来**，而不是等论文排版时才发现。
+
+### 27.5 中文标题放 body，别放 URL
+
+```bash
+# 对：中文标题走请求体
+curl -X POST -H "Content-Type: application/json" \
+  -d '{"roles":{"x":"year","y":"sales"},"title":"销售趋势"}' \
+  "http://127.0.0.1:8765/api/sessions/$SID/render?chart=line_band"
+```
+
+未编码的非 ASCII 字节会让 **HTTP 请求行本身失效**，uvicorn 直接返回
+`Invalid HTTP request received.`，请求根本到不了应用层。查询参数里的
+`title` 仍作兼容保留，但新代码应放 body。
+
+### 27.6 三个真踩到的坑
+
+1. **Windows 上 `pkill -f` 杀不掉 Python 进程。** 改代码后重启服务，
+   旧进程仍占着端口，curl 全部打到旧代码上——连续几轮"验证"测的
+   都是没改过的版本。**必须用 `taskkill //PID <pid> //F`**，
+   并用 `netstat -ano | grep :8765` 确认端口已释放。
+
+2. **静态资源被浏览器缓存。** 改了前端但页面没变，让人以为"改了没生效"。
+   静态资源已加 `Cache-Control: no-store`；生产环境若要长缓存，
+   应对文件名做版本化（`app.<hash>.js`）而不是靠缓存头。
+
+3. **`from ..charts import recommend` 拿到的是函数不是模块。**
+   `mcmplot.charts` 把函数 `recommend` 导出到了包级，遮蔽了同名子模块，
+   于是 `rec_mod.INTENT_LIST` 报 `'function' object has no attribute`。
+   常量要显式按模块路径导入。
+
+4. **"可选依赖"差点只是嘴上说说。** 第一版在模块顶层 `import fastapi`，
+   没装 fastapi 时 `import mcmplot.web` 直接 ImportError，
+   `mcmplot.cli` 的其它子命令会被一起拖垮。
+   用 `MetaPathFinder` 拦截模拟"未安装"才发现——注意 Python 3.12+ 已弃用
+   `find_module` 协议，**用老写法写的拦截器不会生效，会给出假的"通过"**。
+   已改为：顶层 try/except + `_NullRouter` 替身 + 真实导入延迟到
+   `create_app()` 内部。
+
+5. **注解字符串化会打断 FastAPI。** 把 `Request` 改成 `TYPE_CHECKING` 下的
+   字符串注解后，FastAPI 的 `get_type_hints` 解析不到它，
+   所有端点返回 400 "Field required"。运行时必须能拿到真实名字
+   （缺依赖时用 `Any` 占位）。
+
+### 27.7 验证（实测）
+
+- `python tests\run_all.py` → **127 tests / 127 passed / 0 failed**（原 108 + Web 19）
+- Web 契约测试 19/19：配置校验、参数白名单、越权列名、认证、错误结构、安全头
+- 真实 HTTP 冒烟：上传 → 时间轴提示 → 带修正推荐 → 渲染 → 下载 PNG/PDF 全通
+- **浏览器真实交互验证**（Chrome DevTools Protocol 驱动，非静态截图）：
+  上传 → 6 张推荐卡片 → 点击渲染 → 预览图加载 → 体检结论显示 →
+  角色编辑器展开（`x`/`y`/`hue` 单列 + `cols` 多列勾选）→
+  **改 hue 并应用后预览图确实变化** → 体检仍通过
+- wheel 71 个文件，含 `mcmplot/web/` 与 `web/static/*`（前端随包分发）

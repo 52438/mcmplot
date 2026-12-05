@@ -35,6 +35,9 @@ test = ["pytest>=7"]
 tools = ["pymupdf>=1.24", "pillow>=10"]
 ml = ["scikit-learn>=1.3"]
 geo = ["geopandas>=1.0", "pyogrio>=0.10", "pyproj>=3.6"]
+# Web 工作台是可选层：绘图库本身不需要 Web 栈，
+# 不装 fastapi/uvicorn 时 mcmplot 的一切功能照常可用。
+web = ["fastapi>=0.110", "uvicorn>=0.27", "python-multipart>=0.0.9"]
 
 [tool.setuptools.packages.find]
 include = ["mcmplot*"]
@@ -47,4 +50,7 @@ mcmplot = "mcmplot.cli:main"
 [tool.setuptools.package-data]
 mcmplot = ["templates/*.json", "templates/*.joblib",
            "templates/latex/*.tex", "templates/geo/*.zip",
-           "templates/geo/README.md"]
+           "templates/geo/README.md",
+           # Web 工作台的前端静态资源必须随包分发，
+           # 否则装完 wheel 打开首页会是 404。
+           "web/static/*.html", "web/static/*.css", "web/static/*.js"]

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcmplot 图型工作台</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">mcmplot</span>
+    <span class="sub">图型推荐 · 出图 · 体检</span>
+  </div>
+  <div class="meta" id="serverMeta"></div>
+</header>
+
+<main class="layout">
+  <!-- 左：数据与参数 -->
+  <aside class="panel side">
+    <section class="block">
+      <h2>1 · 上传数据</h2>
+      <label class="file">
+        <input type="file" id="fileInput" accept=".csv,text/csv">
+        <span>选择 CSV 文件</span>
+      </label>
+      <p class="hint" id="fileHint">数据只存在于服务进程内存中，进程退出即清空。</p>
+    </section>
+
+    <section class="block" id="profileBlock" hidden>
+      <h2>2 · 数据画像</h2>
+      <div id="profileBody"></div>
+      <div id="timeCandidateBox" hidden></div>
+    </section>
+
+    <section class="block" id="intentBlock" hidden>
+      <h2>3 · 分析意图</h2>
+      <select id="intentSelect"></select>
+      <p class="hint" id="intentHint"></p>
+    </section>
+  </aside>
+
+  <!-- 右：推荐与预览 -->
+  <section class="panel main">
+    <div class="block">
+      <h2>推荐图型 <span class="count" id="recCount"></span></h2>
+      <div id="recList" class="rec-list">
+        <p class="empty">上传数据后，这里会给出按意图排序的图型建议，每条都带可反驳的理由。</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>预览与体检</h2>
+      <div class="title-row">
+        <input type="text" id="titleInput" placeholder="图标题（可留空）">
+      </div>
+      <div id="previewBox" class="preview">
+        <p class="empty">选一张推荐图型即可渲染。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<script>
+window.MCMPLOT_API_BASE = window.MCMPLOT_API_BASE || "";
+window.MCMPLOT_API_KEY = window.MCMPLOT_API_KEY || "";
+</script>
+<script src="/static/app.js"></script>
+</body>
+</html>

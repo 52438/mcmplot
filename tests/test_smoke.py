@@ -760,7 +760,7 @@ def test_cli_contract():
     from mcmplot import cli
     assert set(cli._COMMANDS) == {"audit", "contact", "extract",
                                   "frequency", "train", "tune", "feedback",
-                                  "docs", "latex", "figures"}
+                                  "docs", "latex", "figures", "web"}
     for cmd, (mod_path, _desc) in cli._COMMANDS.items():
         import importlib
         mod = importlib.import_module(mod_path)

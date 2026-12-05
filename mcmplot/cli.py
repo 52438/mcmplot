@@ -30,6 +30,7 @@ _COMMANDS: Dict[str, Tuple[str, str]] = {
     "docs": ("mcmplot.tools.check_docs", "校验文档数字与源码/产物是否一致"),
     "latex": ("mcmplot.tools.latex_cli", "编译并校验 LaTeX 文档"),
     "figures": ("mcmplot.tools.figure_cli", "图集体检：孤儿图/幽灵引用/编号错位"),
+    "web": ("mcmplot.web", "启动 Web 工作台（需安装 mcmplot[web]）"),
 }
 
 
