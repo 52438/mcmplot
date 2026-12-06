@@ -20,7 +20,11 @@
     recs: [],
     active: null,
     intents: [],
-    roleEdits: {}
+    roleEdits: {},
+    bookBuilt: false,
+    bookPdfReady: false,
+    bookLang: "cn",
+    bookTitle: ""
   };
 
   // ---------- DOM ----------
@@ -239,21 +243,32 @@
             '<div class="rec-reason">' + esc(r.reason) + "</div>" +
             (roles ? '<div class="rec-roles">' + roles + "</div>" : "") +
             '<div class="role-editor" data-i="' + i + '" hidden></div>' +
-            '<button type="button" class="edit-roles" data-i="' + i + '">调整坐标轴 / 分组</button>' +
+            '<div class="card-actions">' +
+            '<button type="button" class="preview-rec" data-i="' + i + '">预览</button>' +
+            '<button type="button" class="add-book" data-i="' + i + '">加入图集</button>' +
+            '</div>' +
             "</div>";
         }).join("");
         recList.querySelectorAll(".rec").forEach(function (el) {
           el.addEventListener("click", function (ev) {
-            if (ev.target.classList.contains("edit-roles")) {
+            var i = parseInt(el.getAttribute("data-i"), 10);
+            var cls = ev.target.className || "";
+            if (cls.indexOf("edit-roles") >= 0) {
               ev.stopPropagation();
-              toggleRoleEditor(parseInt(ev.target.getAttribute("data-i"), 10));
-              return;
+              toggleRoleEditor(i);
+            } else if (cls.indexOf("add-book") >= 0) {
+              ev.stopPropagation();
+              addToBook(i);
+            } else if (cls.indexOf("preview-rec") >= 0) {
+              ev.stopPropagation();
+              selectRec(i);
+            } else {
+              selectRec(i);
             }
-            var idx = parseInt(el.getAttribute("data-i"), 10);
-            selectRec(idx);
           });
         });
         state.recs.forEach(function (_, i) { state.roleEdits[i] = {}; });
+        loadBook();
       })
       .catch(function (err) {
         recList.innerHTML = '<p class="empty">推荐失败。</p>';
@@ -377,6 +392,150 @@
         previewBox.innerHTML = '<p class="empty">渲染失败。</p>';
         handleError(err, "渲染失败");
       });
+  }
+
+  // ---------- 图集装配 ----------
+
+  function loadBook() {
+    if (!state.sessionId) { return; }
+    api("/api/sessions/" + state.sessionId + "/figurebook")
+      .then(function (d) { renderBook(d); })
+      .catch(function (err) { handleError(err, "读取图集失败"); });
+  }
+
+  function renderBook(d) {
+    var box = $("bookBox");
+    var list = d.entries || [];
+    $("bookCount").textContent = list.length ? list.length + " 张" : "";
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">渲染后点"加入图集"，可统一编号并导出 LaTeX。</p>';
+      return;
+    }
+    var html = '<div class="book-list">';
+    list.forEach(function (e) {
+      html += '<div class="book-item">' +
+        '<span class="book-num">图 ' + (e.number || "?") + '</span>' +
+        '<span class="book-chart">' + esc(e.chart) + '</span>' +
+        '<input type="text" class="book-caption" data-chart="' + esc(e.chart) +
+        '" value="' + esc(e.caption) + '" title="图题">' +
+        '<button type="button" class="book-del" data-chart="' + esc(e.chart) +
+        '">移除</button>' +
+        "</div>";
+    });
+    html += "</div>";
+    html += '<div class="book-meta">' +
+      '<label class="inline">语言 <select id="bookLang">' +
+      '<option value="cn">中文（ctexart）</option>' +
+      '<option value="en">English（article）</option></select></label>' +
+      '<label class="inline">文档标题 <input type="text" id="bookTitle" ' +
+      'value="' + esc(state.bookTitle) + '" placeholder="留空则不生成标题"></label>' +
+      "</div>";
+    html += '<div class="preview-actions">' +
+      '<button type="button" id="bookBuild">装配 / 刷新</button>' +
+      '<a id="bookFragment" href="#" hidden>下载 figures.tex（片段）</a>' +
+      '<a id="bookDocument" href="#" hidden>下载 paper.tex（全文）</a>' +
+      '<button type="button" id="bookCompile">编译 PDF</button>' +
+      '<a id="bookPdf" href="#" hidden>下载 PDF</a>' +
+      "</div>";
+    var ck = d.check || {};
+    html += '<div class="finding ' + (ck.ok ? "info" : "warn") + '">' +
+      '<span class="chk">' + (ck.ok ? "自检通过" : "自检") + "</span>" +
+      esc(ck.ok
+        ? (ck.n_figures + " 张图，编号连续、标签唯一；0 error / " + ck.warnings + " warn")
+        : (ck.problems || []).join("；")) +
+      "</div>";
+    box.innerHTML = html;
+    // 回填用户上次的选择：build 后本函数会重建 DOM，不能让填好的值丢失
+    var langSel = box.querySelector("#bookLang");
+    if (langSel) { langSel.value = state.bookLang; }
+
+    box.querySelectorAll(".book-del").forEach(function (b) {
+      b.addEventListener("click", function () {
+        api("/api/sessions/" + state.sessionId +
+            "/figurebook/remove?chart=" + encodeURIComponent(
+              b.getAttribute("data-chart")), {method: "POST"})
+          .then(function () { loadBook(); })
+          .catch(function (err) { handleError(err, "移除失败"); });
+      });
+    });
+    box.querySelectorAll(".book-caption").forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        api("/api/sessions/" + state.sessionId +
+            "/figurebook/caption?chart=" + encodeURIComponent(
+              inp.getAttribute("data-chart")),
+            {method: "POST", body: {caption: inp.value}})
+          .then(function () { showToast("图题已更新", "ok"); })
+          .catch(function (err) { handleError(err, "图题更新失败"); });
+      });
+    });
+    $("bookBuild").addEventListener("click", buildBook);
+    $("bookCompile").addEventListener("click", compileBook);
+    if (state.bookBuilt) {
+      showBookLinks();
+    }
+  }
+
+  function addToBook(idx) {
+    var r = state.recs[idx];
+    if (!r) { return; }
+    var t = $("titleInput");
+    var caption = (t && t.value.trim()) ? t.value.trim() : r.name;
+    api("/api/sessions/" + state.sessionId +
+        "/figurebook/add?chart=" + encodeURIComponent(r.name),
+        {method: "POST", body: {caption: caption}})
+      .then(function () {
+        showToast("已加入图集：" + r.name, "ok");
+        loadBook();
+      })
+      .catch(function (err) { handleError(err, "加入图集失败"); });
+  }
+
+  function buildBook() {
+    var lang = ($("bookLang") || {}).value || state.bookLang;
+    var title = ($("bookTitle") || {}).value || state.bookTitle;
+    state.bookLang = lang;
+    state.bookTitle = title;
+    api("/api/sessions/" + state.sessionId +
+        "/figurebook/build?language=" + encodeURIComponent(lang),
+        {method: "POST", body: {title: title, author: "", abstract: ""}})
+      .then(function (d) {
+        state.bookBuilt = true;
+        renderBook(Object.assign({}, d, {
+          entries: d.entries, check: d.check
+        }));
+        if (!d.check.ok) {
+          showToast("图集自检发现问题：" + d.check.problems[0], "err");
+        } else {
+          showToast("图集已装配：" + d.captions.length + " 张", "ok");
+        }
+      })
+      .catch(function (err) { handleError(err, "装配失败"); });
+  }
+
+  function showBookLinks() {
+    var frag = $("bookFragment"), doc = $("bookDocument"), pdf = $("bookPdf");
+    if (!frag) { return; }
+    var base = "/api/sessions/" + state.sessionId + "/figurebook/";
+    frag.href = BASE + base + "fragment.tex";
+    doc.href = BASE + base + "document.tex";
+    frag.hidden = false; doc.hidden = false;
+    if (state.bookPdfReady) {
+      pdf.href = BASE + base + "paper.pdf";
+      pdf.hidden = false;
+    }
+  }
+
+  function compileBook() {
+    showToast("正在编译 LaTeX…");
+    api("/api/sessions/" + state.sessionId + "/figurebook/compile",
+        {method: "POST"})
+      .then(function (d) {
+        if (!d.ok) { showToast(d.error || "编译失败", "err"); return; }
+        state.bookPdfReady = true;
+        showBookLinks();
+        showToast("PDF 编译成功", "ok");
+      })
+      .catch(function (err) { handleError(err, "编译失败"); });
   }
 
   // ---------- 启动 ----------

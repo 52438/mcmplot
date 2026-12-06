@@ -43,6 +43,15 @@ class Session:
     renders: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     # 用户声明的列角色修正说明（如 {"year": "已按 year 解析为时间轴"}）
     notes: Dict[str, str] = field(default_factory=dict)
+    # 图集装配（已选的图 + LaTeX 产物目录）；延迟创建，删除会话时清理
+    book: Any = None
+
+    @property
+    def figurebook(self):
+        if self.book is None:
+            from .figurebook import FigureBook
+            self.book = FigureBook(self.id)
+        return self.book
     # 修正后的数据表：推荐与渲染必须用同一份，否则会出现
     # "推荐说 x=year、渲染却按原表画"的不一致
     working_frame: Any = None
@@ -87,7 +96,9 @@ class SessionRepository:
         now = time.time()
         for sid in [k for k, v in self._items.items()
                     if now - v.touched_at > self._ttl]:
-            self._items.pop(sid, None)
+            session = self._items.pop(sid, None)
+            if session is not None and session.book is not None:
+                session.book.cleanup()
 
     def create(self, filename: str, frame: Any, profile: FrameProfile) -> Session:
         self._purge_expired()
@@ -96,6 +107,8 @@ class SessionRepository:
                 # 淘汰最久未访问的一个
                 oldest = min(self._items.values(), key=lambda s: s.touched_at)
                 self._items.pop(oldest.id, None)
+                if oldest.book is not None:
+                    oldest.book.cleanup()
             sid = uuid.uuid4().hex[:12]
             session = Session(id=sid, filename=filename, frame=frame,
                               profile=profile)
@@ -119,7 +132,9 @@ class SessionRepository:
 
     def delete(self, session_id: str) -> None:
         with self._lock:
-            self._items.pop(session_id, None)
+            session = self._items.pop(session_id, None)
+        if session is not None and session.book is not None:
+            session.book.cleanup()
 
     def count(self) -> int:
         with self._lock:
@@ -127,7 +142,11 @@ class SessionRepository:
 
     def purge(self) -> None:
         with self._lock:
+            sessions = list(self._items.values())
             self._items.clear()
+        for session in sessions:
+            if session.book is not None:
+                session.book.cleanup()
 
     def list_ids(self) -> List[str]:
         with self._lock:

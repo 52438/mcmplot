@@ -1499,3 +1499,51 @@ curl -X POST -H "Content-Type: application/json" \
 - wheel 71 个文件，含 `mcmplot/web/` 与 `web/static/*`（前端随包分发）
 - **CI run #4 success**：Ubuntu 双 job（Python 3.11 / 3.12）各 11 步全绿，
   日志实测 `127 tests | 127 passed | 0 failed` —— Web 层跨平台通过
+
+## 28. 图集装配：从工作台一键导出 LaTeX 图集（2026-12-06，P6 续）
+
+上一节的 Web 工作台解决了"选图 + 出图 + 体检"，但论文里要的是**一组编号统一、能直接 `\input` 的图**。本节把 `figurebook` 装配能力接进工作台：勾选已渲染的图 → 自动编号 → 导出 LaTeX 片段 / 完整文档 → 尽力编译 PDF。
+
+### 28.1 用法
+
+```
+上传 CSV → 选意图 → 点卡片渲染 → 点"加入图集"
+→ 编辑图题 / 语言 / 文档标题 → "装配 / 刷新"
+→ 下载 figures.tex（粘进已有论文）或 paper.tex（全文）
+→ "编译 PDF"（需本机有 xelatex；缺引擎时给出安装提示，不报 500）
+```
+
+新增 API（均在 `/api/sessions/{id}/figurebook` 下）：
+
+| 方法 | 路径 | 用途 |
+|---|---|---|
+| GET | `/figurebook` | 图集清单 + 自检结论 |
+| POST | `/figurebook/add?chart=` | 加入一张已渲染的图（body: `caption` / `label` / `width`） |
+| POST | `/figurebook/remove?chart=` | 移除 |
+| POST | `/figurebook/caption?chart=` | 改图题（不改编号） |
+| POST | `/figurebook/reorder` | 重排并重新编号（body: `charts` 数组） |
+| POST | `/figurebook/build` | 装配（body: `title` / `author` / `abstract`；query: `language=cn|en`） |
+| GET | `/figurebook/fragment.tex` | 下载片段 |
+| GET | `/figurebook/document.tex` | 下载完整文档 |
+| POST | `/figurebook/compile` | 编译 PDF（引擎缺失给提示） |
+| GET | `/figurebook/paper.pdf` | 下载编译产物 |
+
+### 28.2 三条硬约束
+
+1. **图集只认会话里已渲染的图。** `\includegraphics` 指向任意路径等价于一个任意文件读取原语——用户只能给"图型名"，PDF 由服务端从会话渲染产物里取。未渲染的图加入图集返回 404。
+2. **文本一律过 `tex_escape`。** `build_paper` 的 title/author/abstract 是**原样写入**的（库层文档明确要求调用方自行转义），`%` `_` `$` `&` 不转义会直接破坏排版。图题在 `add` 时转义，文档标题在 `build` 时转义。
+3. **片段里必须是相对路径。** PDF 与 tex 同目录，`\includegraphics{01_line_band.pdf}`；写服务端绝对路径会让用户下载后粘进自己论文必然编译失败。编号前缀保证顺序稳定。
+
+### 28.3 本轮踩到的坑
+
+1. **`\includegraphics` 曾写入服务端绝对路径。** 首轮装配把 `mkdtemp` 的完整路径传给了 registry，用户下载片段到自己机器上必然找不到图。已修为"写文件用绝对路径、传给 registry 用文件名"，并固化为测试断言（正则匹配含可选 `[width=...]`）。
+2. **静态资源挂载收到的是类而不是实例。** 上一节可选依赖重构时 `_NoCacheStaticFiles.build()` 返回了类，`app.mount` 把类当 ASGI app 调用，静态资源全 500 而 API 测试全绿——潜伏两轮。已修为返回实例并补静态资源契约测试（`/` 与两个静态文件必须 200 + `no-store`）。
+3. **编译失败只回 "exit 5"。** `compile_paper` 其实返回了完整 `log`，但服务层没透传。现在从日志里抽第一条 `!` 开头的 xelatex 错误行，并附 4000 字符日志尾部。
+
+### 28.4 验证（实测）
+
+- `python tests\run_all.py` → **134 tests / 134 passed / 0 failed**（原 127 + 图集 6 + 静态资源守护 1）
+- 图集契约测试：只认已渲染图、编号连续、caption/标题转义、无双编号、**片段内相对路径**、重复/非法标签/非法 width 拒绝、移除重排、编译降级与 PDF 下载、空图集守护
+- 真实 HTTP 端到端：上传 → 时间轴修正 → 推荐 → 渲染 → 加入图集 → 装配 → 编译 → 下载 `fragment.tex` / `paper.pdf`（35 KB，`%PDF` 头）
+- **浏览器真实交互验证**（Chrome CDP，非静态截图）：上传 → 6 张卡片 → 渲染 → 加入图集 → 装配 → 自检通过 → 编译成功 → PDF 链接出现；截图目视图集面板编号/图题/下载链接齐全
+- `tools\check_docs.py` 一致；`tools\fuzz_charts.py` gate PASS

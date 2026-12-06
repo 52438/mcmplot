@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import io
+import os
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -50,6 +51,22 @@ def _safe_int(value: Any, name: str) -> int:
         return int(value)
     except (TypeError, ValueError):
         raise BadRequest("%s 必须是整数，当前为 %r" % (name, value))
+
+
+def _compile_error_hint(log: Any, fallback: Any) -> str:
+    """从 xelatex 日志里抽第一条错误，给出可执行的提示。
+
+    xelatex 的错误行以 ``!`` 开头（如 ``! Missing $ inserted.``），
+    只回 ``exit 5`` 等于什么都没说。
+    """
+    base = str(fallback or "LaTeX 编译失败")
+    text = str(log or "")
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("!"):
+            detail = stripped.lstrip("! ").strip()
+            return "%s：%s" % (base, detail[:200]) if detail else base
+    return base
 
 
 class ChartService:
@@ -331,3 +348,110 @@ class ChartService:
         if kind not in ("png", "pdf"):
             raise BadRequest("kind 只能是 png 或 pdf")
         return entry[kind]
+
+    # ---------- 图集装配 ----------
+
+    def book_add(self, session: Session, chart: str, caption: str,
+                 label: Optional[str] = None,
+                 width: float = 0.85) -> Dict[str, Any]:
+        """把一张已渲染的图加入图集。"""
+        chart = (chart or "").strip()
+        if chart not in session.renders:
+            raise NotFound(
+                "图型 %r 尚未渲染；图集只能引用会话里已渲染的图" % chart)
+        entry = session.figurebook.add(chart, caption, label=label, width=width)
+        session.touch()
+        return entry.to_dict()
+
+    def book_remove(self, session: Session, chart: str) -> Dict[str, Any]:
+        session.figurebook.remove(chart)
+        session.touch()
+        return {"removed": chart, "n_figures": len(session.figurebook.entries)}
+
+    def book_list(self, session: Session) -> Dict[str, Any]:
+        book = session.figurebook
+        entries = [e.to_dict() for e in book.entries]
+        return {
+            "n_figures": len(entries),
+            "entries": entries,
+            "check": book.check(session.renders),
+        }
+
+    def book_build(self, session: Session, *, language: str = "cn",
+                   title: str = "", author: str = "", abstract: str = "",
+                   append_index: bool = False) -> Dict[str, Any]:
+        """装配图集：统一编号 + LaTeX 片段 + 完整文档 + 自检。"""
+        result = session.figurebook.build(
+            session.renders, language=language, title=title,
+            author=author, abstract=abstract, append_index=append_index)
+        # 记住本次装配参数：后续下载 .tex / 编译 PDF 要复用同一份设置，
+        # 不能用默认值重新装配（否则用户填的标题会悄悄消失）。
+        session._book_language = language
+        session._book_title = title
+        session._book_author = author
+        session._book_abstract = abstract
+        session._book_append_index = bool(append_index)
+        # 产物落在磁盘上，API 层按路径回传文件；内存里不放 tex 正文。
+        session.touch()
+        return {
+            "entries": result["entries"],
+            "captions": result["captions"],
+            "check": result["check"],
+            "language": result["language"],
+            "fragment_url": "/api/sessions/%s/figurebook/fragment.tex" % session.id,
+            "document_url": "/api/sessions/%s/figurebook/paper.tex" % session.id,
+        }
+
+    def book_artifact(self, session: Session, kind: str) -> bytes:
+        """取已装配的 tex 产物字节。"""
+        if kind not in ("fragment", "document"):
+            raise BadRequest("kind 只能是 fragment 或 document")
+        if not session.figurebook.entries:
+            raise NotFound("图集为空；先装配图集")
+        result = session.figurebook.build(
+            session.renders,
+            language=getattr(session, "_book_language", "cn"),
+            title=getattr(session, "_book_title", ""),
+            author=getattr(session, "_book_author", ""),
+            abstract=getattr(session, "_book_abstract", ""),
+            append_index=getattr(session, "_book_append_index", False),
+        )
+        text = result["fragment"] if kind == "fragment" else result["document"]
+        return text.encode("utf-8")
+
+    def book_compile(self, session: Session) -> Dict[str, Any]:
+        """尽力编译图集成 PDF。引擎缺失时返回可执行的错误说明。"""
+        from ..latex import compile_paper, find_engine
+
+        if find_engine() is None:
+            return {
+                "ok": False,
+                "pdf_url": None,
+                "error": "找不到 LaTeX 引擎 xelatex；安装 MiKTeX/TeX Live "
+                         "或设 MCM_LATEX_BIN。fragment.tex 可直接粘进已有论文。",
+            }
+        if not session.figurebook.entries:
+            raise NotFound("图集为空；先装配图集")
+        result = session.figurebook.build(
+            session.renders,
+            language=getattr(session, "_book_language", "cn"),
+            title=getattr(session, "_book_title", ""),
+            author=getattr(session, "_book_author", ""),
+            abstract=getattr(session, "_book_abstract", ""),
+            append_index=getattr(session, "_book_append_index", False),
+        )
+        outdir = result["workdir"]
+        tex_path = os.path.join(outdir, "paper.tex")
+        with open(tex_path, "w", encoding="utf-8") as fh:
+            fh.write(result["document"])
+        rep = compile_paper(tex_path, passes=2, timeout=180)
+        if rep.get("ok"):
+            return {"ok": True, "pdf_url":
+                    "/api/sessions/%s/figurebook/paper.pdf" % session.id,
+                    "engine": rep.get("engine")}
+        # 编译失败不能只回 "exit 5"——用户无从下手。从 LaTeX 日志里
+        # 提取第一条以 ! 开头的错误行（xelatex 的标准错误格式），
+        # 同时把日志尾部带上，供深入排查。
+        error = _compile_error_hint(rep.get("log"), rep.get("error"))
+        return {"ok": False, "pdf_url": None, "error": error,
+                "log": str(rep.get("log") or "")[-4000:]}

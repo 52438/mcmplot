@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import io
+import os
 from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 if TYPE_CHECKING:  # pragma: no cover - 仅供类型检查
@@ -335,6 +336,140 @@ def delete_session(
     service.repo.get(session_id)   # 不存在则抛 NotFound
     service.repo.delete(session_id)
     return {"deleted": session_id}
+
+
+# ------------------------------------------------------------------ 图集装配
+
+@router.get("/sessions/{session_id}/figurebook", summary="查看图集清单")
+def book_list(
+    session_id: str,
+    service: ChartService = Depends(get_service),
+) -> Dict[str, Any]:
+    return service.book_list(service.repo.get(session_id))
+
+
+@router.post("/sessions/{session_id}/figurebook/add", summary="加入图集")
+def book_add(
+    session_id: str,
+    request: Request,
+    chart: str = Query(..., description="已渲染的图型名"),
+    service: ChartService = Depends(get_service),
+    x_api_key: Optional[str] = Header(None),
+) -> Dict[str, Any]:
+    require_api_key(request, x_api_key)
+    body = _read_body(request)
+    return service.book_add(
+        service.repo.get(session_id), chart=chart,
+        caption=str(body.get("caption") or chart),
+        label=body.get("label"),
+        width=body.get("width", 0.85),
+    )
+
+
+@router.post("/sessions/{session_id}/figurebook/remove", summary="移出图集")
+def book_remove(
+    session_id: str,
+    request: Request,
+    chart: str = Query(..., description="图型名"),
+    service: ChartService = Depends(get_service),
+    x_api_key: Optional[str] = Header(None),
+) -> Dict[str, Any]:
+    require_api_key(request, x_api_key)
+    return service.book_remove(service.repo.get(session_id), chart)
+
+
+@router.post("/sessions/{session_id}/figurebook/caption", summary="改图题")
+def book_caption(
+    session_id: str,
+    request: Request,
+    chart: str = Query(..., description="图型名"),
+    service: ChartService = Depends(get_service),
+    x_api_key: Optional[str] = Header(None),
+) -> Dict[str, Any]:
+    require_api_key(request, x_api_key)
+    body = _read_body(request)
+    caption = str(body.get("caption") or "")
+    session = service.repo.get(session_id)
+    return session.figurebook.set_caption(chart, caption).to_dict()
+
+
+@router.post("/sessions/{session_id}/figurebook/reorder", summary="调整图序")
+def book_reorder(
+    session_id: str,
+    request: Request,
+    service: ChartService = Depends(get_service),
+    x_api_key: Optional[str] = Header(None),
+) -> Dict[str, Any]:
+    require_api_key(request, x_api_key)
+    body = _read_body(request)
+    charts = body.get("charts")
+    if not isinstance(charts, list) or not all(isinstance(c, str) for c in charts):
+        raise BadRequest("charts 必须是图型名字符串数组")
+    session = service.repo.get(session_id)
+    session.figurebook.reorder(charts)
+    return service.book_list(session)
+
+
+@router.post("/sessions/{session_id}/figurebook/build", summary="装配图集")
+def book_build(
+    session_id: str,
+    request: Request,
+    language: str = Query("cn", description="cn 或 en"),
+    service: ChartService = Depends(get_service),
+    x_api_key: Optional[str] = Header(None),
+) -> Dict[str, Any]:
+    require_api_key(request, x_api_key)
+    body = _read_body(request)
+    return service.book_build(
+        service.repo.get(session_id), language=language,
+        title=str(body.get("title") or ""),
+        author=str(body.get("author") or ""),
+        abstract=str(body.get("abstract") or ""),
+        append_index=bool(body.get("append_index", False)),
+    )
+
+
+@router.get("/sessions/{session_id}/figurebook/{kind}.tex", summary="下载 LaTeX 产物")
+def book_tex(
+    session_id: str,
+    kind: str,
+    service: ChartService = Depends(get_service),
+) -> Response:
+    if kind not in ("fragment", "document"):
+        raise BadRequest("kind 只能是 fragment 或 document")
+    data = service.book_artifact(service.repo.get(session_id), kind)
+    filename = "figures.tex" if kind == "fragment" else "paper.tex"
+    return Response(content=data, media_type="application/octet-stream",
+                    headers={"Content-Disposition":
+                             'attachment; filename="%s"' % filename})
+
+
+@router.post("/sessions/{session_id}/figurebook/compile", summary="编译图集 PDF")
+def book_compile(
+    session_id: str,
+    request: Request,
+    service: ChartService = Depends(get_service),
+    x_api_key: Optional[str] = Header(None),
+) -> Dict[str, Any]:
+    require_api_key(request, x_api_key)
+    return service.book_compile(service.repo.get(session_id))
+
+
+@router.get("/sessions/{session_id}/figurebook/paper.pdf", summary="下载图集 PDF")
+def book_pdf(
+    session_id: str,
+    service: ChartService = Depends(get_service),
+) -> Response:
+    session = service.repo.get(session_id)
+    outdir = session.figurebook.workdir
+    path = os.path.join(outdir, "paper.pdf")
+    if not os.path.exists(path):
+        raise NotFound("尚未编译出 PDF；先调用 /figurebook/compile")
+    with open(path, "rb") as fh:
+        data = fh.read()
+    return Response(content=data, media_type="application/pdf",
+                    headers={"Content-Disposition":
+                             'attachment; filename="figurebook.pdf"'})
 
 
 def _version() -> str:

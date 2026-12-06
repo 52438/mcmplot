@@ -65,7 +65,14 @@ class _NoCacheStaticFiles:
     """
 
     @staticmethod
-    def build():
+    def build(directory: str):
+        """返回**实例**（不是类）。
+
+        ``app.mount`` 把第二个参数当 ASGI 应用直接调用——传类会被当成
+        构造函数调用，新版 Starlette 下报
+        ``StaticFiles.__init__() takes 1 positional argument but 4 were given``，
+        表现为静态资源全 500（页面脚本加载不到、交互全失效）。
+        """
         from fastapi.staticfiles import StaticFiles
 
         class _Impl(StaticFiles):
@@ -74,7 +81,7 @@ class _NoCacheStaticFiles:
                 response.headers["Cache-Control"] = "no-store, must-revalidate"
                 return response
 
-        return _Impl
+        return _Impl(directory=directory)
 
 
 def create_app(settings: Optional[Settings] = None) -> "FastAPI":
@@ -190,7 +197,7 @@ def create_app(settings: Optional[Settings] = None) -> "FastAPI":
         # 让人以为"改了没生效"（实测踩到过一次：Chrome 缓存了旧 app.js，
         # 新加的角色编辑项根本没出现）。生产环境若要长缓存，
         # 应对文件名做版本化（app.<hash>.js）而不是靠缓存头。
-        app.mount("/static", _NoCacheStaticFiles.build(),
+        app.mount("/static", _NoCacheStaticFiles.build(_STATIC_DIR),
                   name="static")
 
     return app

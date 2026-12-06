@@ -389,3 +389,175 @@ raise SystemExit(4)
     out = (r.stdout + r.stderr).strip()
     assert r.returncode == 0, out
     assert "OK" in out, out
+
+
+# ---------- 图集装配 ----------
+
+def _book_session(c):
+    """建一个已经渲染好两张图的会话。"""
+    sid = c.post("/api/sessions",
+                 files={"file": ("demo.csv", CSV.encode(), "text/csv")}
+                 ).json()["session_id"]
+    c.post("/api/sessions/%s/recommend?intent=trend&top=8" % sid,
+           json={"overrides": {"year": "datetime"}})
+    c.post("/api/sessions/%s/recommend?intent=compare&top=8" % sid, json={})
+    for name, roles in (("line_band", {"x": "year", "y": "sales",
+                                       "hue": "region"}),
+                        ("grouped_bar", {"x": "region", "y": "sales"})):
+        r = c.post("/api/sessions/%s/render?chart=%s" % (sid, name),
+                   json={"roles": roles})
+        assert r.status_code == 200, (name, r.text)
+    return sid
+
+
+def test_book_requires_rendered_chart():
+    """图集只能引用会话里已渲染的图，杜绝任意路径注入。"""
+    if not _WEB_AVAILABLE:
+        return _skip("未安装 fastapi")
+    c = _client()
+    sid = c.post("/api/sessions",
+                 files={"file": ("d.csv", CSV.encode(), "text/csv")}
+                 ).json()["session_id"]
+    r = c.post("/api/sessions/%s/figurebook/add?chart=line_band" % sid,
+               json={"caption": "未渲染"})
+    assert r.status_code == 404
+    assert "尚未渲染" in r.json()["error"]["message"]
+
+
+def test_book_numbering_and_escaping():
+    """装配后编号连续，caption 与标题都过 tex_escape，且不双编号。"""
+    if not _WEB_AVAILABLE:
+        return _skip("未安装 fastapi")
+    c = _client()
+    sid = _book_session(c)
+    for name in ("line_band", "grouped_bar"):
+        r = c.post("/api/sessions/%s/figurebook/add?chart=%s" % (sid, name),
+                   json={"caption": "增长 25% & 成本_" + name})
+        assert r.status_code == 200, r.text
+        assert r.json()["label"], r.json()
+
+    r = c.post("/api/sessions/%s/figurebook/build?language=cn" % sid,
+               json={"title": "销售报告 & 2026", "author": "峻赫",
+                     "abstract": "摘要_含特殊字符%"})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert [e["number"] for e in body["entries"]] == [1, 2]
+    assert body["check"]["ok"], body["check"]
+    assert "图 1:" in body["captions"][0]
+    assert r"25\%" in body["captions"][0]
+    assert r"\&" in body["captions"][0]
+
+    frag = c.get("/api/sessions/%s/figurebook/fragment.tex" % sid)
+    assert frag.status_code == 200
+    assert r"\begin{figure}" in frag.text
+    # P4 硬约束：ctexart 自动排"图 N："，caption 里不许手写编号
+    assert r"\caption{图 " not in frag.text
+    # 关键：\\includegraphics 必须是相对文件名，不能是服务端临时目录的
+    # 绝对路径——否则用户下载后粘进自己的论文必然 File not found。
+    m = __import__("re").search(
+        r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", frag.text)
+    assert m is not None, frag.text
+    ref = m.group(1)
+    assert not os.path.isabs(ref), ref
+    assert "/" not in ref and "\\" not in ref, ref
+    assert ref.endswith(".pdf"), ref
+
+    doc = c.get("/api/sessions/%s/figurebook/document.tex" % sid)
+    assert doc.status_code == 200
+    assert r"销售报告 \& 2026" in doc.text
+    assert r"特殊字符\%" in doc.text
+
+
+def test_book_duplicate_and_bad_params():
+    """重复加入、非法标签、非法 width、未渲染图都要明确拒绝。"""
+    if not _WEB_AVAILABLE:
+        return _skip("未安装 fastapi")
+    c = _client()
+    sid = _book_session(c)
+    base = "/api/sessions/%s/figurebook/add?chart=line_band" % sid
+    assert c.post(base, json={"caption": "甲"}).status_code == 200
+    assert c.post(base, json={"caption": "乙"}).status_code == 400
+    r = c.post("/api/sessions/%s/figurebook/add?chart=grouped_bar" % sid,
+               json={"caption": "丙", "label": "bad label!"})
+    assert r.status_code == 400
+    assert "标签只能含" in r.json()["error"]["message"]
+    r = c.post("/api/sessions/%s/figurebook/add?chart=grouped_bar" % sid,
+               json={"caption": "丁", "width": 99})
+    assert r.status_code == 400
+    assert "width" in r.json()["error"]["message"]
+
+
+def test_book_remove_and_reorder():
+    """移除与重排都要生效，编号跟着变。"""
+    if not _WEB_AVAILABLE:
+        return _skip("未安装 fastapi")
+    c = _client()
+    sid = _book_session(c)
+    for name in ("line_band", "grouped_bar"):
+        c.post("/api/sessions/%s/figurebook/add?chart=%s" % (sid, name),
+               json={"caption": name})
+    r = c.post("/api/sessions/%s/figurebook/reorder" % sid,
+               json={"charts": ["grouped_bar", "line_band"]})
+    assert r.status_code == 200
+    assert [e["chart"] for e in r.json()["entries"]] == ["grouped_bar", "line_band"]
+    r = c.post("/api/sessions/%s/figurebook/remove?chart=grouped_bar" % sid)
+    assert r.status_code == 200
+    assert r.json()["n_figures"] == 1
+    r = c.get("/api/sessions/%s/figurebook" % sid)
+    assert len(r.json()["entries"]) == 1
+
+
+def test_book_compile_and_pdf():
+    """编译成功时 PDF 可下载；引擎缺失时报可执行提示而非 500。"""
+    if not _WEB_AVAILABLE:
+        return _skip("未安装 fastapi")
+    c = _client()
+    sid = _book_session(c)
+    c.post("/api/sessions/%s/figurebook/add?chart=line_band" % sid,
+           json={"caption": "趋势"})
+    c.post("/api/sessions/%s/figurebook/build?language=cn" % sid,
+           json={"title": "报告"})
+    r = c.post("/api/sessions/%s/figurebook/compile" % sid)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    if body["ok"]:
+        pdf = c.get(body["pdf_url"])
+        assert pdf.status_code == 200
+        assert pdf.content[:4] == b"%PDF"
+    else:
+        # 没装 LaTeX 引擎也必须给可执行的说明，不能是 500
+        assert "xelatex" in body["error"] or "MCM_LATEX_BIN" in body["error"]
+
+
+def test_book_empty_guard():
+    """空图集不许装配，也不许下载。"""
+    if not _WEB_AVAILABLE:
+        return _skip("未安装 fastapi")
+    c = _client()
+    sid = c.post("/api/sessions",
+                 files={"file": ("d.csv", CSV.encode(), "text/csv")}
+                 ).json()["session_id"]
+    r = c.post("/api/sessions/%s/figurebook/build" % sid, json={})
+    assert r.status_code == 400
+    assert "图集为空" in r.json()["error"]["message"]
+    r = c.get("/api/sessions/%s/figurebook/fragment.tex" % sid)
+    assert r.status_code == 404
+
+
+def test_static_assets_are_served():
+    """前端静态资源必须真的能取到——否则页面脚本全挂、交互全失效。
+
+    这条曾漏测：``app.mount`` 收到的是类而不是 StaticFiles 实例，
+    静态资源全 500，但 API 测试全绿，一度以为前端没问题。
+    """
+    if not _WEB_AVAILABLE:
+        return _skip("未安装 fastapi")
+    c = _client()
+    r = c.get("/")
+    assert r.status_code == 200, r.text
+    assert "图型工作台" in r.text
+    for path in ("/static/app.js", "/static/styles.css"):
+        r = c.get(path)
+        assert r.status_code == 200, (path, r.text[:200])
+        assert len(r.content) > 500, (path, len(r.content))
+        assert "no-store" in r.headers.get("cache-control", ""), path

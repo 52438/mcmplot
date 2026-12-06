@@ -165,3 +165,33 @@ select, input[type=text] {
 }
 .toast.err { background: var(--error); }
 .toast.ok { background: var(--accent); }
+
+/* 图集面板 */
+.card-actions { display: flex; gap: 6px; margin-top: 8px; }
+.card-actions button {
+  padding: 3px 9px; border-radius: 5px; cursor: pointer;
+  border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+  font-size: 11.5px; font-family: var(--font-ui);
+}
+.card-actions .add-book { border-color: var(--accent); color: var(--accent); }
+.card-actions button:hover { background: var(--accent-soft); }
+
+.book-list { display: flex; flex-direction: column; gap: 6px; }
+.book-item {
+  display: grid; grid-template-columns: 48px 110px 1fr 46px;
+  gap: 8px; align-items: center; font-size: 12.5px;
+}
+.book-num { font-family: var(--font); font-weight: 700; color: var(--accent); }
+.book-chart { color: var(--ink-soft); word-break: break-all; }
+.book-caption { padding: 4px 7px !important; font-size: 12.5px !important; }
+.book-del {
+  padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px;
+  background: #fff; color: var(--error); cursor: pointer; font-size: 11.5px;
+}
+.book-del:hover { background: var(--error-soft); }
+.book-meta {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin: 10px 0; font-size: 12.5px;
+}
+.book-meta .inline { display: inline-flex; align-items: center; gap: 5px; }
+.book-meta select, .book-meta input { width: auto; font-size: 12.5px; padding: 4px 7px; }
